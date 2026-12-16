@@ -150,3 +150,107 @@ fieldset{border:0;border-top:1px solid var(--ln);display:grid;gap:8px;margin:0;p
  @media(max-width:700px){.report-period{grid-template-columns:1fr}.report-filters,.report-org{padding:12px}}
  @media print{.report-org{border:0;padding:0}.report-org h3,.report-meta{break-inside:avoid}.report-org .ts{overflow:visible;max-height:none} .report-org tr{break-inside:avoid}}
 }
+/* ==========================================
+   LIST OF CLIENTS - EDIT AND DELETE ICONS
+   ========================================== */
+
+#ccm-engine .client-action-cell {
+  min-width: 100px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* ACTION BUTTON CONTAINER */
+
+#ccm-engine .client-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+/* COMMON ICON BUTTON STYLING */
+
+#ccm-engine .client-actions .client-icon-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* SVG ICON SIZE */
+
+#ccm-engine .client-icon-btn svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* EDIT BUTTON */
+
+#ccm-engine .client-edit-btn {
+  background: #ffffff;
+  color: #18252f;
+  border: 1px solid #c9cdd6;
+}
+
+#ccm-engine .client-edit-btn:hover:not(:disabled) {
+  background: #f1f3f5;
+  color: #18252f;
+  border-color: #18252f;
+}
+
+/* DELETE BUTTON */
+
+#ccm-engine .client-delete-btn {
+  background: #b42318;
+  color: #ffffff;
+  border: 1px solid #b42318;
+}
+
+#ccm-engine .client-delete-btn:hover:not(:disabled) {
+  background: #921b13;
+  color: #ffffff;
+  border-color: #921b13;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+#ccm-engine .client-icon-btn:focus-visible {
+  outline: 2px solid #e40000;
+  outline-offset: 2px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 800px) {
+
+  #ccm-engine .client-action-cell {
+    min-width: 100px;
+  }
+
+  #ccm-engine .client-actions {
+    flex-wrap: nowrap;
+  }
+
+  #ccm-engine .client-actions .client-icon-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+}

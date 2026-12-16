@@ -1,182 +1,476 @@
 
 import React from 'react';
-import { Link } from '../routing';
+
 import {
   ArrowRight,
-  BarChart3,
+  AudioLines,
+  Users,
+  Network,
+  Megaphone,
   Building2,
-  CircleMinus,
-  List,
+  BarChart3,
+  Upload,
+  Smartphone,
+  BadgeCheck,
+  TrendingUp,
+  BriefcaseBusiness,
+  HeartHandshake,
+  Headset,
+  ChevronRight,
+  Music2,
+  CheckCircle2,
+  Play,
 } from 'lucide-react';
 
 import { PageLayout } from '../components/layout/PageLayout';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
-import { SESSION } from '../utils/localAuth';
 
-interface ServiceSummaryCard {
-  title: string;
-  description: string;
-  to: string;
-  icon: React.ReactNode;
-}
+// ==========================================
+// CORPORATE RBT FEATURES
+// ==========================================
 
-const RbtWaveformIcon: React.FC = () => (
-  <svg
-    width="22"
-    height="22"
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-  >
-    <rect
-      x="2.5" y="10" width="2" height="4"
-      rx="1" fill="#18252F"
-    />
-    <rect
-      x="6.5" y="7" width="2" height="10"
-      rx="1" fill="#18252F"
-    />
-    <rect
-      x="10.5" y="4" width="2.2" height="16"
-      rx="1.1" fill="#e40000"
-    />
-    <rect
-      x="14.7" y="7" width="2" height="10"
-      rx="1" fill="#18252F"
-    />
-    <rect
-      x="18.7" y="10" width="2" height="4"
-      rx="1" fill="#18252F"
-    />
-  </svg>
-);
-
-const serviceCards: ServiceSummaryCard[] = [
+const features = [
   {
-    title: 'Create / Edit RBT Client',
+    title: 'Branded Caller Tunes',
     description:
-      'Onboard and manage corporate organizations and their business details.',
-    to: '/workspace/create-client',
-    icon: <Building2 size={22} strokeWidth={1.75} />,
+      'Strengthen your brand with customised messages and corporate jingles.',
+    icon: AudioLines,
   },
   {
+    title: 'Department-Based RBT',
+    description:
+      'Dedicated caller tunes for different business departments.',
+    icon: Users,
+  },
+  {
+    title: 'Cadre-Based RBT',
+    description:
+      'Customised caller tunes based on employee and management levels.',
+    icon: Network,
+  },
+  {
+    title: 'Customer Engagement',
+    description:
+      'Promote business campaigns, offers and corporate announcements.',
+    icon: Megaphone,
+  },
+  {
+    title: 'Centralised Management',
+    description:
+      'Manage corporate clients, employee numbers and RBT assignments.',
+    icon: Building2,
+  },
+  {
+    title: 'Reporting & Analytics',
+    description:
+      'Corporate-wise, song-wise and mobile number-wise reporting.',
+    icon: BarChart3,
+  },
+];
+
+// ==========================================
+// HOW IT WORKS
+// ==========================================
+
+const steps = [
+  {
+    number: '01',
+    title: 'Register Client',
+    description:
+      'Create a corporate client account with organisation, contact and tariff details.',
+    icon: Building2,
+  },
+  {
+    number: '02',
+    title: 'Upload Audio',
+    description:
+      'Upload customised corporate RBT audio files in WAV format.',
+    icon: Upload,
+  },
+  {
+    number: '03',
     title: 'Activate RBT',
     description:
-      'Activate and manage caller tunes for single or bulk mobile numbers.',
-    to: '/workspace/activate',
-    icon: <RbtWaveformIcon />,
+      'Submit individual or bulk mobile numbers for RBT activation.',
+    icon: Smartphone,
   },
   {
+    number: '04',
     title: 'Generate Reports',
     description:
-      'Generate date-range reports and track service usage.',
-    to: '/workspace/reports',
-    icon: <BarChart3 size={22} strokeWidth={1.75} />,
-  },
-  {
-    title: 'List of Clients',
-    description:
-      'View, edit and delete saved RBT clients.',
-    to: '/workspace/list-clients',
-    icon: <List size={22} strokeWidth={1.75} />,
-  },
-  {
-    title: 'Deactivate RBT',
-    description:
-      'Retrieve and deactivate selected caller tunes for single or bulk numbers.',
-    to: '/workspace/deactivate',
-    icon: <CircleMinus size={22} strokeWidth={1.75} />,
+      'Monitor corporate RBT activity and generate operational reports.',
+    icon: BarChart3,
   },
 ];
 
-const workflowSteps = [
+// ==========================================
+// CORPORATE RBT BENEFITS
+// ==========================================
+
+const benefits = [
   {
-    step: '01',
-    title: 'Corporate Account Setup',
-    detail:
-      'Register enterprise client profiles, business units, and authorized contacts.',
+    title: 'Enhanced Brand Visibility',
+    description:
+      'Strengthen your corporate identity by delivering branded audio messages to callers.',
+    icon: BadgeCheck,
   },
   {
-    step: '02',
-    title: 'RBT Service Provisioning',
-    detail:
-      'Assign, activate, or update Ring Back Tones across designated corporate lines.',
+    title: 'Cost-Effective Promotion',
+    description:
+      'Use incoming calls as an additional channel to promote your products and services.',
+    icon: TrendingUp,
   },
   {
-    step: '03',
-    title: 'Operational Reporting',
-    detail:
-      'Review activation records, active service summaries, and usage visibility.',
+    title: 'Professional Communication',
+    description:
+      'Deliver consistent corporate announcements and relevant business messages.',
+    icon: BriefcaseBusiness,
+  },
+  {
+    title: 'Improved Customer Engagement',
+    description:
+      'Create a more meaningful caller waiting experience through customised audio.',
+    icon: HeartHandshake,
   },
 ];
 
-export const HomePage: React.FC = () => {
-  const signedIn = !!sessionStorage.getItem(SESSION);
+// ==========================================
+// HERO - CORPORATE RBT ILLUSTRATION
+// ==========================================
 
+const CorporateRbtIllustration: React.FC = () => {
   return (
-    <PageLayout>
 
-      {/* HERO SECTION */}
+    <div
+      className="relative mx-auto flex min-h-[350px] w-full max-w-[550px] items-center justify-center overflow-hidden sm:min-h-[420px]"
+      aria-hidden="true"
+    >
 
-      <section className="ccm-hero">
-        <Container className="ccm-responsive-container">
-          <div className="ccm-hero-content">
+      {/* BACKGROUND CIRCLES */}
 
-            <h1 className="ccm-hero-title">
-              RBT Client Management
-            </h1>
+      <div className="absolute h-[290px] w-[290px] rounded-full bg-[#fff1f1] sm:h-[350px] sm:w-[350px]" />
 
-            <div
-              className="ccm-title-line"
-              aria-hidden="true"
+      <div className="absolute h-[245px] w-[245px] rounded-full border border-dashed border-[#efcaca] sm:h-[310px] sm:w-[310px]" />
+
+      {/* DECORATIVE BACKGROUND DOTS */}
+
+      <div className="absolute right-[16%] top-[9%] h-3 w-3 rounded-full bg-[#e40000]/20" />
+
+      <div className="absolute bottom-[15%] right-[13%] h-5 w-5 rounded-full bg-[#e40000]/10" />
+
+      <div className="absolute bottom-[5%] left-[28%] h-2 w-2 rounded-full bg-[#e40000]/30" />
+
+      {/* SMARTPHONE */}
+
+      <div className="relative z-10 h-[310px] w-[158px] rounded-[30px] border-[7px] border-[#18252f] bg-white shadow-xl sm:h-[350px] sm:w-[180px]">
+
+        {/* PHONE NOTCH */}
+
+        <div className="absolute left-1/2 top-0 h-[13px] w-[65px] -translate-x-1/2 rounded-b-xl bg-[#18252f]" />
+
+        {/* PHONE CONTENT */}
+
+        <div className="flex h-full flex-col items-center px-3 pt-8 text-center sm:pt-10">
+
+          {/* AUDIO ICON */}
+
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#fff1f1] text-[#e40000] sm:h-20 sm:w-20">
+
+            <AudioLines
+              size={42}
+              strokeWidth={1.8}
             />
 
-            <p className="ccm-hero-description">
-              A unified platform to manage corporate clients,
-              caller tunes (RBT) and telecom service operations.
-            </p>
+          </div>
 
-            <div className="ccm-hero-buttons">
+          {/* PHONE HEADING */}
 
-              <Button
-                to={signedIn ? '/workspace' : '/login'}
-                variant="primary"
-                size="lg"
-              >
-                <span>
-                  {signedIn ? 'Open Workspace' : 'Get Started'}
-                </span>
+          <h3 className="mt-4 text-sm font-bold text-[#18252f] sm:mt-5 sm:text-base">
 
-                <ArrowRight
-                  size={16}
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              </Button>
+            Corporate RBT
 
-              <Button
-                to="/services"
-                variant="secondary"
-                size="lg"
-              >
-                Explore Services
-              </Button>
+          </h3>
+
+          <p className="mt-1 text-[10px] leading-4 text-slate-500">
+
+            Your brand. Your sound.
+
+          </p>
+
+          {/* AUDIO WAVEFORM */}
+
+          <div className="mt-4 flex h-12 shrink-0 items-center justify-center gap-[4px]">
+
+            {[
+              12, 23, 35, 18, 42, 29,
+              13, 34, 22, 10, 18, 28,
+            ].map((height, index) => (
+
+              <span
+                key={index}
+                className="w-[4px] rounded-full bg-[#e40000]"
+                style={{
+                  height: `${height}px`,
+                }}
+              />
+
+            ))}
+
+          </div>
+
+          {/* DECORATIVE PLAY SYMBOL */}
+
+          <div className="mt-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e40000] text-white shadow-md sm:h-12 sm:w-12">
+
+            <Play
+              size={20}
+              fill="currentColor"
+              strokeWidth={1.5}
+            />
+
+          </div>
+
+          {/* PHONE FOOTER */}
+
+          <div className="mt-3 flex items-center gap-1 text-[10px] text-slate-500">
+
+            <Music2 size={12} />
+
+            Branded Caller Tune
+
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* FLOATING CARD 1 - CORPORATE BRANDING */}
+
+      <div className="absolute left-0 top-[12%] z-20 flex items-center gap-2 rounded-xl border border-[#e9ecef] bg-white p-2.5 shadow-lg sm:left-[2%] sm:gap-3 sm:p-4">
+
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#fff1f1] text-[#e40000] sm:h-11 sm:w-11">
+
+          <Building2 size={22} />
+
+        </div>
+
+        <div>
+
+          <p className="text-[11px] font-semibold text-[#18252f] sm:text-sm">
+
+            Corporate
+
+          </p>
+
+          <p className="text-[10px] text-slate-500 sm:text-xs">
+
+            Branding
+
+          </p>
+
+        </div>
+
+      </div>
+
+      {/* FLOATING CARD 2 - RBT MANAGEMENT */}
+
+      <div className="absolute right-0 top-[42%] z-20 flex items-center gap-2 rounded-xl border border-[#e9ecef] bg-white p-2.5 shadow-lg sm:right-[1%] sm:gap-3 sm:p-4">
+
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#fff1f1] text-[#e40000] sm:h-11 sm:w-11">
+
+          <CheckCircle2 size={23} />
+
+        </div>
+
+        <div>
+
+          <p className="text-[11px] font-semibold text-[#18252f] sm:text-sm">
+
+            RBT
+
+          </p>
+
+          <p className="text-[10px] text-slate-500 sm:text-xs">
+
+            Management
+
+          </p>
+
+        </div>
+
+      </div>
+
+      {/* FLOATING CARD 3 - REPORTS AND ANALYTICS */}
+
+      <div className="absolute bottom-[9%] left-0 z-20 flex items-center gap-2 rounded-xl border border-[#e9ecef] bg-white p-2.5 shadow-lg sm:left-[3%] sm:gap-3 sm:p-4">
+
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#fff1f1] text-[#e40000] sm:h-11 sm:w-11">
+
+          <BarChart3 size={23} />
+
+        </div>
+
+        <div>
+
+          <p className="text-[11px] font-semibold text-[#18252f] sm:text-sm">
+
+            Reports &amp;
+
+          </p>
+
+          <p className="text-[10px] text-slate-500 sm:text-xs">
+
+            Analytics
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  );
+};
+
+// ==========================================
+// MAIN HOMEPAGE
+// ==========================================
+
+export const HomePage: React.FC = () => {
+
+  return (
+
+    <PageLayout>
+
+      {/* ==================================
+          HERO SECTION
+          ORIGINAL CONTENT + NEW ILLUSTRATION
+      ================================== */}
+
+      <section className="ccm-hero">
+
+        <Container className="ccm-responsive-container">
+
+          <div className="grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-12">
+
+            {/* LEFT SIDE - EXISTING HERO CONTENT */}
+
+            <div className="ccm-hero-content">
+
+              <h1 className="ccm-hero-title">
+
+                RBT Corporate Management System
+
+              </h1>
+
+              <div
+                className="ccm-title-line"
+                aria-hidden="true"
+              />
+
+              <p className="ccm-hero-description">
+
+                Empower your business with customised
+                caller tunes, consistent brand communication
+                and centralised RBT management.
+
+              </p>
+
+              <div className="ccm-hero-buttons">
+
+                <Button
+                  to="/workspace"
+                  variant="primary"
+                  size="lg"
+                >
+
+                  <span>Get Started</span>
+
+                  <ArrowRight
+                    size={16}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+
+                </Button>
+
+              </div>
 
             </div>
+
+            {/* RIGHT SIDE - CORPORATE RBT ILLUSTRATION */}
+
+            <div className="flex min-w-0 items-center justify-center">
+
+              <CorporateRbtIllustration />
+
+            </div>
+
           </div>
+
         </Container>
+
       </section>
 
-      {/* OUR SERVICES SECTION */}
+      {/* ==================================
+          ABOUT CORPORATE RBT
+      ================================== */}
 
-      <section className="ccm-section">
+      <section
+        id="about-corporate-rbt"
+        className="bg-white py-10 sm:py-12"
+      >
+
         <Container className="ccm-responsive-container">
+
+          <div className="mx-auto max-w-4xl text-center">
+
+            <div className="ccm-section-heading">
+
+              <h2>About Corporate RBT</h2>
+
+              <div
+                className="ccm-title-line ccm-title-line-center"
+                aria-hidden="true"
+              />
+
+            </div>
+
+            <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-slate-600">
+
+              We specialise in Corporate Ring Back Tone
+              (RBT) solutions that transform everyday
+              business calls into meaningful brand
+              experiences through customised messages,
+              corporate jingles and department-specific
+              caller tunes.
+
+            </p>
+
+          </div>
+
+        </Container>
+
+      </section>
+
+      {/* ==================================
+          SIX CORPORATE RBT FEATURES
+      ================================== */}
+
+      <section
+        id="corporate-rbt-features"
+        className="border-t border-[#e9ecef] bg-[#f8f9fa] py-10 sm:py-12"
+      >
+
+        <Container className="ccm-responsive-container">
+
+          {/* SECTION HEADING */}
 
           <div className="ccm-section-heading">
 
-            <h2>Our Services</h2>
+            <h2>Our Features</h2>
 
             <div
               className="ccm-title-line ccm-title-line-center"
@@ -184,110 +478,322 @@ export const HomePage: React.FC = () => {
             />
 
             <p>
-              Core solutions for corporate telecom and
-              RBT management.
+
+              Corporate RBT solutions designed for
+              your business.
+
             </p>
 
           </div>
 
-          <div className="ccm-services-grid">
+          {/* FEATURE CARDS */}
 
-            {serviceCards.map((card) => (
-              <Link
-                key={card.title}
-                to={card.to}
-                className="ccm-service-card"
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+            {features.map((feature) => {
+
+              const Icon = feature.icon;
+
+              return (
+
+                <article
+                  key={feature.title}
+                  className="flex h-full flex-col items-center rounded-lg border border-[#dfe3e8] bg-white px-5 py-7 text-center transition-all duration-200 hover:border-[#e40000] hover:shadow-md"
+                >
+
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#fff1f1] text-[#e40000]">
+
+                    <Icon
+                      size={25}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+
+                  </div>
+
+                  <h3 className="mb-2 text-base font-semibold text-[#18252f]">
+
+                    {feature.title}
+
+                  </h3>
+
+                  <p className="max-w-xs text-sm leading-6 text-slate-600">
+
+                    {feature.description}
+
+                  </p>
+
+                </article>
+
+              );
+
+            })}
+
+          </div>
+
+        </Container>
+
+      </section>
+
+      {/* ==================================
+          HOW IT WORKS
+      ================================== */}
+
+      <section
+        id="how-it-works"
+        className="border-t border-[#e9ecef] bg-white py-10 sm:py-12"
+      >
+
+        <Container className="ccm-responsive-container">
+
+          <div className="ccm-section-heading">
+
+            <h2>How It Works</h2>
+
+            <div
+              className="ccm-title-line ccm-title-line-center"
+              aria-hidden="true"
+            />
+
+            <p>
+
+              Manage your Corporate RBT services
+              in four simple steps.
+
+            </p>
+
+          </div>
+
+          {/* FOUR STEP PROCESS */}
+
+          <div className="mt-9 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+
+            {steps.map((step, index) => {
+
+              const Icon = step.icon;
+
+              return (
+
+                <article
+                  key={step.number}
+                  className="relative flex h-full flex-col items-center px-4 py-3 text-center"
+                >
+
+                  {/* STEP ICON */}
+
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#fff1f1] text-[#e40000]">
+
+                    <Icon
+                      size={30}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+
+                  </div>
+
+                  {/* STEP NUMBER */}
+
+                  <span className="mt-4 text-xs font-semibold tracking-wider text-[#e40000]">
+
+                    STEP {step.number}
+
+                  </span>
+
+                  {/* STEP TITLE */}
+
+                  <h3 className="mt-2 text-base font-semibold text-[#18252f]">
+
+                    {step.title}
+
+                  </h3>
+
+                  {/* STEP DESCRIPTION */}
+
+                  <p className="mt-2 max-w-[240px] text-sm leading-6 text-slate-600">
+
+                    {step.description}
+
+                  </p>
+
+                  {/* CONNECTING ARROW */}
+
+                  {index < steps.length - 1 && (
+
+                    <ChevronRight
+                      size={22}
+                      strokeWidth={1.5}
+                      className="absolute -right-5 top-8 hidden text-[#a8afb8] lg:block"
+                      aria-hidden="true"
+                    />
+
+                  )}
+
+                </article>
+
+              );
+
+            })}
+
+          </div>
+
+        </Container>
+
+      </section>
+
+      {/* ==================================
+          WHY CORPORATE RBT?
+      ================================== */}
+
+      <section
+        id="corporate-rbt-benefits"
+        className="border-t border-[#e9ecef] bg-[#f8f9fa] py-10 sm:py-12"
+      >
+
+        <Container className="ccm-responsive-container">
+
+          {/* SECTION HEADING */}
+
+          <div className="ccm-section-heading">
+
+            <h2>Why Corporate RBT?</h2>
+
+            <div
+              className="ccm-title-line ccm-title-line-center"
+              aria-hidden="true"
+            />
+
+            <p>
+
+              Turn every incoming call into a
+              branding opportunity.
+
+            </p>
+
+          </div>
+
+          {/* BENEFIT CARDS */}
+
+          <div className="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-2">
+
+            {benefits.map((benefit) => {
+
+              const Icon = benefit.icon;
+
+              return (
+
+                <article
+                  key={benefit.title}
+                  className="flex h-full items-start gap-4 rounded-lg border border-[#dfe3e8] bg-white p-5 transition-all duration-200 hover:border-[#e40000] hover:shadow-md sm:p-6"
+                >
+
+                  {/* BENEFIT ICON */}
+
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#fff1f1] text-[#e40000]">
+
+                    <Icon
+                      size={25}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+
+                  </div>
+
+                  {/* BENEFIT CONTENT */}
+
+                  <div className="min-w-0">
+
+                    <h3 className="text-base font-semibold text-[#18252f]">
+
+                      {benefit.title}
+
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-6 text-slate-600">
+
+                      {benefit.description}
+
+                    </p>
+
+                  </div>
+
+                </article>
+
+              );
+
+            })}
+
+          </div>
+
+        </Container>
+
+      </section>
+
+      {/* ==================================
+          NEED ASSISTANCE?
+      ================================== */}
+
+      <section
+        id="corporate-rbt-support"
+        className="border-t border-[#e9ecef] bg-white py-10 sm:py-12"
+      >
+
+        <Container className="ccm-responsive-container">
+
+          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+
+            {/* SUPPORT ICON */}
+
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#fff1f1] text-[#e40000]">
+
+              <Headset
+                size={30}
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+
+            </div>
+
+            {/* SUPPORT HEADING */}
+
+            <div className="ccm-section-heading">
+
+              <h2>Need Assistance?</h2>
+
+              <div
+                className="ccm-title-line ccm-title-line-center"
+                aria-hidden="true"
+              />
+
+            </div>
+
+            {/* SUPPORT DESCRIPTION */}
+
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
+
+              Our Corporate RBT support team is here
+              to assist you with business enquiries,
+              service requirements and technical support.
+
+            </p>
+
+            {/* CONTACT US BUTTON */}
+
+            <div className="mt-6">
+
+              <Button
+                to="/contact"
+                variant="primary"
+                size="lg"
               >
 
-                <span
-                  className="ccm-service-icon"
-                  aria-hidden="true"
-                >
-                  {card.icon}
-                </span>
-
-                <div className="ccm-service-content">
-
-                  <h3>{card.title}</h3>
-
-                  <p>{card.description}</p>
-
-                </div>
+                <span>Contact Us</span>
 
                 <ArrowRight
                   size={17}
                   strokeWidth={1.75}
                   aria-hidden="true"
-                  className="ccm-service-arrow"
                 />
 
-              </Link>
-            ))}
-
-          </div>
-        </Container>
-      </section>
-
-      {/* PLATFORM WORKFLOW */}
-
-      <section className="ccm-section">
-        <Container className="ccm-responsive-container">
-
-          <div className="ccm-workflow-grid">
-
-            {workflowSteps.map((item) => (
-              <div
-                key={item.step}
-                className="ccm-workflow-item"
-              >
-
-                <span className="ccm-workflow-number">
-                  {item.step}
-                </span>
-
-                <h3>{item.title}</h3>
-
-                <p>{item.detail}</p>
-
-              </div>
-            ))}
-
-          </div>
-
-          {/* PORTAL ACCESS */}
-
-          <div className="ccm-portal-access">
-
-            <div className="ccm-portal-content">
-
-              <h2>
-                Access the RBT Client Management portal
-              </h2>
-
-              <p>
-                {signedIn
-                  ? 'Manage corporate clients, activation requests, deactivation and monthly reports from your workspace.'
-                  : 'Sign in with your corporate credentials, register an organization account, or contact our support team for onboarding guidance.'}
-              </p>
-
-            </div>
-
-            <div className="ccm-portal-buttons">
-
-              <Button
-                to={signedIn ? '/workspace' : '/login'}
-                variant="secondary"
-                size="md"
-              >
-                {signedIn ? 'Open Workspace' : 'Login'}
-              </Button>
-
-              <Button
-                to="/contact"
-                variant="primary"
-                size="md"
-              >
-                Contact Us
               </Button>
 
             </div>
@@ -295,8 +801,13 @@ export const HomePage: React.FC = () => {
           </div>
 
         </Container>
+
       </section>
+
+      {/* ORIGINAL FOOTER PROVIDED BY PAGELAYOUT */}
 
     </PageLayout>
+
   );
+
 };

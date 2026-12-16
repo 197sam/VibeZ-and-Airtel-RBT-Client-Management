@@ -93,7 +93,131 @@ const repT=()=>{if(!S.gen||!selectedOrgs().length||!validRange())return'<p class
  const orgs=selectedOrgs(), all=orgs.flatMap(o=>rep(o.id)), rw=r=>r.map(x=>`<tr><td>${esc(localNum(x.num))}</td><td>${x.n}</td><td>${[...new Set(x.au)].map(esc).join(', ')}</td><td>${fmt(x.ts)}</td></tr>`).join('')||'<tr><td colspan="4" class="mu">No records for this selection.</td></tr>';
  return `<div class="row noprint" style="margin-bottom:10px"><button class="pr" onclick="C.csv()">Download CSV</button><button onclick="C.print()">Print / PDF</button><button onclick="C.share()">Share</button></div><div class="ph2"><img src="${new URL('images/airtel-logo.png',document.querySelector('script[src*="ccm-engine.js"]')?.src||document.baseURI).href}" alt="Airtel" style="height:64px;width:auto;display:block;margin:0 auto 8px"><h2>RBT Client Management</h2><p>${S.rt==='deact'?'Deactivation':'Activation'} report · ${esc(period())} · Generated ${fmt(S.gen)}</p></div><p class="report-summary"><b>${orgs.length} organizations · ${all.length} mobile records · ${all.reduce((n,x)=>n+x.n,0)} tones in period · ${activeTotal()} total active tones (current)</b></p>${orgs.map(o=>{const r=rep(o.id);return `<section class="report-org"><h3 data-no-translate>${esc(o.co)}</h3>${reportMeta(o)}<p><b>${S.rt==='deact'?'Deactivated tones':'Tones'}: ${r.reduce((n,x)=>n+x.n,0)}</b> · ${r.length} numbers</p><div class="ts"><table><tr><th>Mobile</th><th>${S.rt==='deact'?'Deactivated tones':'Tones'}</th><th>Activated audios</th><th>${S.rt==='deact'?'Last deactivation':'Last activation'}</th></tr>${rw(r)}<tr><th>Total active tones (current)</th><th>${activeTotal(o.id)}</th><td colspan="2"></td></tr></table></div></section>`}).join('')}<p class="sm mu">This is a computer-generated report.</p>`};
 const localNum=e=>{try{return L.parsePhoneNumberFromString(e)?.nationalNumber||e||'—'}catch{return e||'—'}};
-const clientRows=()=>`<div class="ts"><table><tr><th>Client name</th><th>SPOC</th><th>Contact</th><th>Email</th><th>Mobile numbers in RBT</th><th>Tariff ID / plan</th><th>Amount</th><th>Validity</th><th>Nature of tariff</th><th>Actions</th></tr>${D.orgs.map(o=>`<tr><td>${esc(o.co)}</td><td>${esc(o.sp?.n)}</td><td>${esc(localNum(o.sp?.e164||o.sp?.p))}</td><td>${esc(o.sp?.e)}</td><td>${new Set(D.acts.filter(a=>a.org===o.id&&a.st==='active').map(a=>a.num)).size}</td><td>${esc(o.tf||'—')}</td><td>${esc(o.amount??'—')} ${esc(o.cur||'')}</td><td>${esc(o.validity||'—')}</td><td>${esc(o.nature||'—')}</td><td><button onclick="C.openEdit('${esc(o.id)}')">Edit</button> <button class="dg" onclick="C.del('${esc(o.id)}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="10">No clients yet.</td></tr>'}</table></div>`;
+const clientRows = () => `
+  <div class="ts">
+    <table>
+      <tr>
+        <th>Client name</th>
+        <th>SPOC</th>
+        <th>Contact</th>
+        <th>Email</th>
+        <th>Mobile numbers in RBT</th>
+        <th>Tariff ID / plan</th>
+        <th>Amount</th>
+        <th>Validity</th>
+        <th>Nature of tariff</th>
+        <th>Actions</th>
+      </tr>
+
+      ${D.orgs.map(o => `
+        <tr>
+
+          <td>${esc(o.co)}</td>
+
+          <td>${esc(o.sp?.n)}</td>
+
+          <td>
+            ${esc(localNum(o.sp?.e164 || o.sp?.p))}
+          </td>
+
+          <td>${esc(o.sp?.e)}</td>
+
+          <td>
+            ${new Set(
+              D.acts
+                .filter(a =>
+                  a.org === o.id &&
+                  a.st === 'active'
+                )
+                .map(a => a.num)
+            ).size}
+          </td>
+
+          <td>${esc(o.tf || '—')}</td>
+
+          <td>
+            ${esc(o.amount ?? '—')} ${esc(o.cur || '')}
+          </td>
+
+          <td>${esc(o.validity || '—')}</td>
+
+          <td>${esc(o.nature || '—')}</td>
+
+          <td class="client-action-cell">
+
+            <div class="client-actions">
+
+              <!-- EDIT ICON -->
+
+              <button
+                type="button"
+                class="client-icon-btn client-edit-btn"
+                title="Edit Client"
+                aria-label="Edit Client"
+                onclick="C.openEdit('${esc(o.id)}')"
+              >
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 20h9"/>
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/>
+                  <path d="m15 5 4 4"/>
+                </svg>
+
+              </button>
+
+              <!-- DELETE ICON -->
+
+              <button
+                type="button"
+                class="client-icon-btn client-delete-btn"
+                title="Delete Client"
+                aria-label="Delete Client"
+                onclick="C.del('${esc(o.id)}')"
+              >
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 6h18"/>
+                  <path d="M19 6v14H5V6"/>
+                  <path d="M9 6V3h6v3"/>
+                  <path d="M10 10v6"/>
+                  <path d="M14 10v6"/>
+                </svg>
+
+              </button>
+
+            </div>
+
+          </td>
+
+        </tr>
+      `).join('') ||
+      '<tr><td colspan="10">No clients yet.</td></tr>'}
+
+    </table>
+  </div>
+`;
 const clientV=()=>{const o=D.orgs.find(x=>x.id==S.E)||{};return`<h2>Client</h2>
 <details open id="cfa"><summary>Create / Edit RBT Client</summary><div class="client-layout"><aside class="client-selector"><h3>Existing clients</h3><input data-nd="1" placeholder="Search organizations…" value="${esc(S.q)}" oninput="S.q=this.value;$('#ol').innerHTML=orgList()" aria-label="Search organizations"><button class="client-new" onclick="C.edit(null)"><span aria-hidden="true">+</span> <span>New client</span></button><div class="ol" id="ol">${orgList()}</div></aside>
 <div class="client-form"><section class="client-section"><h3>Organization details</h3><div class="client-company-grid"><div><label class="sm" for="co">Company name <span class="rq">*</span></label><input id="co" value="${esc(o.co)}" placeholder="Company name"></div><div><label class="sm" for="bz">Nature of Business</label><textarea id="bz" rows="2" placeholder="Describe the nature of business">${esc(o.bz)}</textarea></div></div></section>

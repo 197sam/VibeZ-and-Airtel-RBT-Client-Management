@@ -1,228 +1,654 @@
+
 import React, { useState } from 'react';
-import { PageHeader } from '../components/layout/PageHeader';
+
+import {
+  Building2,
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+  Globe,
+  MessageCircle,
+  Navigation,
+  Send,
+} from 'lucide-react';
+
 import { PageLayout } from '../components/layout/PageLayout';
-import { Button } from '../components/ui/Button';
-import { FormField, SelectField } from '../components/ui/FormField';
-import { Section } from '../components/ui/Section';
-import { getContactItems } from '../config/siteConfig';
-import { isValidEmail } from '../utils/validation';
+import { Container } from '../components/ui/Container';
 
-interface ContactFormState {
-  fullName: string;
-  organization: string;
-  email: string;
-  category: string;
-  subject: string;
-  message: string;
-}
+import { siteConfig } from '../config/siteConfig';
 
-type ContactFormErrors = Partial<Record<keyof ContactFormState, string>>;
+const enquiryTypes = [
+  'Corporate RBT Service Enquiry',
+  'Tariff and Pricing',
+  'Activation and Deactivation',
+  'Billing and Subscription',
+  'Technical Support',
+  'Other Enquiries',
+];
 
-const initialFormState: ContactFormState = {
+const initialForm = {
   fullName: '',
-  organization: '',
+  companyName: '',
   email: '',
-  category: 'general',
-  subject: '',
+  phone: '',
+  enquiryType: '',
   message: '',
 };
 
-const inquiryCategories = [
-  { value: 'general', label: 'General Inquiry' },
-  { value: 'onboarding', label: 'Corporate Account Onboarding' },
-  { value: 'rbt-service', label: 'RBT Service Administration' },
-  { value: 'support', label: 'Portal Support' },
-];
-
 export const ContactPage: React.FC = () => {
-  const contactItems = getContactItems();
-  const [formState, setFormState] = useState<ContactFormState>(initialFormState);
-  const [errors, setErrors] = useState<ContactFormErrors>({});
-  const [submittedNotice, setSubmittedNotice] = useState(false);
+
+  const contact = siteConfig.contact;
+
+  const [form, setForm] = useState(initialForm);
+
+  const [status, setStatus] = useState('');
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    event: React.ChangeEvent<
+      HTMLInputElement |
+      HTMLSelectElement |
+      HTMLTextAreaElement
+    >
   ) => {
-    const { name, value } = e.target;
-    setFormState((prev) => ({ ...prev, [name]: value }));
-    setErrors((prev) => ({ ...prev, [name]: undefined }));
-    if (submittedNotice) setSubmittedNotice(false);
+
+    const { name, value } = event.target;
+
+    setForm(previous => ({
+      ...previous,
+      [name]: value,
+    }));
+
+    setStatus('');
   };
 
-  const validate = (): ContactFormErrors => {
-    const nextErrors: ContactFormErrors = {};
-    if (!formState.fullName.trim()) {
-      nextErrors.fullName = 'Full name is required.';
-    }
-    if (!formState.email.trim()) {
-      nextErrors.email = 'Work email is required.';
-    } else if (!isValidEmail(formState.email)) {
-      nextErrors.email = 'Enter a valid corporate email address.';
-    }
-    if (!formState.subject.trim()) {
-      nextErrors.subject = 'Subject is required.';
-    }
-    if (!formState.message.trim()) {
-      nextErrors.message = 'Please enter your inquiry details.';
-    }
-    return nextErrors;
-  };
+  // CONTACT INFORMATION
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      setSubmittedNotice(false);
+  const contactDetails = [
+    {
+      label: 'Contact Number',
+      value: contact.phone,
+      icon: Phone,
+      href:
+        !contact.isSample && contact.phone
+          ? `tel:${contact.phone.replace(/\s/g, '')}`
+          : '',
+    },
+    {
+      label: 'Email Address',
+      value: contact.email,
+      icon: Mail,
+      href:
+        !contact.isSample && contact.email
+          ? `mailto:${contact.email}`
+          : '',
+    },
+    {
+      label: 'WhatsApp',
+      value: 'Chat with our support team',
+      icon: MessageCircle,
+      href:
+        !contact.isSample && contact.whatsapp
+          ? `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`
+          : '',
+    },
+    {
+      label: 'Official Website',
+      value: 'Visit Airtel Website',
+      icon: Globe,
+      href:
+        !contact.isSample && contact.website
+          ? contact.website
+          : '',
+    },
+    {
+      label: 'Office Address',
+      value: contact.address,
+      icon: MapPin,
+      href: contact.mapDirectionsUrl,
+    },
+    {
+      label: 'Business Hours',
+      value: contact.businessHours,
+      icon: Clock,
+      href: '',
+    },
+  ];
+
+  // ENQUIRY SUBMISSION
+  // Email application integration.
+  // Backend submission can be connected later.
+
+  const handleSubmit = (
+    event: React.FormEvent<HTMLFormElement>
+  ) => {
+
+    event.preventDefault();
+
+    if (contact.isSample || !contact.email) {
+
+      setStatus(
+        'Demo mode: Your enquiry form is valid. Live enquiry submission will be enabled after the official support email is configured.'
+      );
+
       return;
     }
 
-    setErrors({});
-    setSubmittedNotice(true);
-    setFormState(initialFormState);
+    const subject =
+      `Corporate RBT Enquiry - ${form.enquiryType}`;
+
+    const body = `
+Full Name: ${form.fullName}
+Company Name: ${form.companyName}
+Email Address: ${form.email}
+Contact Number: ${form.phone}
+Enquiry Type: ${form.enquiryType}
+
+Message:
+${form.message}
+    `.trim();
+
+    window.location.href =
+      `mailto:${contact.email}` +
+      `?subject=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(body)}`;
+
+    setStatus(
+      'Your email application has been requested to open. Please send your enquiry from there.'
+    );
   };
 
+  const inputClass =
+    'mt-1.5 min-h-[42px] w-full rounded-md ' +
+    'border border-[#d9e0e6] bg-white px-3 py-2 ' +
+    'text-sm text-[#18252f] outline-none ' +
+    'focus:border-[#e40000] focus:ring-1 ' +
+    'focus:ring-[#e40000]';
+
+  const labelClass =
+    'text-sm font-medium text-[#18252f]';
+
   return (
+
     <PageLayout title="Contact Us">
-      <PageHeader
-        eyebrow="Contact"
-        title="Contact Us"
-        description="Get in touch regarding corporate telecom client management, onboarding inquiries, or portal support."
-        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]}
-      />
 
-      <Section surface="canvas">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Configurable Contact Information Panel */}
-          <div className="lg:col-span-5">
-            <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white/88 p-6 shadow-[var(--shadow-xs)] backdrop-blur-sm sm:p-7">
-              <h2 className="text-base font-semibold tracking-[-0.01em] text-[var(--color-text-primary)]">
-                Contact Information
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                Direct communication channels for corporate account and support inquiries.
-              </p>
+      <section className="ccm-section">
 
-              <dl className="mt-6 divide-y divide-[var(--color-border)] border-t border-[var(--color-border)]">
-                {contactItems.map((item) => (
-                  <div key={item.label} className="py-3.5">
-                    <dt className="text-[11px] font-semibold tracking-[0.1em] text-[var(--color-text-muted)] uppercase">
-                      {item.label}
-                    </dt>
-                    <dd className="mt-1 text-sm font-medium text-[var(--color-text-primary)]">
-                      {item.hrefPrefix ? (
-                        <a
-                          href={`${item.hrefPrefix}${item.value}`}
-                          className="text-[var(--color-primary)] hover:underline"
-                        >
-                          {item.value}
-                        </a>
-                      ) : (
-                        <span>{item.value}</span>
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+        <Container className="ccm-responsive-container">
+
+          {/* PAGE HEADING */}
+
+          <div className="ccm-section-heading">
+
+            <h2>Contact Us</h2>
+
+            <div
+              className="ccm-title-line ccm-title-line-center"
+              aria-hidden="true"
+            />
+
+            <p>
+              Get in touch with our team for Corporate RBT
+              assistance and business enquiries.
+            </p>
+
           </div>
 
-          {/* Inquiry Form */}
-          <div className="lg:col-span-7">
-            <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white/88 p-6 shadow-[var(--shadow-xs)] backdrop-blur-sm sm:p-8">
-              <h2 className="text-base font-semibold tracking-[-0.01em] text-[var(--color-text-primary)]">
-                Send an Inquiry
+          {/* SAMPLE DATA NOTICE */}
+
+          {contact.isSample && (
+
+            <div className="mx-auto mt-5 max-w-6xl rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+
+              Demonstration only. Contact information and
+              office location are sample details.
+
+            </div>
+
+          )}
+
+          {/* CONTACT AND ENQUIRY SECTIONS */}
+
+          <div className="mx-auto mt-6 grid max-w-6xl items-start gap-6 lg:grid-cols-2">
+
+            {/* LEFT SIDE - CONTACT INFORMATION */}
+
+            <div className="rounded-lg border border-[#dfe3e8] bg-white p-5 sm:p-7">
+
+              <div className="flex items-center gap-4 border-b border-[#e9ecef] pb-5">
+
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#fff1f1] text-[#e40000]">
+
+                  <Building2 size={28} />
+
+                </div>
+
+                <div>
+
+                  <h2 className="text-xl font-semibold text-[#18252f]">
+
+                    {contact.operator}
+
+                  </h2>
+
+                  <p className="mt-1 text-sm text-slate-600">
+
+                    {contact.country}
+
+                  </p>
+
+                  <p className="mt-1 text-sm font-medium text-[#e40000]">
+
+                    {contact.department}
+
+                  </p>
+
+                </div>
+
+              </div>
+
+              {/* CONTACT DETAILS */}
+
+              <div className="mt-5 space-y-3">
+
+                {contactDetails.map(detail => {
+
+                  const Icon = detail.icon;
+
+                  const external =
+                    detail.href.startsWith('https://');
+
+                  return (
+
+                    <div
+                      key={detail.label}
+                      className="flex items-start gap-3 rounded-md border border-[#e9ecef] p-3.5"
+                    >
+
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#fff1f1] text-[#e40000]">
+
+                        <Icon size={20} aria-hidden="true" />
+
+                      </div>
+
+                      <div className="min-w-0">
+
+                        <h3 className="text-sm font-semibold text-[#18252f]">
+
+                          {detail.label}
+
+                        </h3>
+
+                        <div className="mt-1.5 break-words text-sm text-slate-600">
+
+                          {detail.href ? (
+
+                            <a
+                              href={detail.href}
+                              target={
+                                external
+                                  ? '_blank'
+                                  : undefined
+                              }
+                              rel={
+                                external
+                                  ? 'noopener noreferrer'
+                                  : undefined
+                              }
+                              className="font-medium text-[#e40000] hover:underline"
+                            >
+
+                              {detail.value}
+
+                            </a>
+
+                          ) : (
+
+                            <span>
+
+                              {detail.value || 'To be updated'}
+
+                            </span>
+
+                          )}
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  );
+                })}
+
+              </div>
+
+            </div>
+
+            {/* RIGHT SIDE - ENQUIRY FORM */}
+
+            <div className="rounded-lg border border-[#dfe3e8] bg-white p-5 sm:p-7">
+
+              <h2 className="text-xl font-semibold text-[#18252f]">
+
+                Send us a message
+
               </h2>
-              <p className="mt-1.5 text-sm text-[var(--color-text-secondary)]">
-                Complete the fields below to prepare a corporate inquiry.
+
+              <p className="mt-2 text-sm text-slate-600">
+
+                Complete the form below to contact our
+                Corporate RBT support team.
+
               </p>
 
-              {submittedNotice && (
-                <div
-                  role="status"
-                  className="mt-5 border border-[var(--color-primary)] bg-[var(--color-primary-subtle)] px-4 py-3 text-sm text-[var(--color-text-primary)]"
-                >
-                  Inquiry details validated. Message submission will be enabled once backend
-                  messaging services are integrated.
-                </div>
-              )}
+              <form
+                onSubmit={handleSubmit}
+                className="mt-5 space-y-4"
+              >
 
-              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <FormField
+                {/* FULL NAME */}
+
+                <div>
+
+                  <label
+                    htmlFor="fullName"
+                    className={labelClass}
+                  >
+
+                    Full Name
+                    <span className="text-[#e40000]"> *</span>
+
+                  </label>
+
+                  <input
                     id="fullName"
-                    label="Full Name"
-                    value={formState.fullName}
+                    name="fullName"
+                    type="text"
+                    value={form.fullName}
                     onChange={handleChange}
                     placeholder="Enter your full name"
-                    required
                     autoComplete="name"
-                    error={errors.fullName}
+                    className={inputClass}
+                    required
                   />
-                  <FormField
-                    id="organization"
-                    label="Organization"
-                    value={formState.organization}
+
+                </div>
+
+                {/* COMPANY NAME */}
+
+                <div>
+
+                  <label
+                    htmlFor="companyName"
+                    className={labelClass}
+                  >
+
+                    Company Name
+                    <span className="text-[#e40000]"> *</span>
+
+                  </label>
+
+                  <input
+                    id="companyName"
+                    name="companyName"
+                    type="text"
+                    value={form.companyName}
                     onChange={handleChange}
-                    placeholder="Company or entity name"
+                    placeholder="Enter company name"
                     autoComplete="organization"
+                    className={inputClass}
+                    required
                   />
+
                 </div>
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <FormField
+                {/* EMAIL ADDRESS */}
+
+                <div>
+
+                  <label
+                    htmlFor="email"
+                    className={labelClass}
+                  >
+
+                    Email Address
+                    <span className="text-[#e40000]"> *</span>
+
+                  </label>
+
+                  <input
                     id="email"
-                    label="Work Email"
+                    name="email"
                     type="email"
-                    value={formState.email}
+                    value={form.email}
                     onChange={handleChange}
-                    placeholder="name@company.com"
-                    required
+                    placeholder="Enter your email address"
                     autoComplete="email"
-                    error={errors.email}
-                  />
-                  <SelectField
-                    id="category"
-                    label="Inquiry Category"
-                    value={formState.category}
-                    onChange={handleChange}
-                    options={inquiryCategories}
+                    className={inputClass}
                     required
                   />
+
                 </div>
 
-                <FormField
-                  id="subject"
-                  label="Subject"
-                  value={formState.subject}
-                  onChange={handleChange}
-                  placeholder="Inquiry topic"
-                  required
-                  error={errors.subject}
-                />
+                {/* CONTACT NUMBER */}
 
-                <FormField
-                  id="message"
-                  label="Message"
-                  value={formState.message}
-                  onChange={handleChange}
-                  placeholder="Describe your corporate telecom or RBT inquiry"
-                  required
-                  multiline
-                  rows={4}
-                  error={errors.message}
-                />
+                <div>
 
-                <div className="flex justify-end pt-1">
-                  <Button type="submit" variant="primary" size="md">
-                    Submit Inquiry
-                  </Button>
+                  <label
+                    htmlFor="phone"
+                    className={labelClass}
+                  >
+
+                    Contact Number
+                    <span className="text-[#e40000]"> *</span>
+
+                  </label>
+
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    value={form.phone}
+                    onChange={handleChange}
+                    placeholder="Enter number with country code"
+                    autoComplete="tel"
+                    className={inputClass}
+                    required
+                  />
+
                 </div>
+
+                {/* ENQUIRY TYPE */}
+
+                <div>
+
+                  <label
+                    htmlFor="enquiryType"
+                    className={labelClass}
+                  >
+
+                    Enquiry Type
+                    <span className="text-[#e40000]"> *</span>
+
+                  </label>
+
+                  <select
+                    id="enquiryType"
+                    name="enquiryType"
+                    value={form.enquiryType}
+                    onChange={handleChange}
+                    className={inputClass}
+                    required
+                  >
+
+                    <option value="">
+                      Select enquiry type
+                    </option>
+
+                    {enquiryTypes.map(type => (
+
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+
+                    ))}
+
+                  </select>
+
+                </div>
+
+                {/* MESSAGE */}
+
+                <div>
+
+                  <label
+                    htmlFor="message"
+                    className={labelClass}
+                  >
+
+                    Your Message
+                    <span className="text-[#e40000]"> *</span>
+
+                  </label>
+
+                  <textarea
+                    id="message"
+                    name="message"
+                    value={form.message}
+                    onChange={handleChange}
+                    placeholder="Describe your enquiry..."
+                    rows={4}
+                    className={`${inputClass} resize-y`}
+                    required
+                  />
+
+                </div>
+
+                {/* SUBMIT BUTTON */}
+
+                <button
+                  type="submit"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#e40000] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#bd0000]"
+                >
+
+                  <Send size={17} />
+
+                  Submit Enquiry
+
+                </button>
+
+                {status && (
+
+                  <div
+                    role="status"
+                    className="rounded-md border border-[#d9e0e6] bg-[#f5f6f8] p-3 text-sm text-[#18252f]"
+                  >
+
+                    {status}
+
+                  </div>
+
+                )}
+
               </form>
+
             </div>
+
           </div>
-        </div>
-      </Section>
+
+          {/* OFFICE LOCATION MAP */}
+
+          <div className="mx-auto mt-6 max-w-6xl overflow-hidden rounded-lg border border-[#dfe3e8] bg-white">
+
+            <div className="p-5 sm:p-6">
+
+              <h2 className="text-xl font-semibold text-[#18252f]">
+
+                Our Office Location
+
+              </h2>
+
+              <p className="mt-2 text-sm text-slate-600">
+
+                {contact.isSample
+                  ? 'Sample city location — official office location will be updated.'
+                  : 'Find our office and get directions.'}
+
+              </p>
+
+            </div>
+
+            {/* INTERACTIVE GOOGLE MAP */}
+
+            <iframe
+              title={
+                contact.isSample
+                  ? 'Sample map of Brazzaville'
+                  : 'Airtel Office Location'
+              }
+              src={contact.mapEmbedUrl}
+              width="100%"
+              height="350"
+              style={{ border: 0 }}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+
+            {/* ADDRESS AND DIRECTIONS */}
+
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#e9ecef] p-5">
+
+              <div className="flex items-center gap-3">
+
+                <MapPin
+                  size={22}
+                  className="shrink-0 text-[#e40000]"
+                />
+
+                <div>
+
+                  <p className="text-sm font-semibold text-[#18252f]">
+
+                    {contact.isSample
+                      ? 'Sample Location'
+                      : 'Office Address'}
+
+                  </p>
+
+                  <p className="mt-1 text-sm text-slate-600">
+
+                    {contact.address}
+
+                  </p>
+
+                </div>
+
+              </div>
+
+              <a
+                href={contact.mapDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md border border-[#e40000] px-4 py-2.5 text-sm font-medium text-[#e40000] transition-colors hover:bg-[#fff1f1]"
+              >
+
+                <Navigation size={16} />
+
+                Get Directions
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </Container>
+
+      </section>
+
     </PageLayout>
+
   );
 };
