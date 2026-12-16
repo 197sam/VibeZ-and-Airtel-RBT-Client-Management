@@ -1,0 +1,5 @@
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from '../routing';
+import { SESSION } from '../utils/localAuth';
+let exchange:Promise<{name:string;email:string}>|undefined;
+export function GoogleCallbackPage(){const navigate=useNavigate();const [error,setError]=useState('');useEffect(()=>{let cancelled=false;exchange??=fetch('/api/auth/google/session',{method:'POST',credentials:'same-origin'}).then(async r=>{if(!r.ok)throw new Error('Google sign-in could not be completed.');return r.json();});exchange.then(user=>{if(!cancelled){sessionStorage.setItem(SESSION,JSON.stringify(user));exchange=undefined;navigate('/workspace',{replace:true});}}).catch(e=>{if(!cancelled){exchange=undefined;setError(e.message);}});return()=>{cancelled=true;};},[navigate]);return <main className="mx-auto max-w-lg p-8"><h1 className="text-xl font-semibold">{error||'Completing Google sign-in…'}</h1>{error&&<Link to="/login" className="mt-4 inline-block text-red-700">Return to login</Link>}</main>}

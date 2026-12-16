@@ -1,0 +1,1432 @@
+html[data-portal="vibez"] {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.1776 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.1776 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.1776 0 0);
+  --primary: oklch(0.8442 0.1722 84.9);
+  --primary-foreground: oklch(0.1776 0 0);
+  --secondary: oklch(0.975 0.006 88);
+  --secondary-foreground: oklch(0.1776 0 0);
+  --muted: oklch(0.968 0.004 88);
+  --muted-foreground: oklch(0.48 0.006 88);
+  --accent: oklch(0.94 0.06 88);
+  --accent-foreground: oklch(0.1776 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.91 0.005 88);
+  --input: oklch(0.91 0.005 88);
+  --ring: oklch(0.68 0.11 84.9);
+  --chart-1: oklch(0.8442 0.1722 84.9);
+  --chart-2: oklch(0.1776 0 0);
+  --chart-3: oklch(0.68 0.11 84.9);
+  --chart-4: oklch(0.48 0.006 88);
+  --chart-5: oklch(0.92 0.09 88);
+  --sidebar: oklch(0.985 0.003 88);
+  --sidebar-foreground: oklch(0.1776 0 0);
+  --sidebar-primary: oklch(0.8442 0.1722 84.9);
+  --sidebar-primary-foreground: oklch(0.1776 0 0);
+  --sidebar-accent: oklch(0.94 0.06 88);
+  --sidebar-accent-foreground: oklch(0.1776 0 0);
+  --sidebar-border: oklch(0.91 0.005 88);
+  --sidebar-ring: oklch(0.68 0.11 84.9);
+  --font-body: "DM Sans", sans-serif;
+  --shadow-card: 0 16px 34px -23px oklch(0.17 0 0 / 0.38);
+  --shadow-banner: 0 20px 48px -35px oklch(0.17 0 0 / 0.32);
+}
+html[data-portal="vibez"] .dark {
+  color-scheme: dark;
+  --background: oklch(0.1776 0 0);
+  --foreground: oklch(0.985 0.003 88);
+  --card: oklch(0.23 0 0);
+  --card-foreground: oklch(0.985 0.003 88);
+  --popover: oklch(0.23 0 0);
+  --popover-foreground: oklch(0.985 0.003 88);
+  --primary: oklch(0.8442 0.1722 84.9);
+  --primary-foreground: oklch(0.1776 0 0);
+  --secondary: oklch(0.29 0.006 88);
+  --secondary-foreground: oklch(0.985 0.003 88);
+  --muted: oklch(0.29 0.006 88);
+  --muted-foreground: oklch(0.72 0.006 88);
+  --accent: oklch(0.34 0.04 84.9);
+  --accent-foreground: oklch(0.985 0.003 88);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.8442 0.1722 84.9);
+  --chart-1: oklch(0.8442 0.1722 84.9);
+  --chart-2: oklch(0.985 0.003 88);
+  --chart-3: oklch(0.68 0.11 84.9);
+  --chart-4: oklch(0.72 0.006 88);
+  --chart-5: oklch(0.92 0.09 88);
+  --sidebar: oklch(0.23 0 0);
+  --sidebar-foreground: oklch(0.985 0.003 88);
+  --sidebar-primary: oklch(0.8442 0.1722 84.9);
+  --sidebar-primary-foreground: oklch(0.1776 0 0);
+  --sidebar-accent: oklch(0.34 0.04 84.9);
+  --sidebar-accent-foreground: oklch(0.985 0.003 88);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.8442 0.1722 84.9);
+}
+@layer  base {html[data-portal="vibez"] * {
+    border-color: var(--color-border);
+  }
+html[data-portal="vibez"] body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    min-width: 320px;
+    margin: 0;
+  }
+html[data-portal="vibez"] {
+    scroll-behavior: smooth;
+  }}
+html[data-portal="vibez"] .site-frame {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+html[data-portal="vibez"] .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in oklab, var(--color-background) 94%, transparent);
+  backdrop-filter: blur(14px);
+}
+html[data-portal="vibez"] .site-header__inner, html[data-portal="vibez"] .site-container, html[data-portal="vibez"] .site-footer__inner {
+  width: min(100% - 32px, 1240px);
+  margin-inline: auto;
+}
+html[data-portal="vibez"] .site-header__inner {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+html[data-portal="vibez"] .site-brand {
+  display: flex;
+  width: 158px;
+  flex: 0 0 auto;
+  align-items: center;
+}
+html[data-portal="vibez"] .site-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+html[data-portal="vibez"] .desktop-nav, html[data-portal="vibez"] .site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+html[data-portal="vibez"] .site-nav__link {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0 19px;
+  color: var(--color-foreground);
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+html[data-portal="vibez"] .site-nav__link:hover {
+  background: var(--color-secondary);
+}
+html[data-portal="vibez"] .site-nav__link--active, html[data-portal="vibez"] .site-nav__link--active:hover {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+html[data-portal="vibez"] .site-menu-toggle, html[data-portal="vibez"] .mobile-nav {
+  display: none;
+}
+html[data-portal="vibez"] .site-main {
+  flex: 1;
+}
+html[data-portal="vibez"] .home-content {
+  padding-top: 20px;
+}
+html[data-portal="vibez"] .hero-carousel {
+  position: relative;
+  min-height: 260px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-background);
+  box-shadow: var(--shadow-banner);
+  isolation: isolate;
+}
+html[data-portal="vibez"] .hero-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 26px 34px 42px;
+  animation: hero-arrive 500ms ease both;
+}
+html[data-portal="vibez"] .hero-slide__image {
+  position: absolute;
+  z-index: 0;
+  inset: 0 -12px 0 auto;
+  width: 57%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 74% center;
+  pointer-events: none;
+}
+html[data-portal="vibez"] .hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 53%;
+}
+html[data-portal="vibez"] .hero-title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--color-foreground);
+  font-size: 43px;
+  font-weight: 800;
+  line-height: 0.98;
+}
+html[data-portal="vibez"] .hero-title__accent {
+  color: var(--color-primary);
+}
+html[data-portal="vibez"] .hero-copy__description {
+  max-width: 410px;
+  margin: 12px 0 15px;
+  color: var(--color-muted-foreground);
+  font-size: 16px;
+  line-height: 1.45;
+}
+html[data-portal="vibez"] .hero-cta {
+  min-height: 40px;
+  border-radius: 999px;
+  padding-inline: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+html[data-portal="vibez"] .hero-cta svg {
+  color: var(--color-primary);
+}
+html[data-portal="vibez"] .carousel-pagination {
+  position: absolute;
+  z-index: 3;
+  bottom: 13px;
+  left: 34px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+html[data-portal="vibez"] .carousel-dot {
+  width: 8px;
+  min-width: 8px;
+  height: 8px;
+  min-height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-border);
+  padding: 0;
+  transition: width 180ms ease, background-color 180ms ease;
+}
+html[data-portal="vibez"] .carousel-dot--active, html[data-portal="vibez"] .carousel-dot--active:hover {
+  width: 25px;
+  background: var(--color-primary);
+}
+html[data-portal="vibez"] .carousel-controls {
+  position: absolute;
+  z-index: 3;
+  right: 16px;
+  bottom: 10px;
+  display: flex;
+  gap: 6px;
+}
+html[data-portal="vibez"] .carousel-control {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  box-shadow: var(--shadow-card);
+}
+html[data-portal="vibez"] .carousel-control:hover {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+html[data-portal="vibez"] .home-services {
+  padding-top: 23px;
+  scroll-margin-top: 94px;
+}
+html[data-portal="vibez"] .section-heading-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+html[data-portal="vibez"] .section-kicker {
+  margin: 0 0 4px;
+  color: var(--color-muted-foreground);
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+html[data-portal="vibez"] .section-heading, html[data-portal="vibez"] .page-heading h1, html[data-portal="vibez"] .about-copy h1 {
+  margin: 0;
+  color: var(--color-foreground);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+html[data-portal="vibez"] .service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+html[data-portal="vibez"] .service-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 168px;
+  grid-template-columns: 82px 1px minmax(0, 1fr);
+  align-items: center;
+  gap: 15px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
+  padding: 17px 17px 17px 15px;
+  color: var(--color-foreground);
+  text-decoration: none;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  isolation: isolate;
+}
+html[data-portal="vibez"] .service-card::before {
+  position: absolute;
+  z-index: -1;
+  right: -34px;
+  bottom: -48px;
+  width: 168px;
+  height: 106px;
+  border-radius: 65% 35% 0 0;
+  background: var(--color-primary);
+  content: "";
+  transform: rotate(-15deg);
+  transition: transform 240ms ease;
+}
+html[data-portal="vibez"] .service-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--color-primary) 62%, var(--color-border));
+  box-shadow: 0 18px 36px -23px oklch(0.17 0 0 / 0.45);
+}
+html[data-portal="vibez"] .service-card:hover::before {
+  transform: rotate(-15deg) scale(1.12);
+}
+html[data-portal="vibez"] .service-card__logo-frame {
+  display: grid;
+  width: 82px;
+  height: 82px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-background);
+}
+html[data-portal="vibez"] .service-card__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 220ms ease;
+}
+html[data-portal="vibez"] .service-card:hover .service-card__logo {
+  transform: scale(1.06);
+}
+html[data-portal="vibez"] .service-card__divider {
+  width: 1px;
+  height: 68px;
+  background: var(--color-border);
+}
+html[data-portal="vibez"] .service-card__details {
+  min-width: 0;
+  padding-right: 27px;
+}
+html[data-portal="vibez"] .service-card__name {
+  margin: 0;
+  color: var(--color-foreground);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+html[data-portal="vibez"] .service-card__country {
+  margin: 7px 0 0;
+  color: var(--color-foreground);
+  font-size: 13px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+html[data-portal="vibez"] .service-card__arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 11px;
+  z-index: 1;
+  display: grid;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  transition: transform 200ms ease;
+}
+html[data-portal="vibez"] .service-card:hover .service-card__arrow {
+  transform: translateX(3px);
+}
+html[data-portal="vibez"] .feature-strip {
+  margin: 22px 0 36px;
+}
+html[data-portal="vibez"] .feature-strip__items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-portal="vibez"] .feature-strip__item {
+  display: flex;
+  min-width: 0;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--color-foreground);
+  font-size: 15px;
+  font-weight: 650;
+  text-align: center;
+}
+html[data-portal="vibez"] .feature-strip__item + .feature-strip__item {
+  border-left: 1px solid var(--color-border);
+}
+html[data-portal="vibez"] .feature-strip__item svg {
+  flex: 0 0 auto;
+  color: var(--color-primary);
+}
+html[data-portal="vibez"] .site-footer {
+  position: relative;
+  overflow: hidden;
+  margin-top: 8px;
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+html[data-portal="vibez"] .site-footer::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: var(--color-primary);
+  content: "";
+}
+html[data-portal="vibez"] .site-footer__inner {
+  display: grid;
+  min-height: 156px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding-top: 17px;
+  padding-bottom: 22px;
+}
+html[data-portal="vibez"] .site-footer__copy p {
+  margin: 0;
+  color: var(--color-background);
+  font-size: 15px;
+  line-height: 1.45;
+}
+html[data-portal="vibez"] .site-footer__copy .site-footer__company {
+  margin: 2px 0 3px;
+  font-size: 21px;
+  font-weight: 800;
+}
+html[data-portal="vibez"] .site-footer__waveform {
+  width: 138px;
+  height: 76px;
+  color: var(--color-primary);
+  stroke-width: 1.5;
+}
+html[data-portal="vibez"] .directory-page, html[data-portal="vibez"] .about-page, html[data-portal="vibez"] .detail-page {
+  padding-top: 30px;
+  padding-bottom: 26px;
+}
+html[data-portal="vibez"] .page-heading {
+  margin-bottom: 20px;
+}
+html[data-portal="vibez"] .page-heading h1, html[data-portal="vibez"] .about-copy h1 {
+  font-size: 34px;
+}
+html[data-portal="vibez"] .page-heading__description, html[data-portal="vibez"] .about-copy p {
+  max-width: 610px;
+  margin: 10px 0 0;
+  color: var(--color-muted-foreground);
+  font-size: 16px;
+  line-height: 1.6;
+}
+html[data-portal="vibez"] .about-layout {
+  display: grid;
+  min-height: 310px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr);
+  align-items: center;
+  gap: 40px;
+  padding: 26px 0 18px;
+}
+html[data-portal="vibez"] .about-copy h1 {
+  max-width: 540px;
+}
+html[data-portal="vibez"] .about-mark {
+  display: grid;
+  min-height: 220px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-secondary);
+  padding: 28px;
+}
+html[data-portal="vibez"] .about-mark img {
+  display: block;
+  width: min(100%, 330px);
+  height: auto;
+}
+html[data-portal="vibez"] .detail-page {
+  display: flex;
+  min-height: 450px;
+  flex-direction: column;
+  gap: 28px;
+}
+html[data-portal="vibez"] .service-detail {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  flex: 1;
+  padding: 14px 0 45px;
+  text-align: center;
+}
+html[data-portal="vibez"] .service-detail__logo-frame {
+  display: grid;
+  width: 138px;
+  height: 138px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+}
+html[data-portal="vibez"] .service-detail__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+html[data-portal="vibez"] .service-detail__eyebrow {
+  margin: 20px 0 6px;
+  color: var(--color-muted-foreground);
+  font-size: 12px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+html[data-portal="vibez"] .service-detail h1 {
+  max-width: 100%;
+  margin: 0;
+  color: var(--color-foreground);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+html[data-portal="vibez"] .service-detail__country {
+  margin: 8px 0 0;
+  color: var(--color-muted-foreground);
+  font-size: 16px;
+}
+html[data-portal="vibez"] .service-back-link {
+  border-radius: 999px;
+  text-decoration: none;
+}
+html[data-portal="vibez"] .service-unavailable {
+  margin: auto;
+  text-align: center;
+}
+html[data-portal="vibez"] .service-unavailable h1 {
+  margin: 0;
+  font-size: 28px;
+}
+html[data-portal="vibez"] .service-unavailable p {
+  margin: 10px 0 18px;
+  color: var(--color-muted-foreground);
+}
+@keyframes hero-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media  (max-width: 900px) {html[data-portal="vibez"] .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+html[data-portal="vibez"] .service-card {
+    min-height: 156px;
+    grid-template-columns: 68px 1px minmax(0, 1fr);
+    gap: 12px;
+    padding: 15px 13px;
+  }
+html[data-portal="vibez"] .service-card__logo-frame {
+    width: 68px;
+    height: 68px;
+  }
+html[data-portal="vibez"] .service-card__name {
+    font-size: 17px;
+  }
+html[data-portal="vibez"] .about-layout {
+    gap: 24px;
+  }}
+@media  (max-width: 700px) {html[data-portal="vibez"] .site-header__inner {
+    min-height: 66px;
+  }
+html[data-portal="vibez"] .site-brand {
+    width: 132px;
+  }
+html[data-portal="vibez"] .desktop-nav {
+    display: none;
+  }
+html[data-portal="vibez"] .site-menu-toggle {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+  }
+html[data-portal="vibez"] .mobile-nav {
+    display: block;
+    border-top: 1px solid var(--color-border);
+    padding: 9px 16px 14px;
+  }
+html[data-portal="vibez"] .mobile-nav .site-nav__links {
+    width: min(100%, 1240px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin-inline: auto;
+  }
+html[data-portal="vibez"] .mobile-nav .site-nav__link {
+    justify-content: flex-start;
+    border-radius: 8px;
+    padding-inline: 13px;
+  }
+html[data-portal="vibez"] .home-content {
+    padding-top: 14px;
+  }
+html[data-portal="vibez"] .hero-carousel {
+    min-height: 220px;
+  }
+html[data-portal="vibez"] .hero-slide {
+    padding: 17px 16px 42px;
+  }
+html[data-portal="vibez"] .hero-slide__image {
+    right: -10px;
+    width: 49%;
+    object-position: 76% center;
+  }
+html[data-portal="vibez"] .hero-copy {
+    max-width: 60%;
+  }
+html[data-portal="vibez"] .hero-title {
+    font-size: 27px;
+  }
+html[data-portal="vibez"] .hero-copy__description {
+    max-width: 220px;
+    margin: 8px 0 10px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+html[data-portal="vibez"] .hero-cta {
+    min-height: 35px;
+    padding-inline: 14px;
+    font-size: 12px;
+  }
+html[data-portal="vibez"] .carousel-pagination {
+    bottom: 12px;
+    left: 16px;
+  }
+html[data-portal="vibez"] .carousel-controls {
+    right: 11px;
+    bottom: 7px;
+    gap: 4px;
+  }
+html[data-portal="vibez"] .carousel-control {
+    width: 29px;
+    min-width: 29px;
+    height: 29px;
+  }
+html[data-portal="vibez"] .home-services {
+    padding-top: 19px;
+  }
+html[data-portal="vibez"] .section-heading {
+    font-size: 21px;
+  }
+html[data-portal="vibez"] .feature-strip {
+    margin: 15px 0 24px;
+  }
+html[data-portal="vibez"] .feature-strip__items {
+    grid-template-columns: 1fr;
+  }
+html[data-portal="vibez"] .feature-strip__item {
+    min-height: 43px;
+    justify-content: flex-start;
+    padding-inline: 5px;
+    text-align: left;
+  }
+html[data-portal="vibez"] .feature-strip__item + .feature-strip__item {
+    border-top: 1px solid var(--color-border);
+    border-left: 0;
+  }
+html[data-portal="vibez"] .site-footer__inner {
+    min-height: 145px;
+  }
+html[data-portal="vibez"] .site-footer__copy p {
+    font-size: 13px;
+  }
+html[data-portal="vibez"] .site-footer__copy .site-footer__company {
+    max-width: 310px;
+    font-size: 17px;
+  }
+html[data-portal="vibez"] .site-footer__waveform {
+    width: 75px;
+    height: 54px;
+  }
+html[data-portal="vibez"] .directory-page, html[data-portal="vibez"] .about-page, html[data-portal="vibez"] .detail-page {
+    padding-top: 22px;
+  }
+html[data-portal="vibez"] .page-heading h1, html[data-portal="vibez"] .about-copy h1 {
+    font-size: 29px;
+  }
+html[data-portal="vibez"] .about-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 10px;
+  }
+html[data-portal="vibez"] .about-mark {
+    min-height: 180px;
+  }
+html[data-portal="vibez"] .detail-page {
+    min-height: 400px;
+  }}
+@media  (max-width: 500px) {html[data-portal="vibez"] .site-header__inner, html[data-portal="vibez"] .site-container, html[data-portal="vibez"] .site-footer__inner {
+    width: min(100% - 28px, 1240px);
+  }
+html[data-portal="vibez"] .hero-copy {
+    max-width: 59%;
+  }
+html[data-portal="vibez"] .hero-title {
+    font-size: 24px;
+  }
+html[data-portal="vibez"] .hero-copy__description {
+    max-width: 180px;
+    font-size: 12px;
+  }
+html[data-portal="vibez"] .hero-slide__image {
+    width: 48%;
+  }
+html[data-portal="vibez"] .service-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+html[data-portal="vibez"] .service-card {
+    min-height: 142px;
+    grid-template-columns: 68px 1px minmax(0, 1fr);
+  }
+html[data-portal="vibez"] .service-card__name {
+    font-size: 18px;
+  }
+html[data-portal="vibez"] .feature-strip__item {
+    font-size: 14px;
+  }
+html[data-portal="vibez"] .site-footer__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+html[data-portal="vibez"] .site-footer__copy .site-footer__company {
+    font-size: 15px;
+  }
+html[data-portal="vibez"] .site-footer__waveform {
+    width: 55px;
+  }}
+@media  (prefers-reduced-motion: reduce) {html[data-portal="vibez"] *, html[data-portal="vibez"] *::before, html[data-portal="vibez"] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }}
+html[data-portal="vibez"] { --font-body: "Inter", system-ui, sans-serif; --font-display: "Manrope", "Inter", system-ui, sans-serif; }
+html[data-portal="vibez"] .site-frame { background: #f7f8fa; color: #171717; }
+html[data-portal="vibez"] .site-header { background: rgba(255,255,255,.96); }
+html[data-portal="vibez"] .site-header__inner, html[data-portal="vibez"] .site-container, html[data-portal="vibez"] .site-footer__inner { width: min(calc(100% - 48px), 1200px); }
+html[data-portal="vibez"] .site-header__inner { min-height: 72px; }
+html[data-portal="vibez"] .site-brand { width: 142px; }
+html[data-portal="vibez"] .site-nav__link { font-weight: 600; }
+html[data-portal="vibez"] .home-content { padding-top: 24px; }
+html[data-portal="vibez"] .hero-carousel { min-height: 0; border: 1px solid #e7e7e7; border-radius: 22px; background: #fff; box-shadow: 0 14px 42px -32px #15151555; }
+html[data-portal="vibez"] .hero-viewport { overflow: hidden; }
+html[data-portal="vibez"] .hero-track { display: flex; touch-action: pan-y pinch-zoom; }
+html[data-portal="vibez"] .hero-slide { position: relative; inset: auto; flex: 0 0 100%; min-width: 0; min-height: 310px; display: flex; align-items: center; padding: 35px 40px 62px; animation: none; overflow: hidden; background: #fff; }
+html[data-portal="vibez"] .hero-slide__image { inset: 0 0 0 auto; width: 55%; height: 100%; object-fit: contain; object-position: center; }
+html[data-portal="vibez"] .hero-copy { max-width: 48%; }
+html[data-portal="vibez"] .hero-kicker { font-size: 10px; font-weight: 700; letter-spacing: .14em; color: #666; margin: 0 0 14px; }
+html[data-portal="vibez"] .hero-title { font-family: var(--font-display); font-size: clamp(32px, 4.5vw, 55px); line-height: 1.04; letter-spacing: -.045em; color: #151515; }
+html[data-portal="vibez"] .hero-title__accent { color: #a36b00; }
+html[data-portal="vibez"] .hero-copy__description { color: #555; margin: 14px 0 22px; }
+html[data-portal="vibez"] .hero-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; background: #171717; color: #fff; padding: 10px 20px; text-decoration: none; transition: background .2s; }
+html[data-portal="vibez"] .hero-cta:hover { background: #353535; }
+html[data-portal="vibez"] .hero-cta svg { color: #ffc107; }
+html[data-portal="vibez"] .carousel-pagination { bottom: 15px; left: 34px; gap: 2px; }
+html[data-portal="vibez"] .carousel-dot, html[data-portal="vibez"] .carousel-dot--active, html[data-portal="vibez"] .carousel-dot--active:hover { display: grid; place-items: center; width: 28px; height: 28px; min-width: 28px; min-height: 28px; background: transparent; cursor: pointer; }
+html[data-portal="vibez"] .carousel-dot::after { content: ""; height: 5px; width: 9px; border-radius: 99px; background: #c7c7c7; transition: width .2s, background .2s; }
+html[data-portal="vibez"] .carousel-dot--active::after { width: 24px; background: #e2a500; }
+html[data-portal="vibez"] .carousel-controls { bottom: 12px; right: 18px; gap: 6px; }
+html[data-portal="vibez"] .carousel-control { display: grid; place-items: center; width: 38px; min-width: 38px; height: 38px; cursor: pointer; background: #fff; color: #171717; border: 1px solid #ddd; }
+html[data-portal="vibez"] .carousel-control:hover { background: #ffc107; }
+html[data-portal="vibez"] .home-services { padding-top: 34px; }
+html[data-portal="vibez"] .section-heading-row { margin-bottom: 20px; }
+html[data-portal="vibez"] .section-kicker { letter-spacing: .13em; color: #735400; }
+html[data-portal="vibez"] .section-heading, html[data-portal="vibez"] .page-heading h1, html[data-portal="vibez"] .about-copy h1, html[data-portal="vibez"] .service-detail h1 { font-family: var(--font-display); letter-spacing: -.035em; font-size: clamp(26px,3vw,36px); }
+html[data-portal="vibez"] .section-description { margin: 8px 0 0; font-size: 14px; color: #656565; }
+html[data-portal="vibez"] .service-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+html[data-portal="vibez"] .service-card { display: flex; flex-direction: column; align-items: stretch; gap: 17px; min-height: 218px; border-radius: 18px; padding: 20px; background: #fff; border: 1px solid #e6e6e8; box-shadow: 0 4px 18px #17171706; color: #171717; }
+html[data-portal="vibez"] .service-card::before { display: none; }
+html[data-portal="vibez"] .service-card__logo-frame { width: 66px; height: 66px; border-radius: 16px; background: #fff; }
+html[data-portal="vibez"] .service-card__logo { object-fit: contain; }
+html[data-portal="vibez"] .service-card__details { display: flex; flex-direction: column; gap: 7px; padding: 0; min-width: 0; }
+html[data-portal="vibez"] .service-card__name { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 750; line-height: 1.22; letter-spacing: -.025em; color: #171717; overflow-wrap: anywhere; }
+html[data-portal="vibez"] .service-card__country { display: flex; align-items: flex-start; gap: 5px; margin: 0; font-size: 13px; line-height: 1.4; color: #666; }
+html[data-portal="vibez"] .service-card__country svg { flex-shrink: 0; margin-top: 2px; }
+html[data-portal="vibez"] .service-card__bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; border-top: 1px solid #eee; padding-top: 12px; color: #555; font-size: 12px; font-weight: 600; }
+html[data-portal="vibez"] .service-card__arrow { position: static; flex: 0 0 36px; width: 36px; height: 36px; background: #ffc107; color: #171717; }
+html[data-portal="vibez"] .service-card:hover { border-color: #e6b000; box-shadow: 0 14px 30px #17171710; transform: translateY(-4px); }
+html[data-portal="vibez"] .service-card:hover .service-card__arrow { transform: translate(2px,-2px); }
+html[data-portal="vibez"] .service-card:active { transform: scale(.99); }
+html[data-portal="vibez"] .site-frame a:focus-visible, html[data-portal="vibez"] .site-frame button:focus-visible { outline: 2px solid #9b7000; outline-offset: 3px; }
+html[data-portal="vibez"] .feature-strip { margin: 28px 0 38px; padding: 16px; background: #fff; border: 1px solid #e8e8e8; border-radius: 16px; }
+html[data-portal="vibez"] .site-footer { background: #151515; color: #fff; margin-top: 0; }
+html[data-portal="vibez"] .site-footer::before { height: 3px; border-radius: 0; background: #ffc107; }
+html[data-portal="vibez"] .site-footer__inner { grid-template-columns: 1.25fr .6fr 1fr; align-items: start; padding: 36px 0 18px; gap: 24px; }
+html[data-portal="vibez"] .site-footer__copy p { color: #c8c8c8; line-height: 1.6; }
+html[data-portal="vibez"] .site-footer__copy .site-footer__wordmark { color: #fff; font-family: var(--font-display); font-size: 32px; font-weight: 800; letter-spacing: -.05em; margin-bottom: 7px; }
+html[data-portal="vibez"] .site-footer__wordmark span { color: #ffc107; }
+html[data-portal="vibez"] .site-footer__copy .site-footer__company { color: #fff; font-size: 16px; font-weight: 700; }
+html[data-portal="vibez"] .footer-links { display: flex; flex-direction: column; gap: 9px; font-size: 14px; }
+html[data-portal="vibez"] .footer-links p { color: #ffc107; font-weight: 700; margin: 0; }
+html[data-portal="vibez"] .footer-links a { color: #d3d3d3; text-decoration: none; }
+html[data-portal="vibez"] .footer-links a:hover { color: #ffc107; }
+html[data-portal="vibez"] .footer-bottom { grid-column: 1/-1; padding-top: 16px; border-top: 1px solid #ffffff22; color: #aaa; font-size: 12px; }
+@media (max-width: 900px) {html[data-portal="vibez"] .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-portal="vibez"] .hero-slide { min-height: 280px; padding: 26px 28px 60px; }}
+@media (max-width: 700px) {html[data-portal="vibez"] .site-header__inner, html[data-portal="vibez"] .site-container, html[data-portal="vibez"] .site-footer__inner { width: calc(100% - 32px); }
+html[data-portal="vibez"] .site-header__inner { min-height: 62px; }
+html[data-portal="vibez"] .site-brand { width: 116px; }
+html[data-portal="vibez"] .mobile-nav { padding: 6px 16px 12px; }
+html[data-portal="vibez"] .home-content { padding-top: 15px; }
+html[data-portal="vibez"] .hero-carousel { border-radius: 16px; }
+html[data-portal="vibez"] .hero-slide { min-height: 240px; padding: 20px 17px 58px; }
+html[data-portal="vibez"] .hero-copy { max-width: 58%; }
+html[data-portal="vibez"] .hero-kicker { font-size: 8px; letter-spacing: .08em; margin-bottom: 9px; }
+html[data-portal="vibez"] .hero-title { font-size: clamp(24px, 5.7vw, 36px); }
+html[data-portal="vibez"] .hero-slide__image { width: 48%; object-position: center; }
+html[data-portal="vibez"] .hero-copy__description { font-size: 12px; line-height: 1.45; margin: 10px 0 13px; }
+html[data-portal="vibez"] .hero-cta { font-size: 11px; min-height: 40px; padding: 8px 12px; gap: 5px; }
+html[data-portal="vibez"] .carousel-pagination { left: 12px; bottom: 13px; }
+html[data-portal="vibez"] .carousel-controls { right: 10px; bottom: 9px; gap: 4px; }
+html[data-portal="vibez"] .carousel-control { width: 40px; min-width: 40px; height: 40px; }
+html[data-portal="vibez"] .home-services { padding-top: 25px; }
+html[data-portal="vibez"] .service-grid { gap: 12px; }
+html[data-portal="vibez"] .service-card { padding: 14px; gap: 12px; min-height: 194px; border-radius: 14px; }
+html[data-portal="vibez"] .service-card__logo-frame { width: 53px; height: 53px; border-radius: 12px; }
+html[data-portal="vibez"] .service-card__name { font-size: 16px; }
+html[data-portal="vibez"] .service-card__country { font-size: 11px; }
+html[data-portal="vibez"] .service-card__bottom { font-size: 10px; padding-top: 9px; gap: 4px; }
+html[data-portal="vibez"] .service-card__arrow { width: 30px; height: 30px; flex-basis: 30px; }
+html[data-portal="vibez"] .site-footer__inner { grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 25px; }
+html[data-portal="vibez"] .site-footer__copy:first-child { grid-column: 1/-1; }
+html[data-portal="vibez"] .feature-strip { padding: 12px; margin: 20px 0 25px; }}
+@media (max-width: 359px) {html[data-portal="vibez"] .service-grid { grid-template-columns: 1fr; }
+html[data-portal="vibez"] .hero-slide { min-height: 245px; }
+html[data-portal="vibez"] .hero-copy { max-width: 62%; }
+html[data-portal="vibez"] .hero-title { font-size: 23px; }}
+@media (prefers-reduced-motion: reduce) {html[data-portal="vibez"] .service-card:hover, html[data-portal="vibez"] .service-card:hover .service-card__arrow, html[data-portal="vibez"] .service-card:hover .service-card__logo { transform: none; }}
+html[data-portal="vibez"] .site-frame { background: radial-gradient(ellipse at 100% 0%, #fff1b9 0, transparent 24%), radial-gradient(ellipse at 0% 48%, #fff7d8 0, transparent 24%), #fff; }
+html[data-portal="vibez"] .site-header { position: relative; background: transparent; border: 0; backdrop-filter: none; box-shadow: none; }
+html[data-portal="vibez"] .site-header__inner { min-height: 80px; position: relative; }
+html[data-portal="vibez"] .desktop-nav { position: absolute; left: 50%; transform: translateX(-50%); }
+html[data-portal="vibez"] .site-brand img { mix-blend-mode: multiply; }
+html[data-portal="vibez"] .site-nav__link { font-size: 16px; font-weight: 700; }
+html[data-portal="vibez"] .site-nav__link--active, html[data-portal="vibez"] .site-nav__link--active:hover { background: #ffc107; color: #111; }
+html[data-portal="vibez"] .home-content { padding-top: 0; }
+html[data-portal="vibez"] .hero-carousel { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+html[data-portal="vibez"] .hero-slide { background: transparent; min-height: clamp(320px, 34vw, 440px); padding: 28px 16px 55px; }
+html[data-portal="vibez"] .hero-slide__image { width: 57%; object-fit: contain; mix-blend-mode: multiply; }
+html[data-portal="vibez"] .hero-copy { max-width: 47%; }
+html[data-portal="vibez"] .hero-title { font-size: clamp(38px, 5.3vw, 72px); line-height: .99; font-weight: 800; letter-spacing: -.06em; }
+html[data-portal="vibez"] .hero-title__accent { color: #d9a000; }
+html[data-portal="vibez"] .hero-copy__description { font-size: clamp(16px, 2vw, 23px); line-height: 1.35; max-width: 380px; }
+html[data-portal="vibez"] .hero-cta { border-radius: 999px; padding: 12px 24px; font-weight: 650; }
+html[data-portal="vibez"] .carousel-pagination { left: 16px; bottom: 8px; }
+html[data-portal="vibez"] .carousel-controls { bottom: 8px; }
+html[data-portal="vibez"] .carousel-control { border: 0; background: #fff8dd; border-radius: 50%; }
+html[data-portal="vibez"] .home-services { padding-top: 20px; }
+html[data-portal="vibez"] .service-grid { gap: 20px; }
+html[data-portal="vibez"] .service-card { display: grid; grid-template-columns: clamp(56px, 7vw, 90px) 1px minmax(0,1fr); align-items: center; gap: 15px; min-height: 156px; padding: 20px 17px 38px; border-radius: 22px; border: 1px solid #ededeb; background: linear-gradient(145deg,#fff,#fdfdfb); box-shadow: 0 12px 24px -16px #28251c60, 0 3px 8px #17171705; }
+html[data-portal="vibez"] .service-card__logo-frame { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; background: transparent; }
+html[data-portal="vibez"] .service-card__divider { height: 65px; background: #d4d4d4; }
+html[data-portal="vibez"] .service-card__details { gap: 6px; position: relative; z-index: 1; }
+html[data-portal="vibez"] .service-card__name { font-size: clamp(17px, 1.8vw, 23px); font-weight: 800; line-height: 1.13; overflow-wrap: normal; }
+html[data-portal="vibez"] .service-card__country { display: block; font-size: 13px; line-height: 1.35; color: #535353; overflow-wrap: anywhere; }
+html[data-portal="vibez"] .service-card__wave { position: absolute; right: -1px; bottom: -1px; width: 60%; height: 43px; pointer-events: none; z-index: 0; }
+html[data-portal="vibez"] .service-card__arrow { position: absolute; right: 12px; bottom: 9px; width: 30px; height: 30px; background: #ffca08; }
+html[data-portal="vibez"] .service-card:hover { transform: translateY(-4px); border-color: #eac74f; box-shadow: 0 18px 34px -18px #63521e60; }
+html[data-portal="vibez"] .service-card:hover .service-card__arrow { transform: translateX(3px); }
+html[data-portal="vibez"] .feature-strip { background: transparent; border: 0; margin: 28px 0 20px; padding: 8px 0; }
+html[data-portal="vibez"] .site-footer { background: transparent; margin: 0; overflow: hidden; }
+html[data-portal="vibez"] .site-footer::before { display: none; }
+html[data-portal="vibez"] .footer-wave { display: block; width: 100%; height: clamp(45px,7vw,100px); }
+html[data-portal="vibez"] .site-footer__inner { width: 100%; background: #181818; padding: 12px max(24px,calc((100% - 1200px)/2)) 30px; grid-template-columns: minmax(0,1fr) auto; min-height: 140px; align-items: center; gap: 20px; }
+html[data-portal="vibez"] .site-footer__copy .site-footer__company { font-size: clamp(16px,2vw,24px); letter-spacing: -.02em; }
+html[data-portal="vibez"] .site-footer__copy .footer-copyright { font-size: 11px; margin-top: 14px; color: #aaa; }
+html[data-portal="vibez"] .footer-equalizer { display: flex; align-items: flex-end; height: 85px; gap: 5px; }
+html[data-portal="vibez"] .footer-equalizer i { width: 6px; border-radius: 9px; background: linear-gradient(#ffcb25,#ffcb2509); opacity: .65; }
+@media (max-width: 900px) {html[data-portal="vibez"] .service-card { grid-template-columns: 72px 1px minmax(0,1fr); }}
+@media (max-width: 700px) {html[data-portal="vibez"] .desktop-nav { position: static; transform: none; }
+html[data-portal="vibez"] .site-header__inner { min-height: 65px; }
+html[data-portal="vibez"] .mobile-nav { background: #fffdf5; border: 0; box-shadow: none; }
+html[data-portal="vibez"] .hero-slide { min-height: 290px; padding: 20px 0 48px; }
+html[data-portal="vibez"] .hero-title { font-size: clamp(29px,6.7vw,43px); }
+html[data-portal="vibez"] .hero-copy { max-width: 52%; }
+html[data-portal="vibez"] .hero-slide__image { width: 50%; }
+html[data-portal="vibez"] .hero-copy__description { font-size: 13px; }
+html[data-portal="vibez"] .hero-cta { padding: 9px 12px; font-size: 12px; }
+html[data-portal="vibez"] .carousel-pagination { left: 0; }
+html[data-portal="vibez"] .service-grid { grid-template-columns: 1fr; gap: 12px; }
+html[data-portal="vibez"] .service-card { grid-template-columns: 70px 1px minmax(0,1fr); min-height: 124px; padding: 15px 17px 29px; border-radius: 18px; }
+html[data-portal="vibez"] .service-card__name { font-size: 19px; }
+html[data-portal="vibez"] .service-card__country { font-size: 13px; }
+html[data-portal="vibez"] .service-card__divider { height: 54px; }
+html[data-portal="vibez"] .service-card__wave { width: 48%; height: 35px; }
+html[data-portal="vibez"] .site-footer__inner { padding: 8px 20px 24px; grid-template-columns: minmax(0,1fr) auto; }
+html[data-portal="vibez"] .site-footer__copy:first-child { grid-column: auto; }
+html[data-portal="vibez"] .footer-equalizer { height: 55px; gap: 3px; }
+html[data-portal="vibez"] .footer-equalizer i { width: 3px; }
+html[data-portal="vibez"] .feature-strip__item { font-size: 11px; gap: 4px; }
+html[data-portal="vibez"] .feature-strip__item svg { width: 20px; }}
+@media (min-width: 520px) and (max-width: 700px) {html[data-portal="vibez"] .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-portal="vibez"] .service-card { grid-template-columns: 47px 1px minmax(0,1fr); gap: 8px; }
+html[data-portal="vibez"] .service-card__name { font-size: 16px; }}
+@media (prefers-reduced-motion: reduce) {html[data-portal="vibez"] .service-card:hover, html[data-portal="vibez"] .service-card:hover .service-card__arrow { transform: none; }}
+html[data-portal="vibez"] .site-header__inner, html[data-portal="vibez"] .site-container { width: min(calc(100% - 48px), 1320px); }
+html[data-portal="vibez"] .hero-slide { min-height: clamp(260px, 25vw, 325px); padding: 15px 16px 43px; }
+html[data-portal="vibez"] .hero-title { font-size: clamp(34px, 4.5vw, 58px); }
+html[data-portal="vibez"] .hero-copy__description { font-size: clamp(15px, 1.6vw, 20px); margin: 12px 0 16px; }
+html[data-portal="vibez"] .hero-cta { min-height: 42px; padding: 9px 21px; }
+html[data-portal="vibez"] .home-services { padding-top: 16px; }
+html[data-portal="vibez"] .service-grid { gap: 22px; }
+html[data-portal="vibez"] .service-card { min-height: 190px; grid-template-columns: clamp(65px, 7.5vw, 102px) 1px minmax(0, 1fr); padding: 24px 20px 42px; gap: 16px; }
+html[data-portal="vibez"] .service-card__logo-frame { width: 100%; height: auto; aspect-ratio: 1; }
+html[data-portal="vibez"] .service-card__divider { height: 76px; }
+html[data-portal="vibez"] .service-card__name { font-size: clamp(19px, 1.8vw, 24px); overflow-wrap: anywhere; }
+html[data-portal="vibez"] .service-card__country { font-size: 14px; }
+html[data-portal="vibez"] .service-card__wave { height: 51px; }
+html[data-portal="vibez"] .service-card__arrow { width: 35px; height: 35px; }
+@media  (max-width: 900px) {html[data-portal="vibez"] .hero-slide { min-height: 250px; }
+html[data-portal="vibez"] .service-card { grid-template-columns: 78px 1px minmax(0, 1fr); min-height: 174px; padding: 20px 16px 39px; gap: 12px; }}
+@media  (max-width: 700px) {html[data-portal="vibez"] .site-header__inner, html[data-portal="vibez"] .site-container { width: calc(100% - 32px); }
+html[data-portal="vibez"] .hero-slide { min-height: 232px; padding: 12px 0 40px; }
+html[data-portal="vibez"] .hero-title { font-size: clamp(23px, 5.8vw, 35px); }
+html[data-portal="vibez"] .hero-copy__description { font-size: 12px; margin: 9px 0 12px; }
+html[data-portal="vibez"] .hero-cta { min-height: 40px; padding: 8px 11px; font-size: 11px; }
+html[data-portal="vibez"] .service-grid { grid-template-columns: 1fr; gap: 14px; }
+html[data-portal="vibez"] .service-card { min-height: 154px; grid-template-columns: 82px 1px minmax(0, 1fr); padding: 18px 16px 38px; gap: 13px; }
+html[data-portal="vibez"] .service-card__name { font-size: 20px; }
+html[data-portal="vibez"] .service-card__country { font-size: 13px; }
+html[data-portal="vibez"] .service-card__divider { height: 65px; }
+html[data-portal="vibez"] .service-card__wave { height: 42px; }}
+@media  (min-width: 520px) and (max-width: 700px) {html[data-portal="vibez"] .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-portal="vibez"] .service-card { grid-template-columns: 55px 1px minmax(0,1fr); gap: 9px; padding-inline: 12px; }
+html[data-portal="vibez"] .service-card__name { font-size: 17px; }}
+@media  (max-width: 359px) {html[data-portal="vibez"] .service-card { grid-template-columns: 65px 1px minmax(0,1fr); gap: 10px; }
+html[data-portal="vibez"] .service-card__name { font-size: 18px; }
+html[data-portal="vibez"] .hero-copy { max-width: 55%; }
+html[data-portal="vibez"] .hero-slide__image { width: 45%; }}
+html[data-portal="vibez"] {
+  --primary: oklch(0.57 0.24 317);
+  --primary-foreground: oklch(0.99 0.008 310);
+  --secondary: oklch(0.982 0.016 310);
+  --secondary-foreground: oklch(0.24 0.08 315);
+  --muted: oklch(0.978 0.012 310);
+  --muted-foreground: oklch(0.46 0.04 315);
+  --accent: oklch(0.95 0.05 315);
+  --accent-foreground: oklch(0.24 0.08 315);
+  --border: oklch(0.92 0.018 315);
+  --input: oklch(0.92 0.018 315);
+  --ring: oklch(0.57 0.24 317);
+  --chart-1: oklch(0.57 0.24 317);
+  --chart-2: oklch(0.31 0.09 315);
+  --chart-3: oklch(0.72 0.11 320);
+  --chart-4: oklch(0.91 0.03 315);
+  --chart-5: oklch(0.84 0.07 318);
+  --sidebar-primary: oklch(0.57 0.24 317);
+  --sidebar-primary-foreground: oklch(0.99 0.008 310);
+  --sidebar-accent: oklch(0.95 0.05 315);
+  --sidebar-accent-foreground: oklch(0.24 0.08 315);
+  --shadow-card: 0 16px 40px -28px rgba(84, 24, 140, 0.28);
+  --shadow-banner: 0 24px 55px -34px rgba(97, 28, 169, 0.28);
+}
+html[data-portal="vibez"] body {
+  background:
+    radial-gradient(circle at top right, rgba(169, 104, 255, 0.1), transparent 28%),
+    linear-gradient(180deg, #fff 0%, #fffafd 100%);
+}
+html[data-portal="vibez"] .site-header {
+  border-bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px);
+}
+html[data-portal="vibez"] .site-header__inner, html[data-portal="vibez"] .site-container, html[data-portal="vibez"] .site-footer__inner {
+  width: min(100% - 40px, 1260px);
+}
+html[data-portal="vibez"] .site-header__inner {
+  min-height: 88px;
+  gap: 20px;
+}
+html[data-portal="vibez"] .site-brand {
+  width: 170px;
+}
+html[data-portal="vibez"] .site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+html[data-portal="vibez"] .site-rbt-pill, html[data-portal="vibez"] .mobile-nav__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid rgba(126, 70, 185, 0.28);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff, #fcf8ff);
+  padding: 11px 18px;
+  color: #5c2097;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 26px -26px rgba(96, 33, 164, 0.72);
+}
+html[data-portal="vibez"] .mobile-nav__pill {
+  justify-content: center;
+  margin-top: 10px;
+}
+html[data-portal="vibez"] .site-nav__links {
+  gap: 10px;
+}
+html[data-portal="vibez"] .site-nav__link {
+  min-height: 46px;
+  padding: 0 21px;
+  color: #241340;
+  font-size: 16px;
+  font-weight: 700;
+}
+html[data-portal="vibez"] .site-nav__link:hover {
+  background: rgba(146, 85, 214, 0.08);
+}
+html[data-portal="vibez"] .site-nav__link--active, html[data-portal="vibez"] .site-nav__link--active:hover {
+  background: linear-gradient(135deg, #a628f4, #7d25da);
+  color: #fff;
+  box-shadow: 0 12px 28px -20px rgba(125, 37, 218, 0.76);
+}
+html[data-portal="vibez"] .site-menu-toggle {
+  border-radius: 14px;
+  color: #6620b2;
+}
+html[data-portal="vibez"] .mobile-nav {
+  display: none;
+}
+html[data-portal="vibez"] .home-content {
+  padding-top: 10px;
+}
+html[data-portal="vibez"] .hero-carousel {
+  min-height: 340px;
+  overflow: visible;
+  border: 0;
+  border-radius: 30px;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-portal="vibez"] .home-services {
+  padding-top: 24px;
+  scroll-margin-top: 94px;
+}
+html[data-portal="vibez"] .site-frame .service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+html[data-portal="vibez"] .site-frame .service-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(72px, 7.5vw, 102px) 1px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  min-height: 190px;
+  padding: 24px 20px 46px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #e9e2ef;
+  border-radius: 22px;
+  background: #fff;
+  color: #171228;
+  text-decoration: none;
+  box-shadow: 0 12px 25px -16px #44215c50, 0 3px 8px #32154c08;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+html[data-portal="vibez"] .site-frame .service-card::before { display: none; }
+html[data-portal="vibez"] .site-frame .service-card__logo-frame {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+html[data-portal="vibez"] .site-frame .service-card__logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  transition: transform 220ms ease;
+}
+html[data-portal="vibez"] .site-frame .service-card__divider {
+  width: 1px;
+  height: 76px;
+  background: #ded7e5;
+}
+html[data-portal="vibez"] .site-frame .service-card__details {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 0;
+}
+html[data-portal="vibez"] .site-frame .service-card__name {
+  display: block;
+  margin: 0;
+  font-family: var(--font-display, var(--font-body, system-ui));
+  font-size: clamp(19px, 1.65vw, 24px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.16;
+  color: #171228;
+  overflow-wrap: anywhere;
+}
+html[data-portal="vibez"] .site-frame .service-card__country {
+  display: block;
+  margin: 0;
+  color: #625b6b;
+  font-size: 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+html[data-portal="vibez"] .site-frame .service-card__wave {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 60%;
+  height: 51px;
+  z-index: 0;
+  pointer-events: none;
+}
+html[data-portal="vibez"] .site-frame .service-card__arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 9px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #7900b5;
+  color: #fff;
+  transition: transform 220ms ease, background 220ms ease;
+}
+html[data-portal="vibez"] .site-frame .service-card__cta { display: none; }
+@media  (hover: hover) {html[data-portal="vibez"] .site-frame .service-card:hover {
+    transform: translateY(-4px);
+    border-color: #bb92e5;
+    box-shadow: 0 18px 35px -18px #5e218659;
+  }
+html[data-portal="vibez"] .site-frame .service-card:hover .service-card__arrow {
+    transform: translateX(3px);
+    background: #580083;
+  }
+html[data-portal="vibez"] .site-frame .service-card:hover .service-card__logo { transform: scale(1.04); }}
+html[data-portal="vibez"] .site-frame .service-card:active { transform: scale(.99); }
+html[data-portal="vibez"] .site-frame .service-card:focus-visible {
+  outline: 2px solid #7900b5;
+  outline-offset: 3px;
+}
+@media  (max-width: 1023px) {html[data-portal="vibez"] .site-frame .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+html[data-portal="vibez"] .site-frame .service-card { grid-template-columns: 78px 1px minmax(0, 1fr); min-height: 174px; padding: 20px 16px 42px; gap: 12px; }}
+@media  (max-width: 679px) {html[data-portal="vibez"] .site-frame .service-grid { grid-template-columns: 1fr; gap: 14px; }
+html[data-portal="vibez"] .site-frame .service-card { grid-template-columns: 82px 1px minmax(0, 1fr); min-height: 154px; padding: 18px 16px 38px; gap: 13px; border-radius: 18px; }
+html[data-portal="vibez"] .site-frame .service-card__name { font-size: 20px; }
+html[data-portal="vibez"] .site-frame .service-card__country { font-size: 13px; }
+html[data-portal="vibez"] .site-frame .service-card__divider { height: 65px; }
+html[data-portal="vibez"] .site-frame .service-card__wave { width: 52%; height: 42px; }
+html[data-portal="vibez"] .site-frame .service-card__arrow { width: 32px; height: 32px; bottom: 7px; }}
+@media  (max-width: 359px) {html[data-portal="vibez"] .site-frame .service-card { grid-template-columns: 65px 1px minmax(0, 1fr); gap: 10px; }
+html[data-portal="vibez"] .site-frame .service-card__name { font-size: 18px; }}
+@media  (prefers-reduced-motion: reduce) {html[data-portal="vibez"] .site-frame .service-card, html[data-portal="vibez"] .site-frame .service-card__logo, html[data-portal="vibez"] .site-frame .service-card__arrow { transition: none; }
+html[data-portal="vibez"] .site-frame .service-card:hover, html[data-portal="vibez"] .site-frame .service-card:active, html[data-portal="vibez"] .site-frame .service-card:hover .service-card__logo, html[data-portal="vibez"] .site-frame .service-card:hover .service-card__arrow { transform: none; }}
+html[data-portal="vibez"] .feature-strip {
+  margin: 28px 0 42px;
+}
+html[data-portal="vibez"] .feature-strip__item {
+  min-height: 52px;
+  color: #201537;
+  font-size: 15px;
+  font-weight: 700;
+}
+html[data-portal="vibez"] .feature-strip__item + .feature-strip__item {
+  border-left: 1px solid rgba(124, 84, 174, 0.18);
+}
+html[data-portal="vibez"] .feature-strip__item svg {
+  color: #8f24de;
+}
+html[data-portal="vibez"] .site-footer {
+  margin-top: 12px;
+  background:
+    radial-gradient(circle at 88% 85%, rgba(193, 149, 255, 0.46), rgba(193, 149, 255, 0) 16%),
+    linear-gradient(180deg, #ffffff 0%, #ffffff 16%, #fffaff 100%);
+  color: #281446;
+  border-top: 1px solid rgba(122, 68, 188, 0.12);
+}
+html[data-portal="vibez"] .site-footer::before {
+  display: none;
+}
+html[data-portal="vibez"] .site-footer__inner {
+  min-height: 180px;
+  align-items: end;
+  padding-top: 28px;
+  padding-bottom: 34px;
+}
+html[data-portal="vibez"] .site-footer__copy p {
+  color: rgba(40, 20, 70, 0.8);
+}
+html[data-portal="vibez"] .site-footer__copy .site-footer__company {
+  color: #2b1650;
+  font-size: 22px;
+}
+html[data-portal="vibez"] .footer-copyright {
+  margin-top: 10px !important;
+  color: rgba(40, 20, 70, 0.62) !important;
+  font-size: 13px !important;
+}
+html[data-portal="vibez"] .footer-equalizer {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  width: 150px;
+  height: 88px;
+}
+html[data-portal="vibez"] .footer-equalizer i {
+  display: block;
+  width: 8px;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, #c78cf7 0%, #8f24de 100%);
+  opacity: 0.85;
+  animation: footerBeat 1.8s ease-in-out infinite;
+}
+html[data-portal="vibez"] .footer-equalizer i:nth-child(odd) {
+  animation-delay: -0.25s;
+}
+@keyframes footerBeat {
+  0%, 100% { transform: scaleY(0.84); opacity: 0.72; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+@media  (max-width: 960px) {html[data-portal="vibez"] .site-rbt-pill {
+    display: none;
+  }
+html[data-portal="vibez"] .desktop-nav {
+    display: none;
+  }
+html[data-portal="vibez"] .site-menu-toggle, html[data-portal="vibez"] .mobile-nav {
+    display: flex;
+  }
+html[data-portal="vibez"] .mobile-nav {
+    flex-direction: column;
+    gap: 10px;
+    width: min(100% - 40px, 1260px);
+    margin: 0 auto 12px;
+    padding: 14px;
+    border: 1px solid rgba(125, 64, 193, 0.12);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 18px 32px -28px rgba(96, 33, 164, 0.2);
+  }
+html[data-portal="vibez"] .mobile-nav .site-nav__links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+html[data-portal="vibez"] .mobile-nav .site-nav__link {
+    width: 100%;
+  }}
+@media  (max-width: 640px) {html[data-portal="vibez"] .site-header__inner, html[data-portal="vibez"] .site-container, html[data-portal="vibez"] .site-footer__inner {
+    width: min(100% - 24px, 1260px);
+  }
+html[data-portal="vibez"] .site-header__inner {
+    min-height: 78px;
+  }
+html[data-portal="vibez"] .site-brand {
+    width: 138px;
+  }
+html[data-portal="vibez"] .hero-carousel {
+    min-height: 270px;
+  }
+html[data-portal="vibez"] .feature-strip__items {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+html[data-portal="vibez"] .feature-strip__item + .feature-strip__item {
+    border-left: 0;
+  }
+html[data-portal="vibez"] .site-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }}
+html[data-portal="vibez"] .home-content { padding-top: 0; }
+html[data-portal="vibez"] .home-services { padding-top: clamp(16px, 2.5vw, 32px); }
+html[data-portal="vibez"] .site-footer.site-footer--spectrum {
+  --spectrum-deep: #34045E;
+  --spectrum-purple: #9209B8;
+  --spectrum-magenta: #D92691;
+  --spectrum-orange: #FF9D35;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+html[data-portal="vibez"] .site-footer.site-footer--spectrum::before, html[data-portal="vibez"] .site-footer.site-footer--spectrum::after { display: none; }
+html[data-portal="vibez"] .site-footer--spectrum .spectrum-wave-cap {
+  display: block;
+  width: 100%;
+  height: clamp(64px, 7.2vw, 106px);
+  margin-bottom: -1px;
+  overflow: hidden;
+}
+html[data-portal="vibez"] .spectrum-wave-cap__orange { animation: spectrum-drift 9s ease-in-out infinite alternate; }
+html[data-portal="vibez"] .spectrum-wave-cap__pink { animation: spectrum-drift 12s -4s ease-in-out infinite alternate-reverse; }
+html[data-portal="vibez"] .spectrum-wave-cap__purple { animation: spectrum-drift 15s -2s ease-in-out infinite alternate; }
+@keyframes spectrum-drift { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+html[data-portal="vibez"] .site-footer--spectrum .spectrum-body {
+  background: radial-gradient(ellipse at 100% 100%, #9209B8 0%, transparent 55%), #34045E;
+}
+html[data-portal="vibez"] .site-footer--spectrum .site-footer__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  align-items: center;
+  gap: clamp(20px, 5vw, 80px);
+  width: min(100% - 40px, 1320px);
+  min-height: 172px;
+  background: transparent;
+  margin: 0 auto;
+  padding: 22px 0 38px;
+}
+html[data-portal="vibez"] .site-footer--spectrum .site-footer__copy { position: relative; z-index: 1; min-width: 0; grid-column: auto; }
+html[data-portal="vibez"] .site-footer--spectrum .site-footer__copy:first-child { grid-column: auto; }
+html[data-portal="vibez"] .site-footer--spectrum .site-footer__copy p {
+  margin: 0;
+  color: #F4E7FF;
+  font-size: 15px;
+  line-height: 1.5;
+}
+html[data-portal="vibez"] .site-footer--spectrum .site-footer__copy .site-footer__company {
+  margin: 4px 0 5px;
+  color: #fff;
+  font-size: clamp(18px, 2.1vw, 26px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+html[data-portal="vibez"] .site-footer--spectrum .site-footer__copy .footer-copyright {
+  margin-top: 14px !important;
+  color: #DCC7F0 !important;
+  font-size: 12px !important;
+}
+html[data-portal="vibez"] .site-footer--spectrum .spectrum-music {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 130px;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+html[data-portal="vibez"] .spectrum-frequency { position: absolute; inset: 0; width: 100%; height: 100%; }
+html[data-portal="vibez"] .spectrum-frequency path { fill: none; stroke-width: 1.7; stroke-linecap: round; }
+html[data-portal="vibez"] .spectrum-frequency__one { stroke: #FF9D35; opacity: .65; animation: spectrum-travel 7s linear infinite; }
+html[data-portal="vibez"] .spectrum-frequency__two { stroke: #F5A5F8; opacity: .55; animation: spectrum-travel-reverse 5s linear infinite; }
+@keyframes spectrum-travel { from { transform: translateX(0); } to { transform: translateX(120px); } }
+@keyframes spectrum-travel-reverse { from { transform: translateX(80px); } to { transform: translateX(0); } }
+html[data-portal="vibez"] .spectrum-bars {
+  position: absolute;
+  inset: 15px 12% 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, .6vw, 8px);
+}
+html[data-portal="vibez"] .spectrum-bars i {
+  display: block;
+  width: clamp(3px, .55vw, 7px);
+  flex-shrink: 1;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFB65E, #F46AC7 52%, #C98AFF);
+  box-shadow: 0 0 12px #F46AC744;
+  transform-origin: center;
+  animation: spectrum-beat 1.6s ease-in-out infinite;
+}
+@keyframes spectrum-beat { 0%, 100% { transform: scaleY(.48); opacity: .72; } 50% { transform: scaleY(1); opacity: 1; } }
+html[data-portal="vibez"] .spectrum-note { position: absolute; color: #FFB65E; opacity: .8; animation: spectrum-note-float 4s ease-in-out infinite; }
+html[data-portal="vibez"] .spectrum-note--one { right: 11%; top: 8px; }
+html[data-portal="vibez"] .spectrum-note--two { left: 9%; bottom: 8px; color: #F5A5F8; animation-delay: -2s; }
+@keyframes spectrum-note-float { 0%, 100% { transform: translateY(3px) rotate(-8deg); } 50% { transform: translateY(-5px) rotate(5deg); } }
+@media  (max-width: 700px) {html[data-portal="vibez"] .site-footer--spectrum .site-footer__inner { grid-template-columns: minmax(0, 1fr); gap: 14px; width: min(100% - 32px, 1320px); padding: 16px 0 23px; }
+html[data-portal="vibez"] .site-footer--spectrum .spectrum-music { height: 94px; width: min(100%, 330px); justify-self: end; }
+html[data-portal="vibez"] .site-footer--spectrum .site-footer__copy p { font-size: 13px; }}
+@media  (prefers-reduced-motion: reduce) {html[data-portal="vibez"] .site-footer--spectrum *, html[data-portal="vibez"] .site-footer--spectrum *::before, html[data-portal="vibez"] .site-footer--spectrum *::after { animation: none !important; }}
+html[data-portal="vibez"] { --color-background:var(--background); --color-foreground:var(--foreground); --color-primary:var(--primary); --color-border:var(--border); --color-muted-foreground:var(--muted-foreground); --color-accent:var(--accent); --font-sans:var(--font-body); }
+html[data-portal="vibez"] .service-back-link { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid var(--border); border-radius:8px; }
