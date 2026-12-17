@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Navigate } from './routing';
@@ -67,6 +68,13 @@ export const AirtelRoutes: React.FC = () => {
 
       <Route
         path="/auth/google/callback"
+        element={<GoogleCallbackPage />}
+      />
+
+      {/* NEW GOOGLE CALLBACK ROUTE */}
+
+      <Route
+        path="/google-callback"
         element={<GoogleCallbackPage />}
       />
 
