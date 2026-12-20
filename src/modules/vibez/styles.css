@@ -1430,3 +1430,158 @@ html[data-portal="vibez"] .site-footer--spectrum .site-footer__copy p { font-siz
 @media  (prefers-reduced-motion: reduce) {html[data-portal="vibez"] .site-footer--spectrum *, html[data-portal="vibez"] .site-footer--spectrum *::before, html[data-portal="vibez"] .site-footer--spectrum *::after { animation: none !important; }}
 html[data-portal="vibez"] { --color-background:var(--background); --color-foreground:var(--foreground); --color-primary:var(--primary); --color-border:var(--border); --color-muted-foreground:var(--muted-foreground); --color-accent:var(--accent); --font-sans:var(--font-body); }
 html[data-portal="vibez"] .service-back-link { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid var(--border); border-radius:8px; }
+
+/* ERBT corporate theme. All selectors are confined to the public directory. */
+html[data-portal="vibez"] {
+  --background:#fff;--foreground:#19153F;--primary:#54269A;
+  --primary-foreground:#fff;--secondary:#F8F5FC;--muted:#F8F5FC;
+  --muted-foreground:#52516A;--accent:#F1EBFA;--border:#E3DFEB;
+  --input:#E3DFEB;--ring:#6B249F;--font-body:Inter,Arial,sans-serif;
+  --font-display:Inter,Arial,sans-serif;
+}
+html[data-portal="vibez"] body {background:radial-gradient(ellipse at top right,#F1EBFA 0%,transparent 36%),radial-gradient(ellipse at bottom left,#F8F5FC 0%,transparent 30%),#fff;color:#19153F;}
+html[data-portal="vibez"] .site-frame {background:transparent;color:#19153F;}
+html[data-portal="vibez"] .site-header {background:#fff;box-shadow:none;border:0;}
+html[data-portal="vibez"] .site-header__inner {min-height:86px;gap:16px;}
+html[data-portal="vibez"] .site-brand {width:auto;min-width:0;flex:0 1 auto;}
+html[data-portal="vibez"] .erbt-lockup {display:flex;align-items:center;gap:10px;color:#19153F;}
+html[data-portal="vibez"] .erbt-symbol {width:44px;height:44px;border-radius:11px;background:#19153F;display:flex;gap:3px;align-items:center;justify-content:center;flex:none;}
+html[data-portal="vibez"] .erbt-symbol i {background:#fff;width:4px;border-radius:3px;display:block;transform:scaleY(.74);}
+html[data-portal="vibez"] .erbt-symbol i:nth-child(3) {background:#BCD5E8;}
+html[data-portal="vibez"] .erbt-text {display:flex;flex-direction:column;line-height:1.15;max-width:190px;}
+html[data-portal="vibez"] .erbt-text strong {font-size:28px;font-weight:800;letter-spacing:.015em;}
+html[data-portal="vibez"] .erbt-text small {font-size:10px;font-weight:700;margin-top:2px;}
+html[data-portal="vibez"] .erbt-text em {font-size:10px;font-style:normal;color:#625C75;margin-top:4px;}
+html[data-portal="vibez"] .desktop-nav {position:static;transform:none;min-width:0;}
+html[data-portal="vibez"] .site-nav__links {gap:4px;flex-wrap:wrap;justify-content:center;}
+html[data-portal="vibez"] .site-nav__link {white-space:normal;padding:0 15px;font-size:15px;color:#20183F;}
+html[data-portal="vibez"] .site-nav__link:hover {background:#F1EBFA;}
+html[data-portal="vibez"] .site-nav__link--active,html[data-portal="vibez"] .site-nav__link--active:hover {background:#54269A;color:white;box-shadow:none;}
+html[data-portal="vibez"] .site-header__actions {display:flex;align-items:center;gap:10px;flex:none;}
+html[data-portal="vibez"] .erbt-language {display:flex;align-items:center;border:1px solid #DAD2E5;border-radius:999px;gap:6px;padding:9px 12px;color:#6B249F;background:white;}
+html[data-portal="vibez"] .erbt-language select {max-width:150px;font-size:13px;font-weight:600;background:transparent;color:inherit;border:0;outline-offset:4px;}
+html[data-portal="vibez"] .site-menu-toggle {color:#54269A;}
+html[data-portal="vibez"] .mobile-nav {border-color:#E3DFEB;background:#fff;}
+html[data-portal="vibez"] .erbt-translation-status {font-size:13px;color:#6B249F;text-align:center;padding:5px 16px;}
+html[data-portal="vibez"] .site-frame .service-card {border-color:#E3DFEB;color:#19153F;box-shadow:0 12px 25px -16px #19153F35,0 3px 8px #19153F08;}
+html[data-portal="vibez"] .site-frame .service-card__name {color:#19153F;}
+html[data-portal="vibez"] .site-frame .service-card__country {color:#52516A;}
+html[data-portal="vibez"] .site-frame .service-card__divider {background:#E3DFEB;}
+html[data-portal="vibez"] .site-frame .service-card__arrow {background:#54269A;color:#fff;}
+html[data-portal="vibez"] .site-frame .service-card:focus-visible {outline-color:#54269A;}
+@media(hover:hover){html[data-portal="vibez"] .site-frame .service-card:hover{border-color:#9B75CC;box-shadow:0 18px 35px -18px #19153F45;}html[data-portal="vibez"] .site-frame .service-card:hover .service-card__arrow{background:#19153F;}}
+html[data-portal="vibez"] .feature-strip {border:1px solid #E3DFEB;border-radius:14px;background:#fff;padding:12px;}
+html[data-portal="vibez"] .feature-strip__item {color:#19153F;}
+html[data-portal="vibez"] .feature-strip__item svg {color:#54269A;}
+html[data-portal="vibez"] .feature-strip__item + .feature-strip__item {border-color:#E3DFEB;}
+html[data-portal="vibez"] .site-footer--spectrum .spectrum-body {background:#19153F;}
+html[data-portal="vibez"] .site-footer--spectrum .site-footer__copy p {color:#F1EAF8;}
+html[data-portal="vibez"] .site-footer--spectrum .site-footer__copy .footer-copyright {color:#D8CDE7!important;}
+html[data-portal="vibez"] .site-footer--spectrum .spectrum-bars i {background:#9B75CC;box-shadow:none;animation:none;}
+html[data-portal="vibez"] .section-kicker {color:#6B249F;}
+html[data-portal="vibez"] .page-heading h1,html[data-portal="vibez"] .about-copy h1,html[data-portal="vibez"] .service-detail h1 {color:#19153F;}
+html[data-portal="vibez"] .about-copy p,html[data-portal="vibez"] .page-heading__description {color:#52516A;}
+html[data-portal="vibez"] .about-mark,html[data-portal="vibez"] .service-detail,html[data-portal="vibez"] .service-unavailable {background:white;border-color:#E3DFEB;box-shadow:0 12px 30px -24px #19153F35;}
+html[data-portal="vibez"] .service-back-link {color:#54269A;}
+html[data-portal="vibez"] .service-detail__eyebrow {color:#6B249F;}
+html[data-portal="vibez"] .erbt-content-section {margin-top:36px;}
+html[data-portal="vibez"] .erbt-content-section h2 {font-size:25px;font-weight:750;color:#19153F;margin-bottom:15px;}
+html[data-portal="vibez"] .erbt-content-section>p {color:#52516A;}
+html[data-portal="vibez"] .erbt-info-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+html[data-portal="vibez"] .erbt-info-card {min-width:0;background:white;border:1px solid #E3DFEB;border-radius:14px;padding:22px;box-shadow:0 6px 20px -18px #19153F45;}
+html[data-portal="vibez"] .erbt-info-card>svg,html[data-portal="vibez"] .erbt-contact-company>svg {width:26px;height:26px;color:#54269A;margin-bottom:12px;flex:none;}
+html[data-portal="vibez"] .erbt-info-card h3 {font-weight:700;font-size:17px;color:#19153F;margin-bottom:8px;}
+html[data-portal="vibez"] .erbt-info-card p,html[data-portal="vibez"] .erbt-service-note {font-size:14px;color:#52516A;line-height:1.6;}
+html[data-portal="vibez"] .erbt-service-note {margin-top:16px;}
+html[data-portal="vibez"] .erbt-network-grid {margin-top:16px;}
+html[data-portal="vibez"] .erbt-contact {max-width:1050px;margin:30px auto;background:white;border:1px solid #E3DFEB;border-radius:18px;padding:26px;}
+html[data-portal="vibez"] .erbt-contact-company {display:flex;align-items:center;gap:18px;margin-bottom:24px;}
+html[data-portal="vibez"] .erbt-contact-company h2 {font-size:20px;font-weight:750;color:#19153F;}
+html[data-portal="vibez"] .erbt-contact-company p {font-size:14px;color:#52516A;}
+html[data-portal="vibez"] .erbt-info-card a,html[data-portal="vibez"] .erbt-operator-contact a {color:#54269A;text-decoration:underline;overflow-wrap:anywhere;}
+html[data-portal="vibez"] .erbt-map-label {display:block;margin-top:6px;}
+html[data-portal="vibez"] .erbt-operator-contact {margin-top:24px;padding-top:18px;border-top:1px solid #E3DFEB;}
+html[data-portal="vibez"] .erbt-operator-contact h3 {font-weight:700;margin-bottom:8px;}
+html[data-portal="vibez"] .erbt-operator-contact a {display:inline-flex;align-items:center;gap:6px;}
+html[data-portal="vibez"] .site-frame[dir="rtl"] .service-card__wave {right:auto;left:-1px;transform:scaleX(-1);}
+html[data-portal="vibez"] .site-frame[dir="rtl"] .service-card__arrow {right:auto;left:12px;}
+html[data-portal="vibez"] .site-frame[dir="rtl"] .service-card__arrow svg {transform:scaleX(-1);}
+@media(max-width:1023px){
+  html[data-portal="vibez"] .desktop-nav{display:none;}
+  html[data-portal="vibez"] .site-menu-toggle{display:flex;}
+  html[data-portal="vibez"] .mobile-nav{display:flex;flex-direction:column;}
+  html[data-portal="vibez"] .mobile-nav .site-nav__links{flex-direction:column;align-items:stretch;}
+  html[data-portal="vibez"] .erbt-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:600px){
+  html[data-portal="vibez"] .site-header__inner{min-height:70px;gap:8px;}
+  html[data-portal="vibez"] .site-header__actions{gap:5px;}
+  html[data-portal="vibez"] .erbt-language{padding:7px;gap:3px;}
+  html[data-portal="vibez"] .erbt-language select{max-width:90px;}
+  html[data-portal="vibez"] .erbt-lockup{gap:6px;}
+  html[data-portal="vibez"] .erbt-symbol{width:34px;height:34px;}
+  html[data-portal="vibez"] .erbt-symbol i{width:3px;}
+  html[data-portal="vibez"] .erbt-text strong{font-size:22px;}
+  html[data-portal="vibez"] .erbt-text small{font-size:9px;}
+  html[data-portal="vibez"] .erbt-text em{font-size:8px;}
+  html[data-portal="vibez"] .erbt-info-grid{grid-template-columns:1fr;}
+  html[data-portal="vibez"] .erbt-contact{padding:18px;}
+  html[data-portal="vibez"] .feature-strip__item+ .feature-strip__item{border-left:0;}
+}
+
+/* Approved CRBT theme — public site only. */
+html[data-portal="vibez"] { --crbt-gradient:linear-gradient(105deg,#6e2ab9 0%,#e94b75 50%,#ffad2f 100%); }
+html[data-portal="vibez"] body { background:#fff; }
+html[data-portal="vibez"] .site-header {border-bottom:1px solid #e7e0ee;}
+html[data-portal="vibez"] .erbt-lockup .crbt-logo-symbol {width:72px;height:64px;object-fit:contain;flex:none;}
+html[data-portal="vibez"] .erbt-text {border-inline-start:1px solid #d9d3e3;padding-inline-start:10px;max-width:192px;}
+html[data-portal="vibez"] .erbt-text strong {font-size:32px;line-height:1;font-weight:800;letter-spacing:.02em;}
+html[data-portal="vibez"] .erbt-text small {font-size:10px;line-height:1.2;text-transform:uppercase;}
+html[data-portal="vibez"] .site-nav__link--active,html[data-portal="vibez"] .site-nav__link--active:hover {background:linear-gradient(135deg,#6a37b7,#3d207e);color:white;}
+html[data-portal="vibez"] .site-frame .service-card__arrow {background:#75248c;}
+html[data-portal="vibez"] .site-footer--spectrum .spectrum-bars i {background:linear-gradient(#FFB42D,#ED597C,#8B38C3);}
+html[data-portal="vibez"] .site-footer--spectrum .spectrum-bars i:nth-child(3n){background:linear-gradient(#E85C73,#7A25AF);}
+html[data-portal="vibez"] .erbt-info-card {position:relative;overflow:hidden;padding-bottom:32px;}
+html[data-portal="vibez"] .erbt-info-card::after {content:"";position:absolute;right:0;bottom:0;width:92px;height:18px;background:var(--crbt-gradient);border-radius:100% 0 0 0;pointer-events:none;}
+html[data-portal="vibez"] .erbt-content-section h2::after {content:"";display:block;width:74px;height:4px;border-radius:6px;background:var(--crbt-gradient);margin-top:8px;}
+html[data-portal="vibez"] .crbt-services-tagline {font-size:clamp(18px,2.3vw,25px);font-weight:700;color:#54269A;margin:12px 0;}
+html[data-portal="vibez"] .crbt-benefits {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0;list-style:none;}
+html[data-portal="vibez"] .crbt-benefits li {display:flex;align-items:center;gap:10px;border:1px solid #e3dfeb;border-radius:10px;padding:15px;font-size:14px;font-weight:650;}
+html[data-portal="vibez"] .crbt-benefits svg {flex:none;color:#bc4b07;}
+html[data-portal="vibez"] .crbt-about {padding-block:36px 48px;}
+html[data-portal="vibez"] .crbt-about h1 {font-size:clamp(35px,4vw,55px);font-weight:800;letter-spacing:-.035em;line-height:1.12;margin:20px 0;}
+html[data-portal="vibez"] .crbt-about h2 {font-size:clamp(25px,2.8vw,35px);font-weight:750;letter-spacing:-.025em;line-height:1.2;margin:0 0 15px;color:#19153F;}
+html[data-portal="vibez"] .crbt-about h3 {font-size:22px;font-weight:700;margin:0 0 9px;color:#19153F;}
+html[data-portal="vibez"] .crbt-about p {font-size:16px;line-height:1.75;color:#52516A;margin:0 0 10px;}
+html[data-portal="vibez"] .crbt-about .section-kicker {font-weight:700;color:#54269A;border-inline-start:4px solid #ec655f;padding-inline-start:12px;}
+html[data-portal="vibez"] .crbt-about-hero {display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:38px;padding-bottom:35px;border-bottom:3px solid transparent;border-image:var(--crbt-gradient) 1;}
+html[data-portal="vibez"] .crbt-about-hero img {width:100%;height:auto;aspect-ratio:1.41;object-fit:cover;border-radius:16px;}
+html[data-portal="vibez"] .crbt-profile-section {padding-block:40px;}
+html[data-portal="vibez"] .crbt-profile-section article {border-inline-start:3px solid #ac3e99;padding-inline-start:20px;margin-top:24px;}
+html[data-portal="vibez"] .crbt-profile-section article+article {padding-top:18px;border-top:1px solid #e3dfeb;}
+html[data-portal="vibez"] .crbt-what-we-do {background:#f7f2fc;border-radius:14px;padding:32px;}
+html[data-portal="vibez"] .crbt-pillars {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px;}
+html[data-portal="vibez"] .crbt-pillars>div {display:flex;align-items:center;gap:14px;border-inline-start:1px solid #d8d0e4;padding-inline-start:18px;}
+html[data-portal="vibez"] .crbt-pillars>div:first-child {border:0;padding-inline-start:0;}
+html[data-portal="vibez"] .crbt-pillars svg {flex:none;color:#54269a;}
+html[data-portal="vibez"] .crbt-purpose {display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-block:40px;}
+html[data-portal="vibez"] .crbt-purpose article {border-top:4px solid transparent;border-image:var(--crbt-gradient) 1;padding-top:15px;}
+html[data-portal="vibez"] .crbt-connect {display:flex;align-items:center;justify-content:space-between;gap:24px;background:#f1ebfa;border-radius:13px;padding:24px 30px;}
+html[data-portal="vibez"] .crbt-connect h2 {font-size:25px;margin-bottom:5px;}
+html[data-portal="vibez"] .crbt-connect p {margin:0;}
+html[data-portal="vibez"] .crbt-primary-link {display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#6a37b7,#3d207e);color:#fff;padding:13px 22px;border-radius:9px;font-weight:700;text-decoration:none;white-space:nowrap;}
+@media(max-width:900px){
+  html[data-portal="vibez"] .crbt-about-hero {grid-template-columns:1fr;gap:20px;}
+  html[data-portal="vibez"] .crbt-benefits {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:600px){
+  html[data-portal="vibez"] .erbt-lockup .crbt-logo-symbol {width:40px;height:38px;}
+  html[data-portal="vibez"] .erbt-text {max-width:120px;padding-inline-start:5px;}
+  html[data-portal="vibez"] .erbt-text strong {font-size:23px;}
+  html[data-portal="vibez"] .erbt-text small {font-size:7px;}
+  html[data-portal="vibez"] .erbt-text em {font-size:8px;}
+  html[data-portal="vibez"] .crbt-benefits,html[data-portal="vibez"] .crbt-purpose,html[data-portal="vibez"] .crbt-pillars {grid-template-columns:1fr;}
+  html[data-portal="vibez"] .crbt-pillars>div {border:0;padding-inline-start:0;}
+  html[data-portal="vibez"] .crbt-connect {align-items:flex-start;flex-direction:column;padding:22px;}
+  html[data-portal="vibez"] .crbt-what-we-do {padding:23px;}
+}

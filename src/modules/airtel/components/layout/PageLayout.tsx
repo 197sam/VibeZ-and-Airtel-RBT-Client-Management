@@ -81,7 +81,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
           href="/"
           className="text-sm font-medium text-[#e40000] hover:underline"
         >
-          ← Back to VibeZ
+          ← Back to CRBT
         </a>
 
       </div>
