@@ -15,7 +15,7 @@ export function AboutPage() {
         <section className="crbt-about-hero">
           <div>
             <p className="section-kicker">{t('About Us')}</p>
-            <h1>Krishil7 Group of Companies</h1>
+            <h1>{t('Krishil7 Group of Companies')}</h1>
             <p className="crbt-services-tagline" dir="auto">{t('Driving Digital Innovation. Connecting Markets. Creating Opportunities.')}</p>
             <p dir="auto">{t(groupIntro[0])}</p>
           </div>
@@ -48,7 +48,7 @@ export function AboutPage() {
           {[['Our Vision',vision],['Our Mission',mission],['Our Commitment',commitment]].map(([title,copy])=><article key={title}><h2>{t(title)}</h2><p dir="auto">{t(copy)}</p></article>)}
         </section>
         <section className="crbt-connect">
-          <div><h2>Krishil7 Group of Companies</h2><p dir="auto">{t(groupTagline)}</p></div>
+          <div><h2>{t('Krishil7 Group of Companies')}</h2><p dir="auto">{t(groupTagline)}</p></div>
           <Link className="crbt-primary-link" to="/contact">{t('Contact Us')} <ArrowRight size={17} aria-hidden="true"/></Link>
         </section>
       </div>

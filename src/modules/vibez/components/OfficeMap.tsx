@@ -35,10 +35,7 @@ export function OfficeMap() {
   const { lang, t } = useErbtLanguage();
   const [active, setActive] = useState(0);
   const selected = offices[active];
-  const countryName = (office: typeof selected) => {
-    try { return new Intl.DisplayNames([lang], { type: 'region' }).of(office.code) || t(office.country); }
-    catch { return t(office.country); }
-  };
+  const countryName = (office: typeof selected) => t(office.country);
 
   return (
     <div className="crbt-office-map">
@@ -61,7 +58,7 @@ export function OfficeMap() {
               >{index + 1}</button>
             ))}
           </div>
-          <p className="crbt-map-credit" dir="ltr">Map data: Natural Earth (1:110m)</p>
+          <p className="crbt-map-credit" dir="auto">{t('Map data: Natural Earth (1:110m)')}</p>
         </div>
         <div className="crbt-map-sidebar">
           <div className="crbt-map-country-list">
