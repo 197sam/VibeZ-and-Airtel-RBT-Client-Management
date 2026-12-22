@@ -1,5 +1,5 @@
 export const solutionIntro = [
-  "Enterprise Ring Back Tone (ERBT) enables organisations to replace conventional ringback tones with customised corporate audio messages. From brand jingles and promotional announcements to leadership greetings and informative messages, ERBT transforms everyday calls into opportunities for brand visibility, communication and customer engagement.",
+  "Corporate Ring Back Tone (CRBT) enables organisations to replace conventional ringback tones with customised corporate audio messages. From brand jingles and promotional announcements to leadership greetings and informative messages, CRBT transforms everyday calls into opportunities for brand visibility, communication and customer engagement.",
   "Our platform provides organisations with a centralised solution to manage corporate audio content, strengthen brand identity and communicate effectively with customers, employees and business associates."
 ];
 
@@ -95,8 +95,8 @@ export const rbtTypes = [
 
 export const solutionsSummary = [
   "Transform routine incoming calls into valuable opportunities for brand visibility, communication and customer engagement.",
-  "Enterprise RBT – Giving Your Brand a Voice Before Every Conversation Begins.",
-  "Connect with us to explore customised Enterprise RBT solutions for your organisation."
+  "Corporate RBT – Giving Your Brand a Voice Before Every Conversation Begins.",
+  "Connect with us to explore customised Corporate RBT solutions for your organisation."
 ];
 
 export const groupIntro = [
@@ -123,7 +123,7 @@ export const verticals = [
     "description": "Technology-enabled financial services and digital transaction solutions."
   },
   {
-    "title": "Enterprise Solutions",
+    "title": "Corporate Solutions",
     "description": "Digital communication, customer engagement and business technology solutions."
   }
 ];

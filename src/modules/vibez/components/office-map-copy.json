@@ -1,0 +1,296 @@
+{
+  "en": {
+    "note": "Select a country to explore our group companies and listed telecom markets. The portfolio includes planned services; pins are not exact office addresses.",
+    "group": "Group companies",
+    "markets": "Telecom markets",
+    "operator": "Operators in portfolio",
+    "countries": {
+      "IN": "India",
+      "KE": "Kenya",
+      "GH": "Ghana",
+      "NG": "Nigeria",
+      "TZ": "Tanzania",
+      "CM": "Cameroon",
+      "TD": "Chad",
+      "CD": "Democratic Republic of Congo",
+      "ET": "Ethiopia",
+      "NE": "Niger",
+      "CG": "Republic of Congo",
+      "RW": "Rwanda",
+      "SL": "Sierra Leone"
+    }
+  },
+  "fr": {
+    "note": "Sélectionnez un pays pour découvrir nos sociétés et les marchés télécoms répertoriés. Le portefeuille comprend des services prévus ; les repères ne sont pas des adresses de bureaux exactes.",
+    "group": "Sociétés du groupe",
+    "markets": "Marchés télécoms",
+    "operator": "Opérateurs du portefeuille",
+    "countries": {
+      "IN": "Inde",
+      "KE": "Kenya",
+      "GH": "Ghana",
+      "NG": "Nigéria",
+      "TZ": "Tanzanie",
+      "CM": "Cameroun",
+      "TD": "Tchad",
+      "CD": "Congo-Kinshasa",
+      "ET": "Éthiopie",
+      "NE": "Niger",
+      "CG": "Congo-Brazzaville",
+      "RW": "Rwanda",
+      "SL": "Sierra Leone"
+    }
+  },
+  "ar": {
+    "note": "اختر بلداً لاستكشاف شركات المجموعة وأسواق الاتصالات المدرجة. تشمل المحفظة خدمات مخططاً لها؛ ولا تشير العلامات إلى عناوين المكاتب الدقيقة.",
+    "group": "شركات المجموعة",
+    "markets": "أسواق الاتصالات",
+    "operator": "المشغلون في المحفظة",
+    "countries": {
+      "IN": "الهند",
+      "KE": "كينيا",
+      "GH": "غانا",
+      "NG": "نيجيريا",
+      "TZ": "تنزانيا",
+      "CM": "الكاميرون",
+      "TD": "تشاد",
+      "CD": "الكونغو - كينشاسا",
+      "ET": "إثيوبيا",
+      "NE": "النيجر",
+      "CG": "الكونغو - برازافيل",
+      "RW": "رواندا",
+      "SL": "سيراليون"
+    }
+  },
+  "pt": {
+    "note": "Selecione um país para explorar as empresas do grupo e os mercados de telecomunicações listados. O portefólio inclui serviços planeados; os marcadores não são endereços exatos de escritórios.",
+    "group": "Empresas do grupo",
+    "markets": "Mercados de telecomunicações",
+    "operator": "Operadoras do portefólio",
+    "countries": {
+      "IN": "Índia",
+      "KE": "Quénia",
+      "GH": "Gana",
+      "NG": "Nigéria",
+      "TZ": "Tanzânia",
+      "CM": "Camarões",
+      "TD": "Chade",
+      "CD": "Congo - Kinshasa",
+      "ET": "Etiópia",
+      "NE": "Níger",
+      "CG": "República do Congo (Brazzaville)",
+      "RW": "Ruanda",
+      "SL": "Serra Leoa"
+    }
+  },
+  "sw": {
+    "note": "Chagua nchi ili kuona kampuni za kundi na masoko ya mawasiliano yaliyoorodheshwa. Orodha inajumuisha huduma zilizopangwa; alama si anwani halisi za ofisi.",
+    "group": "Kampuni za kundi",
+    "markets": "Masoko ya mawasiliano",
+    "operator": "Waendeshaji walioorodheshwa",
+    "countries": {
+      "IN": "India",
+      "KE": "Kenya",
+      "GH": "Ghana",
+      "NG": "Nigeria",
+      "TZ": "Tanzania",
+      "CM": "Kameruni",
+      "TD": "Chad",
+      "CD": "Kongo - Kinshasa",
+      "ET": "Ethiopia",
+      "NE": "Niger",
+      "CG": "Kongo - Brazzaville",
+      "RW": "Rwanda",
+      "SL": "Siera Leoni"
+    }
+  },
+  "am": {
+    "note": "የቡድኑን ኩባንያዎችና የተዘረዘሩትን የቴሌኮም ገበያዎች ለማየት አገር ይምረጡ። ዝርዝሩ የታቀዱ አገልግሎቶችን ያካትታል፤ ምልክቶቹ ትክክለኛ የቢሮ አድራሻዎች አይደሉም።",
+    "group": "የቡድኑ ኩባንያዎች",
+    "markets": "የቴሌኮም ገበያዎች",
+    "operator": "የተዘረዘሩ ኦፕሬተሮች",
+    "countries": {
+      "IN": "ህንድ",
+      "KE": "ኬንያ",
+      "GH": "ጋና",
+      "NG": "ናይጄሪያ",
+      "TZ": "ታንዛኒያ",
+      "CM": "ካሜሩን",
+      "TD": "ቻድ",
+      "CD": "ኮንጎ-ኪንሻሳ",
+      "ET": "ኢትዮጵያ",
+      "NE": "ኒጀር",
+      "CG": "ኮንጎ ብራዛቪል",
+      "RW": "ሩዋንዳ",
+      "SL": "ሴራሊዮን"
+    }
+  },
+  "af": {
+    "note": "Kies ’n land om ons groepmaatskappye en gelyste telekommunikasiemarkte te verken. Die portefeulje sluit beplande dienste in; die merkers is nie presiese kantooradresse nie.",
+    "group": "Groepmaatskappye",
+    "markets": "Telekommunikasiemarkte",
+    "operator": "Operateurs in portefeulje",
+    "countries": {
+      "IN": "Indië",
+      "KE": "Kenia",
+      "GH": "Ghana",
+      "NG": "Nigerië",
+      "TZ": "Tanzanië",
+      "CM": "Kameroen",
+      "TD": "Tsjad",
+      "CD": "Demokratiese Republiek van die Kongo (Kinshasa)",
+      "ET": "Ethiopië",
+      "NE": "Niger",
+      "CG": "Kongo-Brazzaville",
+      "RW": "Rwanda",
+      "SL": "Sierra Leone"
+    }
+  },
+  "zu": {
+    "note": "Khetha izwe ukuze ubone izinkampani zeqembu nezimakethe zezokuxhumana ezisohlwini. Uhlu luhlanganisa nezinsizakalo ezihleliwe; izimpawu azizona amakheli aqondile amahhovisi.",
+    "group": "Izinkampani zeqembu",
+    "markets": "Izimakethe zezokuxhumana",
+    "operator": "Abahlinzeki abasohlwini",
+    "countries": {
+      "IN": "iNdiya",
+      "KE": "iKenya",
+      "GH": "iGhana",
+      "NG": "iNigeria",
+      "TZ": "iTanzania",
+      "CM": "i-Cameroon",
+      "TD": "i-Chad",
+      "CD": "i-Congo - Kinshasa",
+      "ET": "i-Ethiopia",
+      "NE": "i-Niger",
+      "CG": "i-Congo - Brazzaville",
+      "RW": "i-Rwanda",
+      "SL": "i-Sierra Leone"
+    }
+  },
+  "so": {
+    "note": "Dooro waddan si aad u aragto shirkadaha kooxda iyo suuqyada isgaarsiinta ee liiska ku jira. Liisku wuxuu ka kooban yahay adeegyo qorshaysan; calaamaduhu ma aha cinwaannada saxda ah ee xafiisyada.",
+    "group": "Shirkadaha kooxda",
+    "markets": "Suuqyada isgaarsiinta",
+    "operator": "Shirkadaha isgaarsiinta ee liiska ku jira",
+    "countries": {
+      "IN": "Hindiya",
+      "KE": "Kiiniya",
+      "GH": "Gaana",
+      "NG": "Nayjeeriya",
+      "TZ": "Tansaaniya",
+      "CM": "Kaameruun",
+      "TD": "Jaad",
+      "CD": "Jamhuuriyadda Dimuquraadiga Kongo (Kinshasa)",
+      "ET": "Itoobiya",
+      "NE": "Nayjer",
+      "CG": "Kongo (Brazzaville)",
+      "RW": "Ruwanda",
+      "SL": "Siraaliyoon"
+    }
+  },
+  "ha": {
+    "note": "Zaɓi ƙasa don ganin kamfanonin rukuni da kasuwannin sadarwa da aka jera. Jerin ya haɗa da ayyukan da aka tsara; alamomin ba ainihin adireshin ofisoshi ba ne.",
+    "group": "Kamfanonin rukuni",
+    "markets": "Kasuwannin sadarwa",
+    "operator": "Kamfanonin sadarwa da aka jera",
+    "countries": {
+      "IN": "Indiya",
+      "KE": "Kenya",
+      "GH": "Gana",
+      "NG": "Najeriya",
+      "TZ": "Tanzaniya",
+      "CM": "Kamaru",
+      "TD": "Cadi",
+      "CD": "Jamhuriyar Dimokuraɗiyyar Kongo (Kinshasa)",
+      "ET": "Habasha",
+      "NE": "Nijar",
+      "CG": "Kongo (Brazzaville)",
+      "RW": "Ruwanda",
+      "SL": "Salewo"
+    }
+  },
+  "yo": {
+    "note": "Yan orílẹ̀-èdè kan láti wo àwọn ilé-iṣẹ́ ẹgbẹ́ àti ọjà ìbánisọ̀rọ̀ tí a ṣe àkójọ. Àkójọ náà ní àwọn iṣẹ́ tí a ń gbero; àwọn àmì kì í ṣe àdírẹ́sì ọ́fíìsì gangan.",
+    "group": "Àwọn ilé-iṣẹ́ ẹgbẹ́",
+    "markets": "Àwọn ọjà ìbánisọ̀rọ̀",
+    "operator": "Àwọn olùpèsè tí a ṣe àkójọ",
+    "countries": {
+      "IN": "India",
+      "KE": "Kẹ́nyà",
+      "GH": "Gánà",
+      "NG": "Nàìjíríà",
+      "TZ": "Tàǹsáníà",
+      "CM": "Kamerúúnì",
+      "TD": "Ṣààdì",
+      "CD": "Kóńgò – Kinshasa",
+      "ET": "Etopia",
+      "NE": "Nìjẹ́r (Niger)",
+      "CG": "Kóńgò – Brazaville",
+      "RW": "Ruwanda",
+      "SL": "Siria looni"
+    }
+  },
+  "ig": {
+    "note": "Họrọ obodo iji hụ ụlọ ọrụ otu anyị na ahịa nkwukọrịta ndị edepụtara. Ndepụta ahụ gụnyere ọrụ a na-eme atụmatụ; akara ndị ahụ abụghị adreesị ọfịs kpọmkwem.",
+    "group": "Ụlọ ọrụ otu",
+    "markets": "Ahịa nkwukọrịta",
+    "operator": "Ndị na-enye ọrụ nkwukọrịta na ndepụta",
+    "countries": {
+      "IN": "India",
+      "KE": "Kenya",
+      "GH": "Ghana",
+      "NG": "Naịjirịa",
+      "TZ": "Tanzania",
+      "CM": "Cameroon",
+      "TD": "Chad",
+      "CD": "Congo - Kinshasa",
+      "ET": "Ethiopia",
+      "NE": "Niger",
+      "CG": "Congo (Brazzaville)",
+      "RW": "Rwanda",
+      "SL": "Sierra Leone"
+    }
+  },
+  "ln": {
+    "note": "Poná ekólo mpo na komona bakompanyi ya lisangá mpe bazando ya telecom oyo ezali na liste. Liste ezali mpe na misala oyo ekanamí; bilembo ezali te baadrɛsi ya babiro ya sikisiki.",
+    "group": "Bakompanyi ya lisangá",
+    "markets": "Bazando ya telecom",
+    "operator": "Ba opérateur na liste",
+    "countries": {
+      "IN": "Inde",
+      "KE": "Kenya",
+      "GH": "Ghana",
+      "NG": "Nijerya",
+      "TZ": "Tanzani",
+      "CM": "Kamɛrune",
+      "TD": "Tsádi",
+      "CD": "Republíki ya Kongó Demokratíki (Kinshasa)",
+      "ET": "Etsíopi",
+      "NE": "Nizɛrɛ",
+      "CG": "Kongo (Brazzaville)",
+      "RW": "Rwanda",
+      "SL": "Siera Leonɛ"
+    }
+  },
+  "pcm": {
+    "note": "Choose country to see our group companies and telecom markets wey dey list. The list get services wey dem still dey plan; the pins no be exact office address.",
+    "group": "Group companies",
+    "markets": "Telecom markets",
+    "operator": "Operators wey dey list",
+    "countries": {
+      "IN": "India",
+      "KE": "Kenya",
+      "GH": "Ghana",
+      "NG": "Nigeria",
+      "TZ": "Tanzania",
+      "CM": "Kamẹrun",
+      "TD": "Chád",
+      "CD": "Kóngó – Kinshása",
+      "ET": "Ẹtiópia",
+      "NE": "Nizhẹr",
+      "CG": "Kóngo – Brázavil (Brazzaville)",
+      "RW": "Ruwánda",
+      "SL": "Siẹ́ra Líon"
+    }
+  }
+}

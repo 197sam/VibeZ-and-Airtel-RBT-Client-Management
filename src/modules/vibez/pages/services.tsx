@@ -16,7 +16,7 @@ export function ServicesPage() {
       <div className="site-container directory-page crbt-solutions">
         <header className="crbt-solution-intro crbt-solutions-hero">
           <div className="crbt-solutions-hero-copy">
-            <h1>{t('Enterprise RBT Solutions')}</h1>
+            <h1>{t('Corporate RBT Solutions')}</h1>
             <p className="crbt-services-tagline">{t('Transforming Every Call into a Meaningful Brand Experience')}</p>
             {solutionIntro.map(text => <p key={text} className="page-heading__description" dir="auto">{t(text)}</p>)}
           </div>
@@ -34,7 +34,7 @@ export function ServicesPage() {
           </div>
         </section>
         <section className="erbt-content-section">
-          <h2>{t('Enterprise RBT – Features')}</h2>
+          <h2>{t('Corporate RBT – Features')}</h2>
           <p className="crbt-section-subtitle">{t('One Platform. Multiple Possibilities.')}</p>
           <p className="crbt-section-description" dir="auto">{t('Our Enterprise RBT solution offers flexible audio communication options to address diverse corporate branding, marketing and customer engagement requirements.')}</p>
           <div className="erbt-info-grid">
