@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { SiteLayout, ServiceGrid, FeaturesStrip } from '../components/vibez-site';
 import { features, rbtTypes, solutionIntro, solutionsSummary } from '../data/enterprise';
 import { useErbtLanguage } from '../i18n/Language';
+import solutionsDoodle from '../assets/vibez/crbt-solutions-doodle.webp';
+import './solutions-doodle.css';
 
 const capabilityIcons = [Monitor, AudioLines, Languages, Moon, CalendarClock, ChartNoAxesCombined, Cloud, ShieldCheck, QrCode];
 const typeIcons = [Music, Megaphone, Users, Info, Gift, Rocket, CalendarDays, ShoppingCart, Network, Shuffle, Radio, Target];
@@ -12,10 +14,15 @@ export function ServicesPage() {
   return (
     <SiteLayout active="services">
       <div className="site-container directory-page crbt-solutions">
-        <header className="crbt-solution-intro">
-          <h1>{t('Enterprise RBT Solutions')}</h1>
-          <p className="crbt-services-tagline">{t('Transforming Every Call into a Meaningful Brand Experience')}</p>
-          {solutionIntro.map(text => <p key={text} className="page-heading__description" dir="auto">{t(text)}</p>)}
+        <header className="crbt-solution-intro crbt-solutions-hero">
+          <div className="crbt-solutions-hero-copy">
+            <h1>{t('Enterprise RBT Solutions')}</h1>
+            <p className="crbt-services-tagline">{t('Transforming Every Call into a Meaningful Brand Experience')}</p>
+            {solutionIntro.map(text => <p key={text} className="page-heading__description" dir="auto">{t(text)}</p>)}
+          </div>
+          <div className="crbt-solutions-hero-art" aria-hidden="true">
+            <img src={solutionsDoodle} alt="" width={335} height={362} decoding="async" />
+          </div>
         </header>
         <section className="erbt-content-section">
           <h2>{t('Platform Capabilities')}</h2>

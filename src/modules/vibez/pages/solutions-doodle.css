@@ -1,0 +1,34 @@
+/* Only the CRBT Solutions hero; no global or Airtel styling changes. */
+html[data-portal="vibez"] .site-frame .crbt-solutions-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 44px);
+}
+html[data-portal="vibez"] .crbt-solutions-hero-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+html[data-portal="vibez"] .crbt-solutions-hero-art {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+html[data-portal="vibez"] .crbt-solutions-hero-art img {
+  display: block;
+  width: 100%;
+  max-width: 335px;
+  border-radius: 14px;
+  mix-blend-mode: multiply;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 900px) {
+  html[data-portal="vibez"] .site-frame .crbt-solutions-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  html[data-portal="vibez"] .crbt-solutions-hero-art img {
+    max-width: 300px;
+  }
+}
