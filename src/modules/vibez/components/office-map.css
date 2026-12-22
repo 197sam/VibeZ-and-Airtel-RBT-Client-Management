@@ -1,0 +1,140 @@
+html[data-portal="vibez"] .crbt-office-map {
+  --map-ink: #352b25;
+  --map-accent: #a54d1f;
+  --map-border: #edddcf;
+  margin-top: 24px;
+}
+html[data-portal="vibez"] .crbt-office-map .crbt-map-note {
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+html[data-portal="vibez"] .crbt-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+html[data-portal="vibez"] .crbt-map-visual {
+  background: #fff9f2;
+  border: 1px solid var(--map-border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+html[data-portal="vibez"] .crbt-map-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 126 / 81;
+}
+html[data-portal="vibez"] .crbt-map-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+html[data-portal="vibez"] .crbt-map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: clamp(22px, 2.7vw, 32px);
+  aspect-ratio: 1;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--map-accent);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px #352b2555;
+  cursor: pointer;
+}
+html[data-portal="vibez"] .crbt-map-pin.is-selected {
+  background: var(--map-ink);
+  outline: 3px solid #a54d1f66;
+  z-index: 2;
+}
+html[data-portal="vibez"] .crbt-office-map .crbt-map-credit {
+  margin: 0;
+  padding: 6px 12px 8px;
+  font-size: 11px;
+  text-align: end;
+  line-height: 1.4;
+}
+html[data-portal="vibez"] .crbt-map-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+html[data-portal="vibez"] .crbt-map-country-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+html[data-portal="vibez"] .crbt-map-country {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: start;
+  padding: 8px 12px;
+  min-height: 42px;
+  border-radius: 8px;
+  border: 1px solid var(--map-border);
+  background: white;
+  color: var(--map-ink);
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+html[data-portal="vibez"] .crbt-map-index {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff0de;
+  color: var(--map-accent);
+  width: 23px;
+  height: 23px;
+  font-size: 12px;
+  flex: none;
+}
+html[data-portal="vibez"] .crbt-map-country.is-selected {
+  border-color: var(--map-accent);
+  background: #fff8ef;
+}
+html[data-portal="vibez"] .crbt-map-country.is-selected .crbt-map-index {
+  background: var(--map-accent);
+  color: white;
+}
+html[data-portal="vibez"] .crbt-map-companies {
+  flex: 1;
+  background: white;
+  border: 1px solid var(--map-border);
+  border-radius: 10px;
+  padding: 16px;
+}
+html[data-portal="vibez"] .crbt-map-companies h3 {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 17px;
+}
+html[data-portal="vibez"] .crbt-map-companies h3 svg { color: var(--map-accent); flex: none; }
+html[data-portal="vibez"] .crbt-map-companies ul {
+  padding-inline-start: 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  list-style: disc;
+  overflow-wrap: anywhere;
+}
+html[data-portal="vibez"] .crbt-map-companies li + li { margin-top: 6px; }
+@media (max-width: 800px) {
+  html[data-portal="vibez"] .crbt-map-layout { grid-template-columns: 1fr; }
+  html[data-portal="vibez"] .crbt-map-country-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  html[data-portal="vibez"] .crbt-map-pin { width: 18px; font-size: 10px; border-width: 1px; }
+  html[data-portal="vibez"] .crbt-map-country { padding-inline: 8px; }
+}

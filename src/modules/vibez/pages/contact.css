@@ -1,30 +1,101 @@
-html[data-portal="vibez"] .erbt-contact-page{padding-bottom:48px;}
-html[data-portal="vibez"] .erbt-contact-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:24px;max-width:1120px;margin:32px auto 24px;align-items:stretch;}
-html[data-portal="vibez"] .erbt-contact-card{min-width:0;background:#fff;border:1px solid #E3DFEB;border-radius:14px;padding:26px;box-shadow:0 8px 24px -20px #19153F50;}
-html[data-portal="vibez"] .erbt-contact-card-heading{display:flex;gap:14px;align-items:center;padding-bottom:20px;border-bottom:1px solid #E3DFEB;}
-html[data-portal="vibez"] .erbt-contact-icon,html[data-portal="vibez"] .erbt-detail-icon{flex:none;display:grid;place-items:center;background:#F1EBFA;color:#54269A;border-radius:10px;width:52px;height:52px;}
-html[data-portal="vibez"] .erbt-detail-icon{width:38px;height:38px;border-radius:8px;}
-html[data-portal="vibez"] .erbt-contact-heading,html[data-portal="vibez"] .erbt-contact-card-heading h2{font-size:20px;font-weight:750;color:#19153F;line-height:1.35;}
-html[data-portal="vibez"] .erbt-contact-description,html[data-portal="vibez"] .erbt-contact-card-heading p{font-size:14px;color:#52516A;line-height:1.6;margin-top:6px;}
-html[data-portal="vibez"] .erbt-contact-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0;}
-html[data-portal="vibez"] .erbt-contact-detail{display:flex;align-items:start;gap:10px;border:1px solid #E3DFEB;border-radius:9px;padding:13px;min-width:0;}
-html[data-portal="vibez"] .erbt-contact-detail>div{min-width:0;}
-html[data-portal="vibez"] .erbt-contact-detail dt{font-weight:700;color:#19153F;font-size:13px;}
-html[data-portal="vibez"] .erbt-contact-detail dd,html[data-portal="vibez"] .erbt-contact-detail small{font-size:13px;color:#52516A;line-height:1.5;overflow-wrap:anywhere;margin:6px 0 0;}
-html[data-portal="vibez"] .erbt-contact-detail a{color:#54269A;text-decoration:underline;text-underline-offset:3px;}
-html[data-portal="vibez"] .erbt-enquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;}
-html[data-portal="vibez"] .erbt-enquiry-form label{font-size:13px;font-weight:650;color:#19153F;min-width:0;}
-html[data-portal="vibez"] .erbt-enquiry-form label span{color:#b42318;}
-html[data-portal="vibez"] .erbt-enquiry-form input,html[data-portal="vibez"] .erbt-enquiry-form select,html[data-portal="vibez"] .erbt-enquiry-form textarea{width:100%;display:block;margin-top:8px;border:1px solid #D8D0E4;background:#fff;border-radius:7px;padding:10px 12px;min-height:42px;color:#19153F;font:inherit;font-weight:400;}
-html[data-portal="vibez"] .erbt-enquiry-form textarea{resize:vertical;}
-html[data-portal="vibez"] .erbt-form-full{grid-column:1/-1;}
-html[data-portal="vibez"] .erbt-contact-action{display:inline-flex;justify-content:center;align-items:center;gap:9px;border:0;border-radius:8px;background:#54269A;color:#fff;padding:12px 18px;font-size:14px;font-weight:650;cursor:pointer;text-decoration:none;}
-html[data-portal="vibez"] .erbt-contact-action:hover{background:#19153F;}
-html[data-portal="vibez"] .erbt-enquiry-form button{margin-top:12px;}
-html[data-portal="vibez"] .erbt-contact-status{background:#F1EBFA;padding:12px;border-radius:7px;font-size:13px;margin-top:12px;color:#19153F;}
-html[data-portal="vibez"] .erbt-office-card{max-width:1120px;margin:0 auto;}
-html[data-portal="vibez"] .erbt-office-card iframe{display:block;border:0;border-radius:9px;width:100%;height:300px;background:#F8F5FC;margin-top:20px;}
-html[data-portal="vibez"] .erbt-office-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:16px;}
-html[data-portal="vibez"] .erbt-office-bottom>div{display:flex;align-items:center;gap:10px;color:#54269A;font-size:14px;}
-@media(max-width:900px){html[data-portal="vibez"] .erbt-contact-columns{grid-template-columns:1fr;}}
-@media(max-width:540px){html[data-portal="vibez"] .erbt-contact-card{padding:17px;}html[data-portal="vibez"] .erbt-contact-details,html[data-portal="vibez"] .erbt-enquiry-form{grid-template-columns:1fr;}html[data-portal="vibez"] .erbt-office-bottom{flex-direction:column;align-items:flex-start;}html[data-portal="vibez"] .erbt-office-bottom>a{width:100%;}}
+/* CRBT's public contact page only; keep the Airtel portal isolated. */
+html[data-portal="vibez"] .erbt-contact-page {
+  padding-bottom: 48px;
+}
+html[data-portal="vibez"] .erbt-contact-form-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 780px;
+  margin: 28px auto 12px;
+  padding: clamp(20px, 4vw, 36px);
+  background: #fff;
+  border: 1px solid #edddcf;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px -24px #74422066;
+}
+html[data-portal="vibez"] .erbt-contact-description {
+  color: #65574c;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+html[data-portal="vibez"] .erbt-enquiry-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 0;
+}
+html[data-portal="vibez"] .erbt-enquiry-form label {
+  font-size: 14px;
+  font-weight: 650;
+  color: #352b25;
+  min-width: 0;
+}
+html[data-portal="vibez"] .erbt-enquiry-form label span {
+  color: #b42318;
+}
+html[data-portal="vibez"] .erbt-enquiry-form :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  display: block;
+  margin-top: 8px;
+  border: 1px solid #e5c9b4;
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 44px;
+  color: #352b25;
+  font: inherit;
+  font-weight: 400;
+}
+html[data-portal="vibez"] .erbt-enquiry-form textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+html[data-portal="vibez"] .erbt-form-full {
+  grid-column: 1 / -1;
+}
+html[data-portal="vibez"] .erbt-contact-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 8px;
+  background: #a54d1f;
+  color: #fff;
+  padding: 12px 22px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: none;
+  margin-top: 14px;
+}
+html[data-portal="vibez"] .erbt-contact-action:hover {
+  background: #783713;
+}
+html[data-portal="vibez"] .erbt-enquiry-form :is(input, select, textarea, button):focus-visible {
+  outline: 2px solid #b96537;
+  outline-offset: 3px;
+}
+html[data-portal="vibez"] .erbt-contact-status {
+  background: #fff0de;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 12px;
+  color: #352b25;
+}
+@media (max-width: 600px) {
+  html[data-portal="vibez"] .erbt-enquiry-form {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  html[data-portal="vibez"] .erbt-contact-form-card {
+    margin-top: 20px;
+  }
+  html[data-portal="vibez"] .erbt-contact-action {
+    width: 100%;
+  }
+}

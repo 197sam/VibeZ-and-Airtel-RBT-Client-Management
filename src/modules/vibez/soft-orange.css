@@ -1,0 +1,79 @@
+/* CRBT public website only. Airtel's independently branded portal is unchanged. */
+html[data-portal="vibez"] {
+  --crbt-gradient: linear-gradient(110deg,#f7c99b,#e8a467,#c9773d);
+  --background:#fffaf5; --foreground:#352b25; --primary:#a54d1f;
+  --primary-foreground:#fff; --secondary:#fff4e9; --muted:#fff4e9;
+  --muted-foreground:#65574c; --accent:#fff0de; --border:#edddcf;
+  --input:#edddcf; --ring:#a54d1f;
+}
+html[data-portal="vibez"] body {background:#fffaf5;color:#352b25;}
+html[data-portal="vibez"] body .site-frame {color:#352b25;background:linear-gradient(180deg,#fff8ef 0,#fffdf9 340px,#fffaf5 100%);}
+html[data-portal="vibez"] body .site-frame .site-header {background:#fff;border-bottom:1px solid #edddcf;box-shadow:none;}
+html[data-portal="vibez"] body .site-frame .erbt-lockup,
+html[data-portal="vibez"] body .site-frame .site-nav__link {color:#352b25;}
+html[data-portal="vibez"] body .site-frame .erbt-text {border-color:#edddcf;}
+html[data-portal="vibez"] body .site-frame .erbt-text em {color:#65574c;}
+html[data-portal="vibez"] body .site-frame .site-nav__link:hover {background:#fff0de;color:#8d3d16;}
+html[data-portal="vibez"] body .site-frame .site-nav__link--active,
+html[data-portal="vibez"] body .site-frame .site-nav__link--active:hover {background:#a54d1f;color:#fff;box-shadow:none;}
+html[data-portal="vibez"] body .site-frame .erbt-language {border-color:#e5c9b4;color:#8d3d16;background:#fff;}
+html[data-portal="vibez"] body .site-frame .site-menu-toggle,
+html[data-portal="vibez"] body .site-frame .section-kicker {color:#a54d1f;}
+html[data-portal="vibez"] body .site-frame .mobile-nav {border-color:#edddcf;}
+html[data-portal="vibez"] body .site-frame .service-card {border-color:#edddcf;color:#352b25;background:#fff;box-shadow:0 10px 26px -22px #74422066;}
+html[data-portal="vibez"] body .site-frame .service-card__name {color:#352b25;}
+html[data-portal="vibez"] body .site-frame .service-card__country {color:#65574c;}
+html[data-portal="vibez"] body .site-frame .service-card__divider {background:#edddcf;}
+html[data-portal="vibez"] body .site-frame .service-card__arrow {background:#a54d1f;color:#fff;}
+html[data-portal="vibez"] body .site-frame .service-card:hover {border-color:#dba578;box-shadow:0 14px 30px -20px #74422066;}
+html[data-portal="vibez"] body .site-frame .service-card:hover .service-card__arrow {background:#783713;}
+html[data-portal="vibez"] body .site-frame .feature-strip {border-color:#edddcf;background:#fff;}
+html[data-portal="vibez"] body .site-frame .feature-strip__item {color:#352b25;border-color:#edddcf;}
+html[data-portal="vibez"] body .site-frame .feature-strip__item svg,
+html[data-portal="vibez"] body .site-frame .erbt-info-card>svg {color:#a54d1f;}
+html[data-portal="vibez"] body .site-frame .site-footer--spectrum {background:transparent;}
+html[data-portal="vibez"] body .site-frame .site-footer--spectrum .spectrum-body {background:#463127;}
+html[data-portal="vibez"] body .site-frame .spectrum-bars i,
+html[data-portal="vibez"] body .site-frame .spectrum-bars i:nth-child(3n) {background:linear-gradient(#f4c89b,#c47a46);box-shadow:none;}
+html[data-portal="vibez"] body .site-frame .site-footer__copy p {color:#fff0de;}
+html[data-portal="vibez"] body .site-frame .site-footer__copy .footer-copyright {color:#e9d4c2!important;}
+html[data-portal="vibez"] body .site-frame :is(.page-heading h1,.service-detail h1,.erbt-content-section h2,.erbt-info-card h3,.crbt-about h1,.crbt-about h2,.crbt-about h3,.erbt-contact-heading,.erbt-contact-card-heading h2) {color:#352b25;}
+html[data-portal="vibez"] body .site-frame :is(.page-heading__description,.erbt-content-section>p,.erbt-info-card p,.erbt-service-note,.crbt-about p,.erbt-contact-description,.erbt-contact-card-heading p) {color:#65574c;}
+html[data-portal="vibez"] body .site-frame :is(.crbt-services-tagline,.crbt-about .section-kicker,.service-back-link,.service-detail__eyebrow,.erbt-contact-detail a,.erbt-office-bottom>div) {color:#a54d1f;}
+html[data-portal="vibez"] body .site-frame :is(.erbt-info-card,.erbt-contact-card,.erbt-contact-detail,.erbt-contact-card-heading,.service-detail,.service-unavailable,.service-back-link) {border-color:#edddcf;}
+html[data-portal="vibez"] body .site-frame .erbt-info-card {background:#fff;padding:24px;box-shadow:0 8px 25px -24px #74422055;}
+html[data-portal="vibez"] body .site-frame .erbt-info-card::after {display:none;}
+html[data-portal="vibez"] body .site-frame .erbt-info-card>svg {box-sizing:content-box;padding:10px;background:#fff0de;border-radius:10px;}
+html[data-portal="vibez"] body .site-frame .erbt-content-section h2::after {background:linear-gradient(90deg,#c9773d,#f7c99b);}
+html[data-portal="vibez"] body .site-frame .crbt-about .section-kicker {border-color:#d68a51;}
+html[data-portal="vibez"] body .site-frame :is(.crbt-what-we-do,.crbt-connect,.erbt-contact-status) {background:#fff0de;}
+html[data-portal="vibez"] body .site-frame :is(.crbt-primary-link,.erbt-contact-action) {background:#a54d1f;color:#fff;}
+html[data-portal="vibez"] body .site-frame :is(.crbt-primary-link,.erbt-contact-action):hover {background:#783713;}
+html[data-portal="vibez"] body .site-frame :is(.erbt-contact-icon,.erbt-detail-icon) {background:#fff0de;color:#a54d1f;}
+html[data-portal="vibez"] body .site-frame .erbt-enquiry-form :is(input,select,textarea) {border-color:#e5c9b4;color:#352b25;}
+html[data-portal="vibez"] body .site-frame .crbt-solution-intro {padding:clamp(24px,4vw,48px);border:1px solid #edddcf;border-radius:18px;background:linear-gradient(120deg,#fff,#fff0de);}
+html[data-portal="vibez"] body .site-frame .crbt-solution-intro h1 {color:#352b25;font-size:clamp(30px,4vw,49px);font-weight:800;line-height:1.15;letter-spacing:-.035em;margin:0 0 12px;}
+html[data-portal="vibez"] body .site-frame .crbt-solution-intro .page-heading__description {text-align:start;margin:12px 0 0;max-width:85ch;line-height:1.75;}
+html[data-portal="vibez"] body .site-frame .crbt-section-subtitle {font-weight:700;color:#a54d1f;font-size:18px;margin-bottom:8px;}
+html[data-portal="vibez"] body .site-frame .crbt-section-description {max-width:92ch;margin-bottom:20px;line-height:1.65;}
+html[data-portal="vibez"] body .site-frame .crbt-solution-cta {margin-top:36px;}
+html[data-portal="vibez"] body .site-frame .crbt-solution-cta p {line-height:1.7;color:#65574c;margin:8px 0;}
+html[data-portal="vibez"] body .site-frame .crbt-group-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0;}
+html[data-portal="vibez"] body .site-frame .crbt-profile-section .crbt-region {background:#fff;border:1px solid #edddcf;border-radius:12px;padding:22px;margin:0;}
+html[data-portal="vibez"] body .site-frame .crbt-region h3,
+html[data-portal="vibez"] body .site-frame .crbt-global-heading {display:flex;align-items:center;gap:12px;}
+html[data-portal="vibez"] body .site-frame :is(.crbt-region h3,.crbt-global-heading) svg {color:#a54d1f;flex:none;}
+html[data-portal="vibez"] body .site-frame .crbt-region ul {list-style:none;padding:0;margin:12px 0 0;}
+html[data-portal="vibez"] body .site-frame .crbt-region li {padding:11px 0;border-top:1px solid #f0e3d8;font-size:15px;overflow-wrap:anywhere;text-align:start;}
+html[data-portal="vibez"] body .site-frame .crbt-purpose-three {grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+html[data-portal="vibez"] body .site-frame .crbt-about-hero {border-image:linear-gradient(90deg,#c9773d,#f7c99b) 1;}
+html[data-portal="vibez"] body .site-frame .crbt-purpose article {border-image:linear-gradient(90deg,#c9773d,#f7c99b) 1;}
+html[data-portal="vibez"] body .site-frame :is(a,button,select,input,textarea):focus-visible {outline:3px solid #b96537;outline-offset:3px;}
+@media(max-width:760px) {
+  html[data-portal="vibez"] body .site-frame :is(.crbt-group-grid,.crbt-purpose-three) {grid-template-columns:1fr;}
+  html[data-portal="vibez"] body .site-frame .crbt-solution-cta {flex-direction:column;align-items:flex-start;}
+}
+
+html[data-portal="vibez"] body .site-frame .crbt-section-subtitle {color:#a54d1f;}
+html[data-portal="vibez"] body .site-frame .crbt-primary-link {flex-shrink:0;white-space:normal;}
+html[data-portal="vibez"] body .site-frame .erbt-office-card iframe {background:#fff4e9;}

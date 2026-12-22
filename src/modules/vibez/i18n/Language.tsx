@@ -13,6 +13,7 @@ import yoruba from './yo.json';
 import igbo from './ig.json';
 import lingala from './ln.json';
 import pidgin from './pcm.json';
+import newCopy from './solutions-copy.json';
 
 const preferred = [
   ['en','English'], ['fr','Français'], ['ar','العربية (Arabic)'],
@@ -56,7 +57,8 @@ export function ErbtLanguageProvider({children}:{children:ReactNode}){
     document.title=dictionary['CRBT | Corporate Ring Back Tone Management System'] || 'CRBT | Corporate Ring Back Tone Management System';
     return () => { document.documentElement.lang='en'; };
   },[lang,dictionary]);
-  const t=(text:string)=>dictionary[text]??text;
+  const additions: Record<string, Dictionary> = newCopy;
+  const t=(text:string)=>additions[lang]?.[text]??dictionary[text]??text;
   return <Context.Provider value={{t,lang,selected:lang,select,languages:localLanguages,configured:true,available:builtin,status:''}}>{children}</Context.Provider>;
 }
 export const useErbtLanguage=()=>useContext(Context);

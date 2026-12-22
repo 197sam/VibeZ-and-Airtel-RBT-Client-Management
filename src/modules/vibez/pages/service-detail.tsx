@@ -15,7 +15,7 @@ export function ServicePage() {
         
           <Link className="service-back-link" to="/services">
             <ArrowLeft aria-hidden="true" />
-            {t('Back to services')}
+            {t('Back to solutions')}
           </Link>
         
         {service ? (
