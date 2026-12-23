@@ -1,3 +1,4 @@
+import { EMAIL_US } from '../config/navigation';
 import React from 'react';
 import { PageHeader } from '../components/layout/PageHeader';
 import { PageLayout } from '../components/layout/PageLayout';
@@ -69,8 +70,8 @@ export const AboutPage: React.FC = () => {
               <Button to="/services" variant="primary" size="md">
                 Explore Services
               </Button>
-              <Button to="/contact" variant="secondary" size="md">
-                Contact Us
+              <Button to={EMAIL_US} variant="secondary" size="md">
+                Email Us
               </Button>
             </div>
           </div>

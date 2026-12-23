@@ -1,5 +1,4 @@
-﻿import { googleCallback } from '../../../server/google-auth-vercel.mjs';
-
-export default async function handler(req, res) {
-  return googleCallback(req, res);
+export default function handler(_req, res) {
+  res.setHeader('Cache-Control','no-store');
+  return res.status(410).json({ error: 'Google authentication is disabled.' });
 }

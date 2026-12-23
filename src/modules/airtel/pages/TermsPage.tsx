@@ -1,3 +1,4 @@
+import { EMAIL_US } from '../config/navigation';
 import React from 'react';
 import { Link } from '../routing';
 import { PageHeader } from '../components/layout/PageHeader';
@@ -67,11 +68,10 @@ export const TermsPage: React.FC = () => {
           </div>
 
           <p className="mt-6 text-sm text-[var(--color-text-secondary)]">
-            Questions regarding these terms may be submitted via the{' '}
-            <Link to="/contact" className="font-medium text-[var(--color-primary)] hover:underline">
-              Contact Us
-            </Link>{' '}
-            page.
+            For questions regarding these terms, select{' '}
+            <Link to={EMAIL_US} className="font-medium text-[var(--color-primary)] hover:underline">
+              Email Us
+            </Link>.
           </p>
         </div>
       </Section>

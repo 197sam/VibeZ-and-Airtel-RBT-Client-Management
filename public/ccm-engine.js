@@ -17,7 +17,10 @@ function pn(raw,def){raw=(raw||'').trim().replace(/[\s()\-.]/g,'');if(!raw)retur
  if(!p)return{ok:0,m:'Cannot parse number',raw};if(!p.isValid())return{ok:0,m:'Invalid for '+(p.country||'country rules'),raw};const ty=p.getType&&p.getType();if(ty&&ty!='MOBILE'&&ty!='FIXED_LINE_OR_MOBILE')return{ok:0,m:'Not a mobile number',raw};return{ok:1,e:p.number,c:p.country,raw}}
 const nf=e=>{const p=L.parsePhoneNumberFromString(e);return p?fl(p.country||'UN')+' '+p.formatInternational():e};
 /* ---- demo storage (localStorage = fictional records only; IndexedDB = WAV blobs) ---- */
-const K='ccm_v2';let D;const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){try{toast('Could not save: browser storage is full or blocked. Export a backup.',1)}catch(_){}}};
+const K='ccm_v2';let D;let legacyOrgs=[];let workspaceReady=false,workspaceEpoch=0,clientBusy=false;
+const clientRequest=async(action,body={})=>{const r=await fetch('/api/airtel-auth',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...body})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Client service unavailable.');return data};
+const changedClients=()=>{window.dispatchEvent(new Event('airtel:clients-updated'));try{localStorage.setItem('airtel_clients_changed',String(Date.now()))}catch{}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify({...D,orgs:legacyOrgs}))}catch(e){try{toast('Could not save: browser storage is full or blocked. Export a backup.',1)}catch(_){}}};
 function ct(n,e,c,p){const r=pn(p,c);return{n,e,c,p,e164:r.e}}
 /* Fictional demo records. Reserved 202-555-01xx numbers; never provision live. */
 function seed(){
@@ -44,15 +47,10 @@ function seed(){
 }
 try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
 D=D||{users:[],orgs:[],audios:[],acts:[],reqs:[],log:[],gone:{},seeded:1};
-if(!D.demoOrganizationsV1){
- const sd=seed();
- for(const o of sd.orgs){
-  if(D.orgs.some(x=>x.id===o.id||x.co.toLowerCase()===o.co.toLowerCase())||D.gone?.[o.id])continue;
-  D.orgs.push(o);
-  for(const k of ['audios','acts'])for(const item of sd[k].filter(x=>x.org===o.id))if(!D[k].some(x=>x.id===item.id))D[k].push(item);
- }
- D.demoOrganizationsV1=1;
-}D.seeded=1;save();
+// Preserve earlier local clients without publishing them. New records live in Supabase only.
+legacyOrgs=Array.isArray(D.orgs)?D.orgs.slice():[];
+D.orgs=[];
+D.seeded=1;save();
 const idb=new Promise((r,j)=>{const q=indexedDB.open('ccm-audio',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=j});
 const idp=async(m,...a)=>{const d=await idb;return new Promise((r,j)=>{const q=d.transaction('f',m=='get'?'readonly':'readwrite').objectStore('f')[m](...a);q.onsuccess=()=>r(q.result);q.onerror=j})};
 /* ---- state ---- */
@@ -218,28 +216,58 @@ const clientRows = () => `
     </table>
   </div>
 `;
-const clientV=()=>{const o=D.orgs.find(x=>x.id==S.E)||{};return`<h2>Client</h2>
-<details open id="cfa"><summary>Create / Edit RBT Client</summary><div class="client-layout"><aside class="client-selector"><h3>Existing clients</h3><input data-nd="1" placeholder="Search organizations…" value="${esc(S.q)}" oninput="S.q=this.value;$('#ol').innerHTML=orgList()" aria-label="Search organizations"><button class="client-new" onclick="C.edit(null)"><span aria-hidden="true">+</span> <span>New client</span></button><div class="ol" id="ol">${orgList()}</div></aside>
+const clientV=()=>{const o=D.orgs.find(x=>x.id==S.E)||S.legacy||{};return`<h2>Client</h2>
+<details open id="cfa"><summary>Create / Edit RBT Client</summary><div class="client-layout"><aside class="client-selector"><h3>Existing clients</h3><input data-nd="1" placeholder="Search organizations…" value="${esc(S.q)}" oninput="S.q=this.value;$('#ol').innerHTML=orgList()" aria-label="Search organizations"><button class="client-new" onclick="C.edit(null)"><span aria-hidden="true">+</span> <span>New client</span></button><div class="ol" id="ol">${orgList()}</div>${S.user?.role==="admin"&&legacyOrgs.some(o=>!o.demo&&!String(o.id).startsWith("demo-rbt-"))?`<button onclick="C.legacyPicker()">Review old browser clients</button>`:""}</aside>
 <div class="client-form"><section class="client-section"><h3>Organization details</h3><div class="client-company-grid"><div><label class="sm" for="co">Company name <span class="rq">*</span></label><input id="co" value="${esc(o.co)}" placeholder="Company name"></div><div><label class="sm" for="bz">Nature of Business</label><textarea id="bz" rows="2" placeholder="Describe the nature of business">${esc(o.bz)}</textarea></div></div></section>
 <section class="client-section"><h3>RBT tariff details</h3><div class="client-tariff-grid"><div><label class="sm" for="tf">RBT / tariff ID / plan *</label><input id="tf" value="${esc(o.tf)}"></div><div><label class="sm" for="amount">Amount *</label><div class="client-amount"><input id="amount" type="number" min="0" step="0.01" value="${esc(o.amount)}"><select id="cur" aria-label="Currency">${curOpts(o.cur||'XAF')}</select></div></div><div><label class="sm" for="validity">Validity *</label><select id="validity">${['Daily','Weekly','Monthly'].map(v=>`<option value="${v}" ${o.validity===v?'selected':''}>${v}</option>`).join('')}</select></div><div><label class="sm" for="nature">Nature of tariff</label><select id="nature">${['Auto renewal','Pay per use'].map(v=>`<option value="${v}" ${o.nature===v?'selected':''}>${v}</option>`).join('')}</select></div></div></section>
 <section class="client-section client-contacts"><h3>Corporate contacts</h3>${cb('d','Director Details',o.d)}${cb('pm','Purchase Manager Details',o.pm)}${cb('sp','SPOC Details',o.sp)}</section><div class="client-form-actions"><p class="sm mu"><span class="rq">*</span> <span>Required field</span></p><div class="row">${S.E?`<button onclick="C.view()">View</button>`:''}<button class="pr" onclick="C.save()">${S.E?'Save changes':'Save client'}</button></div></div></div></div></details>
 <details><summary>List of Clients</summary><div>${clientRows()}</div></details>
 <details open id="repsec"><summary>Generate Reports</summary><div>${reportFilters()}<div id="rt" style="margin-top:12px">${repT()}</div></div></details>`};
+const demoAllowed=permission=>{try{const u=JSON.parse(sessionStorage.getItem("ccm_workspace_session")||"{}");return u.role==="admin"||u.permissions?.includes(permission)}catch{return false}};
 const C={
-openEdit(id){S.E=id;S.editFromList=true;S.dirty=0;window.dispatchEvent(new CustomEvent('ccm:navigate',{detail:'create-client'}));},
-edit(id){GD(()=>{S.dirty=0;S.E=id;R()})},sort(k){if(S.rs==k)S.rd*=-1;else{S.rs=k;S.rd=1}$('#rt').innerHTML=repT()},
+legacyPicker(){if(S.user?.role!=="admin")return;const prior=legacyOrgs.filter(o=>!o.demo&&!String(o.id).startsWith("demo-rbt-"));M("Review old browser clients",`<p>Choose a client, verify its details, and save to Supabase. Its company name will appear on the public homepage.</p>${prior.map((o,i)=>`<button onclick="C.useLegacy(${i})">${esc(o.co)}</button>`).join("")}<button onclick="X()">Close</button>`)},
+useLegacy(i){if(S.user?.role!=="admin")return;const o=legacyOrgs.filter(o=>!o.demo&&!String(o.id).startsWith("demo-rbt-"))[i];if(!o)return;X();S.E=null;S.legacy=o;S.dirty=1;R()},
+openEdit(id){if(!demoAllowed("create-client"))return toast("Access not assigned",1);S.legacy=null;S.E=id;S.editFromList=true;S.dirty=0;window.dispatchEvent(new CustomEvent('ccm:navigate',{detail:'create-client'}));},
+edit(id){if(!demoAllowed("create-client"))return toast("Access not assigned",1);GD(()=>{S.dirty=0;S.legacy=null;S.E=id;R()})},sort(k){if(S.rs==k)S.rd*=-1;else{S.rs=k;S.rd=1}$('#rt').innerHTML=repT()},
 view(){const o=D.orgs.find(x=>x.id==S.E);M(o.co,`<p>Tariff: <b>${esc(o.tf)}</b> (${esc(o.cur||'INR')}) · Amount: ${esc(o.amount??'—')} · Validity: ${esc(o.validity||'—')} · Nature: ${esc(o.nature||'—')}</p><p class="sm mu">Created ${fmt(o.cat)} · Updated ${fmt(o.uat)}</p><p><b>Nature of Business:</b> ${esc(o.bz)}</p>${[['d','Director'],['pm','Purchase Manager'],['sp','SPOC']].map(([k,l])=>`<p><b>${l}</b><br>${esc(o[k].n)} · ${esc(o[k].e)}<br>${o[k].e164?nf(o[k].e164):''}</p>`).join('')}<button onclick="X()">Close</button>`)},
-save(){(document.getElementById('ccm-engine')||document.createElement('div')).querySelectorAll('.fe').forEach(e=>e.remove());(document.getElementById('ccm-engine')||document.createElement('div')).querySelectorAll('.bad').forEach(e=>{e.classList.remove('bad');e.removeAttribute('aria-invalid')});const co=f('co').trim(),tf=f('tf').trim(),E={};
+async save(){if(clientBusy)return;if(!demoAllowed("create-client"))return toast("Access not assigned",1);(document.getElementById('ccm-engine')||document.createElement('div')).querySelectorAll('.fe').forEach(e=>e.remove());(document.getElementById('ccm-engine')||document.createElement('div')).querySelectorAll('.bad').forEach(e=>{e.classList.remove('bad');e.removeAttribute('aria-invalid')});const co=f('co').trim(),tf=f('tf').trim(),E={};
  if(!co)E.co='Company name is required';else if(D.orgs.some(x=>x.id!=S.E&&x.co.toLowerCase()==co.toLowerCase()))E.co='A client with this name already exists';
  if(!tf)E.tf='RBT plan is required';if(f('amount').trim()===''||!Number.isFinite(Number(f('amount')))||Number(f('amount'))<0)E.amount='Enter a valid amount';
- const old=D.orgs.find(x=>x.id==S.E)||{},o={id:S.E||uid(),co,tf,amount:Number(f('amount')),validity:f('validity'),nature:f('nature'),cur:f('cur')||'XAF',bz:f('bz'),cat:old.cat||Date.now(),uat:Date.now()};
+ const old=D.orgs.find(x=>x.id==S.E)||{},o={id:S.E||null,co,tf,amount:Number(f('amount')),validity:f('validity'),nature:f('nature'),cur:f('cur')||'XAF',bz:f('bz'),cat:old.cat||Date.now(),uat:Date.now()};
  for(const k of['d','pm','sp']){const n=f(k+'n').trim(),e=f(k+'e').trim(),r=pn(f(k+'p'),f(k+'c'));if(!n)E[k+'n']='Name is required';
   if(!/^\S+@\S+\.\S+$/.test(e))E[k+'e']='Enter a valid email address';else if(D.orgs.some(x=>x.id!=o.id&&['d','pm','sp'].some(q=>x[q]&&(x[q].e||'').toLowerCase()==e.toLowerCase())))E[k+'e']='Email already used by another client';
   if(!r.ok)E[k+'p']=r.m;o[k]={n,e,c:f(k+'c'),p:f(k+'p'),e164:r.e}}
  const ks=Object.keys(E);if(ks.length){ks.forEach(id=>{const el=$('#'+id);if(!el)return;el.classList.add('bad');el.setAttribute('aria-invalid','true');(el.closest('.ph')||el).insertAdjacentHTML('afterend','<div class="fe" role="alert">'+esc(E[id])+'</div>')});const fe=$('#'+ks[0]);if(fe)fe.focus();return toast('Please fix the highlighted fields',1)}
- const i=D.orgs.findIndex(x=>x.id==o.id);if(i<0)D.orgs.push(o);else D.orgs[i]=o;S.dirty=0;S.E=o.id;LG((i<0?'Added':'Updated')+' client '+co);save();toast('Client saved');S.section='list-clients';R();window.dispatchEvent(new CustomEvent('ccm:navigate',{detail:'list-clients'}))},
-del(id){id=id||f('dl');if(!id)return toast('Select an organization',1);M('Delete client?',`<p>Delete <b>${esc(on(id))}</b>? This cannot be undone.</p>${(()=>{const n=D.acts.filter(a=>a.org==id&&a.st=='active').length,m=D.audios.filter(a=>a.org==id).length;return`<p class="note">${n?n+' active activation(s) still exist. Deactivate them first if those numbers must stop playing. ':''}${m} audio file(s) will be removed. Activation history stays in reports.</p>`})()}<div class="row"><button class="dg" onclick="C.del2('${id}')">Delete</button><button onclick="X()">Cancel</button></div>`)},
-del2(id){LG('Deleted client '+on(id));D.gone=D.gone||{};D.gone[id]=on(id);D.audios.filter(a=>a.org==id).forEach(a=>idp('delete',a.id).catch(()=>{}));D.audios=D.audios.filter(a=>a.org!=id);D.orgs=D.orgs.filter(o=>o.id!=id);if(S.E==id)S.E=null;if(S.ros.includes(id)){S.ros=S.ros.filter(x=>x!==id);S.gen=0;}save();X();toast('Client deleted');R()},
+ const epoch=workspaceEpoch,oldLocal=S.legacy;clientBusy=true;const btn=$('button[onclick="C.save()"]');if(btn)btn.disabled=true;
+ try{
+  const data=await clientRequest(o.id?'client-update':'client-create',{id:o.id,client:o});
+  if(oldLocal&&S.user?.role==="admin"){
+   // Keep the previous local record for reference; remap this browser's demo associations.
+   for(const k of ['audios','acts','reqs'])for(const item of D[k]||[])if(item.org===oldLocal.id)item.org=data.client.id;
+   legacyOrgs=legacyOrgs.filter(x=>x.id!==oldLocal.id);save();
+  }
+  changedClients();
+  if(epoch!==workspaceEpoch||!workspaceReady)return;
+  const i=D.orgs.findIndex(x=>x.id===data.client.id);if(i<0)D.orgs.push(data.client);else D.orgs[i]=data.client;
+  S.dirty=0;S.legacy=null;S.E=data.client.id;toast('Client saved to database');
+  if(demoAllowed('list-clients')||demoAllowed('delete-client')){S.section='list-clients';window.dispatchEvent(new CustomEvent('ccm:navigate',{detail:'list-clients'}))}
+  else R();
+ }catch(e){if(epoch===workspaceEpoch&&workspaceReady)toast(e.message||'Client could not be saved',1)}
+ finally{clientBusy=false;if(btn?.isConnected)btn.disabled=false}
+},
+
+del(id){if(!demoAllowed("delete-client"))return toast("Access not assigned",1);id=id||f('dl');if(!id)return toast('Select an organization',1);M('Delete client?',`<p>Delete <b>${esc(on(id))}</b>? This cannot be undone.</p>${(()=>{const n=D.acts.filter(a=>a.org==id&&a.st=='active').length,m=D.audios.filter(a=>a.org==id).length;return`<p class="note">${n?n+' active activation(s) still exist. Deactivate them first if those numbers must stop playing. ':''}${m} audio file(s) will be removed. Activation history stays in reports.</p>`})()}<div class="row"><button class="dg" onclick="C.del2('${id}')">Delete</button><button onclick="X()">Cancel</button></div>`)},
+async del2(id){if(clientBusy)return;if(!demoAllowed("delete-client"))return toast("Access not assigned",1);
+ const epoch=workspaceEpoch;clientBusy=true;
+ try{
+  await clientRequest('client-delete',{id});changedClients();
+  if(epoch!==workspaceEpoch||!workspaceReady)return;
+  const name=on(id);D.gone=D.gone||{};D.gone[id]=name;D.audios.filter(a=>a.org==id).forEach(a=>idp('delete',a.id).catch(()=>{}));D.audios=D.audios.filter(a=>a.org!=id);D.orgs=D.orgs.filter(o=>o.id!=id);if(S.E==id)S.E=null;
+  S.ros=S.ros.filter(x=>x!==id);S.gen=0;save();X();toast('Client deleted from database');R();
+ }catch(e){if(epoch===workspaceEpoch&&workspaceReady)toast(e.message||'Client could not be deleted',1)}
+ finally{clientBusy=false}
+},
+
 reportChanged(){S.ros=[...document.querySelectorAll('#ccm-engine [data-report-org]:checked')].map(el=>el.dataset.reportOrg);S.rf=f('report-from');S.rto=f('report-to');S.rt=f('report-type')||'act';S.gen=0;const count=$('#report-count');if(count)count.textContent=S.ros.length+' selected';$('#rt').innerHTML=repT()},
 selectOrgs(all){document.querySelectorAll('#ccm-engine [data-report-org]').forEach(el=>{el.checked=all});C.reportChanged()},
 gen(){C.reportChanged();if(!selectedOrgs().length)return toast('Select at least one organization',1);if(!validRange())return toast('Choose a valid From and To date range',1);S.gen=Date.now();$('#rt').innerHTML=repT()},
@@ -315,16 +343,34 @@ const NT={open(ref){const r=D.reqs.find(x=>x.ref==ref);D.read=D.read||[];if(r)D.
 const TH={t(){const d=(document.getElementById('ccm-engine')||{dataset:{}}).dataset.theme=='dark'?'light':'dark';(document.getElementById('ccm-engine')||{dataset:{}}).dataset.theme=d;try{localStorage.setItem('ccm_theme',d)}catch(e){}(document.getElementById('ccm-engine')||document.createElement('div')).querySelectorAll('#thb,.thi').forEach(b=>b.innerHTML=ic(d=='dark'?'sun':'moon'));S.pm=0;Pp.draw()}};
 const G={doc(t){M(t,'<p class="mu">This document has not been published yet. Your administrator will provide it before production use.</p><button onclick="X()">Close</button>')},
 log(){S.pm=0;Pp.draw();M('Activity log',`<div class="ts" style="max-height:50vh;overflow:auto"><table><tr><th>Time</th><th>User</th><th>Action</th></tr>${(D.log||[]).map(l=>`<tr><td>${fmt(l.t)}</td><td>${esc(l.u)}</td><td>${esc(l.a)}</td></tr>`).join('')||'<tr><td colspan=3 class="mu">No activity recorded yet.</td></tr>'}</table></div><p class="sm mu">Stored in this browser only. Not tamper-proof.</p><button onclick="X()">Close</button>`)},
-data(){S.pm=0;Pp.draw();M('Data & backup',`<p class="sm mu">Backups include clients, audio records, activations, requests and the activity log. Audio files and account passwords are not included.</p><div class="row"><button class="pr" onclick="G.exp()">Export backup</button><label class="sm" style="margin:0">Import backup <input type="file" accept=".json" onchange="G.imp(this.files[0])"></label></div><hr style="border:0;border-top:1px solid var(--ln);margin:16px 0"><div class="row"><button class="dg" onclick="G.clr()">Clear all data…</button><button onclick="X()">Close</button></div>`)},
-exp(){X();const {users,...d}=D;DLF('ccm-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(d,null,1))},
-imp(fi){if(!fi)return;fi.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.orgs)||!Array.isArray(d.acts))throw 0;Object.assign(D,{orgs:d.orgs,audios:d.audios||[],acts:d.acts,reqs:d.reqs||[],log:d.log||[],gone:d.gone||{},seeded:1});LG('Imported backup');save();X();R();toast('Backup imported')}catch(e){toast('Invalid backup file',1)}})},
-clr(){X();M('Clear all data?',`<p>This removes clients, audios, activations and requests from this browser. Accounts are kept.</p><div class="row"><button class="dg" onclick="G.clr2()">Clear data</button><button onclick="X()">Cancel</button></div>`)},
-clr2(){D.audios.forEach(a=>idp('delete',a.id).catch(()=>{}));Object.assign(D,{orgs:[],audios:[],acts:[],reqs:[],log:[],gone:{},seeded:1});save();X();R();toast('Data cleared')}
+data(){S.pm=0;Pp.draw();M('Data & backup',`<p class="sm mu">Backups contain local demo audio records, activations, requests and activity logs. Cloud client records, audio files and account passwords are not included.</p><div class="row"><button class="pr" onclick="G.exp()">Export backup</button><label class="sm" style="margin:0">Import backup <input type="file" accept=".json" onchange="G.imp(this.files[0])"></label></div><hr style="border:0;border-top:1px solid var(--ln);margin:16px 0"><div class="row"><button class="dg" onclick="G.clr()">Clear all data…</button><button onclick="X()">Close</button></div>`)},
+exp(){X();const {users,orgs,...d}=D;DLF('ccm-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(d,null,1))},
+imp(fi){if(!fi)return;fi.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.acts))throw 0;Object.assign(D,{audios:d.audios||[],acts:d.acts,reqs:d.reqs||[],log:d.log||[],gone:d.gone||{},seeded:1});LG('Imported backup');save();X();R();toast('Backup imported')}catch(e){toast('Invalid backup file',1)}})},
+clr(){X();M('Clear all data?',`<p>This removes local demo audios, activations and requests from this browser. Cloud clients and accounts are kept.</p><div class="row"><button class="dg" onclick="G.clr2()">Clear data</button><button onclick="X()">Cancel</button></div>`)},
+clr2(){D.audios.forEach(a=>idp('delete',a.id).catch(()=>{}));Object.assign(D,{audios:[],acts:[],reqs:[],log:[],gone:{},seeded:1});save();X();R();toast('Data cleared')}
 };
-function R(){try{localStorage.setItem('ccm_prefs',JSON.stringify({ros:S.ros,rf:S.rf,rto:S.rto,rt:S.rt,hs:S.hs}))}catch(e){}const host=$('#app');if(!host)return;const y=scrollY;host.innerHTML=appV();if(S.section&&S.tab==='client'){host.querySelectorAll('details').forEach((d,i)=>{d.hidden=i!==['create-client','list-clients','reports'].indexOf(S.section);d.open=!d.hidden})}scrollTo(0,y)}
+function R(){if(!workspaceReady)return;try{localStorage.setItem('ccm_prefs',JSON.stringify({ros:S.ros,rf:S.rf,rto:S.rto,rt:S.rt,hs:S.hs}))}catch(e){}const host=$('#app');if(!host)return;const y=scrollY;host.innerHTML=appV();if(S.section&&S.tab==='client'){host.querySelectorAll('details').forEach((d,i)=>{d.hidden=i!==['create-client','list-clients','reports'].indexOf(S.section);d.open=!d.hidden})}if(!demoAllowed('create-client'))host.querySelectorAll('.client-edit-btn').forEach(b=>b.remove());if(!demoAllowed('delete-client'))host.querySelectorAll('.client-delete-btn').forEach(b=>b.remove());if(S.user?.role!=='admin')host.querySelectorAll('.hd button:not(#thb)').forEach(b=>b.remove());scrollTo(0,y)}
 try{(document.getElementById('ccm-engine')||{dataset:{}}).dataset.theme=localStorage.getItem('ccm_theme')||'light'}catch(e){}
 try{const q=JSON.parse(localStorage.getItem('ccm_prefs'));if(q){Object.assign(S,q);if(!Array.isArray(S.ros))S.ros=[];if(!S.ros.length&&q.ro)S.ros=[q.ro]}}catch(e){}
 
 D.reqs.forEach(r=>{if(r.type=='Deactivate'&&r.ids&&r.st=='pending')U.applyOff(r.ref)});D.reqs.forEach(r=>{if(!r.seed&&r.st!='completed'&&r.st!='cancelled'&&Date.now()-r.ts>1e4)U.set(r.ref,'completed')});R();
 
-window.ccmWorkspace={open(section){S.user=JSON.parse(sessionStorage.getItem('ccm_workspace_session')||'{}');if(section==='create-client'&&!S.editFromList&&S.section!=='create-client')S.E=null;S.editFromList=false;S.tab=['activate','deactivate'].includes(section)?section:'client';S.section=['create-client','list-clients','reports'].includes(section)?section:'';S.pm=S.bell=0;S.dirty=0;const host=document.getElementById('ccm-engine');if(host)host.dataset.theme=localStorage.getItem('ccm_theme')||'light';R()},leave(){if(U.au)U.au.pause();},confirm(fn){GD(fn)}};
+window.ccmWorkspace={
+ async open(section){
+  const epoch=++workspaceEpoch;
+  workspaceReady=false;D.orgs=[];
+  S.user=JSON.parse(sessionStorage.getItem('ccm_workspace_session')||'{}');
+  const data=await clientRequest('clients-list',{section});
+  if(epoch!==workspaceEpoch)return;
+  D.orgs=data.clients;
+  if(section==='create-client'&&!S.editFromList&&S.section!=='create-client')S.E=null;
+  if(S.E&&!D.orgs.some(o=>o.id===S.E))S.E=null;
+  S.legacy=null;S.editFromList=false;S.tab=['activate','deactivate'].includes(section)?section:'client';
+  S.section=['create-client','list-clients','reports'].includes(section)?section:'';
+  S.pm=S.bell=0;S.dirty=0;
+  const host=document.getElementById('ccm-engine');if(host)host.dataset.theme=localStorage.getItem('ccm_theme')||'light';
+  workspaceReady=true;R();
+ },
+ leave(){workspaceEpoch++;workspaceReady=false;D.orgs=[];S.legacy=null;if(U.au)U.au.pause();},
+ confirm(fn){GD(fn)}
+};

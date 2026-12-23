@@ -1,3 +1,4 @@
+import { EMAIL_US } from '../config/navigation';
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { PageHeader } from '../components/layout/PageHeader';
@@ -34,17 +35,17 @@ const faqItems: FaqItem[] = [
   {
     question: 'How do corporate administrators access the portal?',
     answer:
-      'Authorized users access the platform through the Login page using their registered corporate credentials, or initiate registration through the Sign Up page.',
+      'Authorized users access the platform through the Login page using their registered corporate credentials, provided by their administrator.',
   },
   {
     question: 'What should I do if I forget my portal password?',
     answer:
-      'Use the Forgot Password page to submit your registered corporate email address and initiate an account recovery request.',
+      'Select Email Us and contact your administrator to request password recovery.',
   },
   {
     question: 'How can I contact support for onboarding assistance?',
     answer:
-      'You can reach the support team via the Contact Us page or refer to the configured contact details listed in the website footer.',
+      'You can reach the support team by selecting Email Us.',
   },
 ];
 
@@ -138,8 +139,8 @@ export const FaqPage: React.FC = () => {
             <p className="text-sm text-[var(--color-text-secondary)]">
               Have a question not covered above?
             </p>
-            <Button to="/contact" variant="secondary" size="sm">
-              Contact Support
+            <Button to={EMAIL_US} variant="secondary" size="sm">
+              Email Us
             </Button>
           </div>
         </div>

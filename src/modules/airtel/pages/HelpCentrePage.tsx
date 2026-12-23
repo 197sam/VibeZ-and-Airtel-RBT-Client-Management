@@ -1,3 +1,4 @@
+import { EMAIL_US } from '../config/navigation';
 import React from 'react';
 import { Link } from '../routing';
 import { ArrowRight } from 'lucide-react';
@@ -9,7 +10,7 @@ const helpTopics = [
   {
     title: 'Account & Portal Access',
     description:
-      'Guidance on corporate administrator registration, credential management, and password recovery.',
+      'Guidance on administrator-managed access, credential management, and password recovery.',
     to: '/faq',
     linkLabel: 'View access questions',
   },
@@ -23,15 +24,15 @@ const helpTopics = [
   {
     title: 'Direct Support Inquiries',
     description:
-      'Submit an operational or onboarding inquiry through the platform contact page.',
-    to: '/contact',
-    linkLabel: 'Contact support',
+      'Submit an operational or onboarding inquiry by email.',
+    to: EMAIL_US,
+    linkLabel: 'Email Us',
   },
 ];
 
 const quickDirectory = [
   { label: 'Login to Portal', to: '/login' },
-  { label: 'Create Corporate Account', to: '/signup' },
+  { label: 'Email Us', to: EMAIL_US },
   { label: 'Reset Password', to: '/forgot-password' },
   { label: 'Frequently Asked Questions', to: '/faq' },
   { label: 'Privacy Policy', to: '/privacy-policy' },

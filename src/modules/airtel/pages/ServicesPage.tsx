@@ -1,3 +1,4 @@
+import { EMAIL_US } from '../config/navigation';
 import React from 'react';
 import { BarChart3, Building2, Radio } from 'lucide-react';
 import { PageHeader } from '../components/layout/PageHeader';
@@ -153,15 +154,15 @@ export const ServicesPage: React.FC = () => {
               Need assistance with corporate service onboarding?
             </h2>
             <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-              Reach out to our support team or proceed to portal registration.
+              Email our support team or log in with your assigned credentials.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button to="/contact" variant="secondary" size="md">
-              Contact Us
+            <Button to={EMAIL_US} variant="secondary" size="md">
+              Email Us
             </Button>
             <Button
-  to={signedIn ? "/workspace" : "/signup"}
+  to={signedIn ? "/workspace" : "/login"}
   variant="primary"
   size="md"
 >

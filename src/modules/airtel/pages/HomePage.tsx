@@ -15,7 +15,6 @@ import {
   TrendingUp,
   BriefcaseBusiness,
   HeartHandshake,
-  Headset,
   ChevronRight,
   Music2,
   CheckCircle2,
@@ -25,6 +24,7 @@ import {
 import { PageLayout } from '../components/layout/PageLayout';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
+import { ClientCarousel } from '../components/ClientCarousel';
 
 // ==========================================
 // CORPORATE RBT FEATURES
@@ -728,81 +728,7 @@ export const HomePage: React.FC = () => {
 
       </section>
 
-      {/* ==================================
-          NEED ASSISTANCE?
-      ================================== */}
-
-      <section
-        id="corporate-rbt-support"
-        className="border-t border-[#e9ecef] bg-white py-10 sm:py-12"
-      >
-
-        <Container className="ccm-responsive-container">
-
-          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-
-            {/* SUPPORT ICON */}
-
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#fff1f1] text-[#e40000]">
-
-              <Headset
-                size={30}
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-
-            </div>
-
-            {/* SUPPORT HEADING */}
-
-            <div className="ccm-section-heading">
-
-              <h2>Need Assistance?</h2>
-
-              <div
-                className="ccm-title-line ccm-title-line-center"
-                aria-hidden="true"
-              />
-
-            </div>
-
-            {/* SUPPORT DESCRIPTION */}
-
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
-
-              Our Corporate RBT support team is here
-              to assist you with business enquiries,
-              service requirements and technical support.
-
-            </p>
-
-            {/* CONTACT US BUTTON */}
-
-            <div className="mt-6">
-
-              <Button
-                to="/contact"
-                variant="primary"
-                size="lg"
-              >
-
-                <span>Contact Us</span>
-
-                <ArrowRight
-                  size={17}
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-
-              </Button>
-
-            </div>
-
-          </div>
-
-        </Container>
-
-      </section>
+      <ClientCarousel />
 
       {/* ORIGINAL FOOTER PROVIDED BY PAGELAYOUT */}
 

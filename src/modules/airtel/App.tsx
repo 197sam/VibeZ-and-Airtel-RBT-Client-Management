@@ -2,13 +2,11 @@
 import React from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Navigate } from './routing';
+import { AuthProvider } from './utils/AuthProvider';
 
 import { HomePage } from './pages/HomePage';
-import { ContactPage } from './pages/ContactPage';
 import { LoginPage } from './pages/LoginPage';
-import { SignUpPage } from './pages/SignUpPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
-import { GoogleCallbackPage } from './pages/GoogleCallbackPage';
 import { WorkspacePage } from './pages/WorkspacePage';
 
 import { HelpCentrePage } from './pages/HelpCentrePage';
@@ -19,7 +17,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 
 export const AirtelRoutes: React.FC = () => {
   return (
-    <Routes>
+    <AuthProvider><Routes>
 
       {/* PUBLIC HOMEPAGE */}
 
@@ -32,7 +30,7 @@ export const AirtelRoutes: React.FC = () => {
 
       <Route
         path="/contact"
-        element={<ContactPage />}
+        element={<Navigate to="/" replace />}
       />
 
       {/* OLD PAGE REDIRECTS */}
@@ -56,7 +54,7 @@ export const AirtelRoutes: React.FC = () => {
 
       <Route
         path="/signup"
-        element={<SignUpPage />}
+        element={<Navigate to="/login" replace />}
       />
 
       <Route
@@ -68,14 +66,14 @@ export const AirtelRoutes: React.FC = () => {
 
       <Route
         path="/auth/google/callback"
-        element={<GoogleCallbackPage />}
+        element={<Navigate to="/login" replace />}
       />
 
       {/* NEW GOOGLE CALLBACK ROUTE */}
 
       <Route
         path="/google-callback"
-        element={<GoogleCallbackPage />}
+        element={<Navigate to="/login" replace />}
       />
 
       {/* CORPORATE CLIENT MANAGEMENT DASHBOARD */}
@@ -123,7 +121,7 @@ export const AirtelRoutes: React.FC = () => {
         element={<NotFoundPage />}
       />
 
-    </Routes>
+    </Routes></AuthProvider>
   );
 };
 

@@ -1,3 +1,4 @@
+import { EMAIL_US } from '../config/navigation';
 import React from 'react';
 import { Link } from '../routing';
 import { PageHeader } from '../components/layout/PageHeader';
@@ -27,7 +28,7 @@ const policySections = [
   },
   {
     title: '6. Privacy Inquiries',
-    body: 'Organizations or authorized representatives seeking clarification regarding data handling practices may contact the platform administrator through the Contact Us page.',
+    body: 'Organizations or authorized representatives seeking clarification regarding data handling practices may contact the platform administrator by email.',
   },
 ];
 
@@ -67,11 +68,10 @@ export const PrivacyPolicyPage: React.FC = () => {
           </div>
 
           <p className="mt-6 text-sm text-[var(--color-text-secondary)]">
-            For privacy-related questions, please visit our{' '}
-            <Link to="/contact" className="font-medium text-[var(--color-primary)] hover:underline">
-              Contact Us
-            </Link>{' '}
-            page.
+            For privacy-related questions, please select{' '}
+            <Link to={EMAIL_US} className="font-medium text-[var(--color-primary)] hover:underline">
+              Email Us
+            </Link>.
           </p>
         </div>
       </Section>

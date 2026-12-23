@@ -1,12 +1,12 @@
-import { GoogleAuth } from '../components/ui/GoogleAuth';
 import React, { useState } from 'react';
-import { Link, useNavigate, useSearchParams } from '../routing';
+import { useNavigate, useSearchParams } from '../routing';
 import { PageLayout } from '../components/layout/PageLayout';
 import { Button } from '../components/ui/Button';
 import { FormField } from '../components/ui/FormField';
 import { Section } from '../components/ui/Section';
-import { login } from '../utils/localAuth';
+import { useAirtelAuth } from '../utils/AuthProvider';
 import { isValidEmail } from '../utils/validation';
+import { EMAIL_US } from '../config/navigation';
 
 interface LoginErrors {
   email?: string;
@@ -15,12 +15,14 @@ interface LoginErrors {
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
+  const { login } = useAirtelAuth();
+  const [busy,setBusy]=useState(false);
   const [params] = useSearchParams();
   const next = params.get('next');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<LoginErrors>({});
-  const [statusMessage, setStatusMessage] = useState(params.get('google_error') ? 'Google sign-in could not be completed. Please try again.' : '');
+  const [statusMessage, setStatusMessage] = useState('');
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -43,12 +45,13 @@ export const LoginPage: React.FC = () => {
     }
 
     setErrors({});
+    setBusy(true);
     try {
       await login(email, password);
       navigate(next && /^\/workspace(?:\/[a-z-]+)?$/.test(next) ? next : '/workspace', { replace: true });
     } catch (error) {
       setStatusMessage(error instanceof Error ? error.message : 'Unable to continue.');
-    }
+    } finally { setBusy(false); }
   };
 
   return (
@@ -114,29 +117,20 @@ export const LoginPage: React.FC = () => {
                   error={errors.password}
                 />
                 <div className="mt-2 flex justify-end">
-                  <Link
-                    to="/forgot-password"
-                    className="text-[13px] font-medium text-[var(--color-primary)] transition-colors duration-150 hover:text-[var(--color-primary-hover)] hover:underline"
+                  <a href={EMAIL_US} target="_blank" rel="noopener noreferrer" className="text-[13px] font-medium text-[var(--color-primary)] transition-colors duration-150 hover:text-[var(--color-primary-hover)] hover:underline"
                   >
                     Forgot Password?
-                  </Link>
+                  </a>
                 </div>
               </div>
 
-              <Button type="submit" variant="primary" size="md" fullWidth>
-                Login
+              <Button type="submit" variant="primary" size="md" fullWidth disabled={busy}>
+                {busy ? 'Signing in…' : 'Login'}
               </Button>
             </form>
-            <GoogleAuth />
-
             <div className="mt-6 border-t border-[var(--color-border)] pt-5 text-center text-sm text-[var(--color-text-secondary)]">
-              <span>Need an organization account? </span>
-              <Link
-                to="/signup"
-                className="font-medium text-[var(--color-primary)] hover:underline"
-              >
-                Sign Up
-              </Link>
+              <p>Contact your administrator for account access.</p>
+              <a href={EMAIL_US} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-medium text-[var(--color-primary)] hover:underline">Email Us</a>
             </div>
           </div>
         </div>

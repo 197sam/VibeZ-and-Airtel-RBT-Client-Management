@@ -12,18 +12,21 @@ import {
   LogOut,
   Plus,
   CircleMinus,
+  UsersRound,
 } from 'lucide-react';
 
 interface Props {
   section?: string;
   onNavigate: (path: string) => void;
   onLogout?: () => void;
+  canAccess?: (id:string)=>boolean;
 }
 
 export function WorkspaceSidebar({
   section,
   onNavigate,
   onLogout,
+  canAccess=()=>true,
 }: Props) {
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -68,6 +71,7 @@ export function WorkspaceSidebar({
       label: 'Monthly Reports',
       icon: FileBarChart,
     },
+    { id: 'users', label: 'User Management', icon: UsersRound },
     {
       id: 'settings',
       label: 'Account Settings',
@@ -155,11 +159,11 @@ export function WorkspaceSidebar({
 
         {/* CLIENT MANAGEMENT */}
 
-        {items.map(entry)}
+        {items.filter(i=>canAccess(i.id)).map(entry)}
 
         {/* MANAGE RBT */}
 
-        <div className="flex items-center gap-1">
+        {canAccess("manage-rbt") && <div className="flex items-center gap-1">
 
           <button
             type="button"
@@ -196,11 +200,11 @@ export function WorkspaceSidebar({
 
           </button>
 
-        </div>
+        </div>}
 
         {/* ACTIVATE AND DEACTIVATE SUBMENU */}
 
-        {showRbt && (
+        {canAccess("manage-rbt") && showRbt && (
 
           <div className="pl-4">
 
@@ -215,7 +219,7 @@ export function WorkspaceSidebar({
                 label: 'Deactivate RBT',
                 icon: CircleMinus,
               },
-            ].map(entry)}
+            ].filter(i=>canAccess(i.id)).map(entry)}
 
           </div>
 
@@ -223,7 +227,7 @@ export function WorkspaceSidebar({
 
         {/* REPORTS AND ACCOUNT SETTINGS */}
 
-        {endItems.map(entry)}
+        {endItems.filter(i=>canAccess(i.id)).map(entry)}
 
         {/* LOGOUT */}
 

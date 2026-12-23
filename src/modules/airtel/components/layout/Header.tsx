@@ -16,6 +16,7 @@ import {
 
 import {
   Menu,
+  Mail,
   X,
   CircleUserRound,
   ChevronDown,
@@ -26,20 +27,21 @@ import {
 
 import {
   authNavItems,
+  EMAIL_US,
   primaryNavItems,
 } from '../../config/navigation';
 
 import { BrandMark } from '../brand/BrandMark';
-import { SESSION } from '../../utils/localAuth';
+import { useAirtelAuth } from '../../utils/AuthProvider';
 import { Container } from '../ui/Container';
 
 // ==========================================
 // UPDATED PUBLIC NAVIGATION
-// HOME AND CONTACT US ONLY
+// HOME AND EMAIL US
 // ==========================================
 
 const publicNavItems = primaryNavItems.filter(
-  (item) => item.to === '/' || item.to === '/contact'
+  (item) => item.to === '/'
 );
 
 // ==========================================
@@ -58,20 +60,8 @@ export const Header: React.FC = () => {
 
   const navigate = useNavigate();
 
-  const session = sessionStorage.getItem(SESSION);
-
-  const signedIn = !!session;
-
-  let account: {
-    name?: string;
-    email?: string;
-  } | null = null;
-
-  try {
-    account = session ? JSON.parse(session) : null;
-  } catch {
-    // Invalid local session.
-  }
+  const { user: account, logout: endSession } = useAirtelAuth();
+  const signedIn = !!account;
 
   const [accountPath, setAccountPath] =
     useState<string | null>(null);
@@ -119,9 +109,8 @@ export const Header: React.FC = () => {
   // EXISTING LOGOUT FUNCTIONALITY
   // ========================================
 
-  const logout = () => {
-
-    sessionStorage.removeItem(SESSION);
+  const logout = async () => {
+    try { await endSession(); } catch { window.alert("Logout failed. Please retry."); return; }
 
     closeAccount();
 
@@ -466,7 +455,7 @@ export const Header: React.FC = () => {
 
           {/* ==================================
               DESKTOP NAVIGATION
-              HOME AND CONTACT US ONLY
+              HOME AND EMAIL US
           ================================== */}
 
           <nav
@@ -515,7 +504,7 @@ export const Header: React.FC = () => {
               </NavLink>
 
             ))}
-
+            <a href={EMAIL_US} target="_blank" rel="noopener noreferrer" className="inline-flex h-[var(--header-height)] items-center gap-2 px-4 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"><Mail size={17} aria-hidden="true"/>Email Us</a>
           </nav>
 
           {/* ==================================
@@ -541,30 +530,13 @@ export const Header: React.FC = () => {
                   className={({ isActive }) =>
                     `inline-flex min-h-[38px] items-center rounded-[var(--radius-sm)] border px-4 py-1.5 text-sm font-medium transition-colors duration-150 ${
                       isActive
-                        ? 'border-[var(--color-primary)] bg-[var(--color-primary-subtle)] text-[var(--color-primary)]'
-                        : 'border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-text-primary)] hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-subtle)] hover:text-[var(--color-primary)]'
+                        ? 'border-[var(--color-primary-active)] bg-[var(--color-primary-active)] text-white'
+                        : 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)]'
                     }`
                   }
                 >
 
                   {authNavItems[0].label}
-
-                </NavLink>
-
-                {/* SIGN UP */}
-
-                <NavLink
-                  to={authNavItems[1].to}
-                  className={({ isActive }) =>
-                    `inline-flex min-h-[38px] items-center rounded-[var(--radius-sm)] border px-4 py-1.5 text-sm font-medium transition-colors duration-150 ${
-                      isActive
-                        ? 'border-[var(--color-primary-active)] bg-[var(--color-primary-active)] text-white'
-                        : 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white hover:border-[var(--color-primary-hover)] hover:bg-[var(--color-primary-hover)]'
-                    }`
-                  }
-                >
-
-                  {authNavItems[1].label}
 
                 </NavLink>
 
@@ -660,12 +632,12 @@ export const Header: React.FC = () => {
                 </NavLink>
 
               ))}
-
+              <a href={EMAIL_US} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="flex min-h-11 items-center gap-2 px-3.5 py-2.5 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"><Mail size={17} aria-hidden="true"/>Email Us</a>
             </nav>
 
             {/* MOBILE AUTHENTICATION */}
 
-            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--color-border)] pt-4">
+            <div className={`mt-4 grid ${signedIn ? 'grid-cols-2' : 'grid-cols-1'} gap-3 border-t border-[var(--color-border)] pt-4`}>
 
               {signedIn ? (
 
@@ -710,22 +682,6 @@ export const Header: React.FC = () => {
                   >
 
                     Login
-
-                  </NavLink>
-
-                  <NavLink
-                    to="/signup"
-                    onClick={closeMenu}
-                    className={({ isActive }) =>
-                      `inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-sm)] border px-4 text-sm font-medium transition-colors duration-150 ${
-                        isActive
-                          ? 'border-[var(--color-primary-active)] bg-[var(--color-primary-active)] text-white'
-                          : 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)]'
-                      }`
-                    }
-                  >
-
-                    Sign Up
 
                   </NavLink>
 

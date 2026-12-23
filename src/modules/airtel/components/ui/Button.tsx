@@ -60,6 +60,7 @@ export const Button: React.FC<ButtonProps> = ({
 
   if ('to' in rest && rest.to !== undefined) {
     const { to, ...linkProps } = rest;
+    if (to.startsWith("mailto:") || to.startsWith("https://")) return <a href={to} target={to.startsWith("https://") ? "_blank" : undefined} rel="noopener noreferrer" className={classes} {...linkProps}>{children}</a>;
     return (
       <Link to={to} className={classes} {...linkProps}>
         {children}

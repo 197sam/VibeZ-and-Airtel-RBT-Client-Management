@@ -18,13 +18,16 @@ import {
   Settings,
   Plus,
   List,
+  UsersRound,
 } from 'lucide-react';
 
 import { PageLayout } from '../components/layout/PageLayout';
 import { Container } from '../components/ui/Container';
 import { WorkspaceSidebar } from '../components/layout/WorkspaceSidebar';
 import { AccountSettings } from '../components/AccountSettings';
-import { SESSION } from '../utils/localAuth';
+import { allowed, authRequest } from '../utils/localAuth';
+import { useAirtelAuth } from '../utils/AuthProvider';
+import { UserManagement } from '../components/UserManagement';
 
 // ==========================================
 // WORKSPACE MODULES
@@ -67,6 +70,7 @@ const modules = [
     text: 'Generate reports for one or multiple organizations over a selected date range.',
     icon: FileBarChart,
   },
+  { id: 'users', title: 'User Management', text: 'Create employee accounts and assign access.', icon: UsersRound },
   {
     id: 'settings',
     title: 'Account Settings',
@@ -94,7 +98,7 @@ const rbtModules = modules.filter(
 // ==========================================
 
 type Engine = {
-  open: (section: string) => void;
+  open: (section: string) => Promise<void>;
   leave: () => void;
   confirm: (fn: () => void) => void;
 };
@@ -155,11 +159,12 @@ function EnginePanel({
 
   useEffect(() => {
     let cancelled = false;
+    setError('');
 
     loadEngine()
       .then(() => {
         if (!cancelled) {
-          engine()?.open(section);
+          return engine()?.open(section);
         }
       })
       .catch(e => {
@@ -208,13 +213,16 @@ export function WorkspacePage() {
 
   const location = useLocation();
 
-  const signedIn = !!sessionStorage.getItem(SESSION);
+  const {user, ready, error: authError, logout: endSession} = useAirtelAuth();
+  const signedIn = !!user;
+  const permitted = (id?:string) => allowed(user,id);
+  const visibleModules=modules.filter(m=>permitted(m.id));
 
-  const current = modules.findIndex(
+  const current = visibleModules.findIndex(
     module => module.id === section
   );
 
-  const item = modules[current];
+  const item = visibleModules[current];
 
   // ========================================
   // EXISTING NAVIGATION CONFIRMATION
@@ -238,10 +246,9 @@ export function WorkspacePage() {
   // ========================================
 
   const handleLogout = () => {
-    const logout = () => {
+    const logout = async () => {
+      try { await endSession(); } catch { window.alert("Logout failed. Please try again."); return; }
       engine()?.leave();
-
-      sessionStorage.removeItem(SESSION);
 
       navigate('/', {
         replace: true,
@@ -286,6 +293,8 @@ export function WorkspacePage() {
   // EXISTING AUTHENTICATION CHECK
   // ========================================
 
+  if (!ready) return <PageLayout title="Workspace"><Container className="py-10">Checking account access…</Container></PageLayout>;
+  if (authError) return <PageLayout title="Workspace"><Container className="py-10"><p role="alert">{authError}</p><Link to="/login">Return to Login</Link></Container></PageLayout>;
   if (!signedIn) {
     return (
       <Navigate
@@ -314,6 +323,7 @@ export function WorkspacePage() {
   // INVALID SECTION REDIRECTION
   // ========================================
 
+  if (section && !permitted(section)) return <Navigate to="/workspace" replace />;
   if (
     section &&
     !item &&
@@ -415,6 +425,7 @@ export function WorkspacePage() {
             section={section}
             onNavigate={go}
             onLogout={handleLogout}
+            canAccess={permitted}
           />
 
           {/* MAIN CONTENT */}
@@ -431,7 +442,7 @@ export function WorkspacePage() {
                   section === 'manage-rbt'
                     ? rbtModules
                     : dashboardModules
-                ).map(module => (
+                ).filter(module=>permitted(module.id)).map(module => (
 
                   <Link
                     key={module.id}
@@ -463,19 +474,22 @@ export function WorkspacePage() {
 
               </div>
 
+            ) : section === 'users' ? (
+              <UserManagement />
             ) : section === 'settings' ? (
 
               /* UPDATED ACCOUNT SETTINGS */
 
               <AccountSettings
                 onLogout={handleLogout}
+                onChangePassword={async(currentPassword,password)=>{await authRequest("change-password",{currentPassword,password});}}
               />
 
             ) : (
 
               /* ORIGINAL WORKSPACE FUNCTIONALITY */
 
-              <EnginePanel section={section} />
+              <><p className="mb-3 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Client records are saved in Supabase. Audio, subscriber activations and reports remain local demo operations; do not enter live subscriber data.</p><EnginePanel section={section} /></>
 
             )}
 
@@ -492,7 +506,7 @@ export function WorkspacePage() {
                     go(
                       current > 0
                         ? '/workspace/' +
-                          modules[current - 1].id
+                          visibleModules[current - 1].id
                         : '/workspace'
                     )
                   }
@@ -502,7 +516,7 @@ export function WorkspacePage() {
 
                   {
                     current > 0
-                      ? modules[current - 1].title
+                      ? visibleModules[current - 1].title
                       : 'Workspace'
                   }
 
@@ -514,9 +528,9 @@ export function WorkspacePage() {
                   onClick={() =>
                     go(
                       current >= 0 &&
-                      current < modules.length - 1
+                      current < visibleModules.length - 1
                         ? '/workspace/' +
-                          modules[current + 1].id
+                          visibleModules[current + 1].id
                         : '/workspace'
                     )
                   }
@@ -524,8 +538,8 @@ export function WorkspacePage() {
 
                   {
                     current >= 0 &&
-                    current < modules.length - 1
-                      ? modules[current + 1].title
+                    current < visibleModules.length - 1
+                      ? visibleModules[current + 1].title
                       : 'Workspace'
                   }
 
