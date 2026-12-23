@@ -110,7 +110,7 @@ const clientRows = () => `
       ${D.orgs.map(o => `
         <tr>
 
-          <td>${esc(o.co)}</td>
+          <td><div class="client-name-cell">${logoValue(o.logo)?`<img class="client-list-logo" src="${esc(logoValue(o.logo))}" alt="">`:''}<span>${esc(o.co)}</span></div></td>
 
           <td>${esc(o.sp?.n)}</td>
 
@@ -216,24 +216,74 @@ const clientRows = () => `
     </table>
   </div>
 `;
+const logoValue=v=>typeof v==='string'&&v.length<=20000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(v)?v:'';
+const clientLogoField=o=>{
+ const v=logoValue(o.logo);
+ return `<div class="client-logo-field"><label class="sm" for="client-logo-file">Company Logo (optional)</label><div class="client-logo-row"><div class="client-logo-preview"><img id="client-logo-preview" alt="Company logo preview" ${v?'src="'+esc(v)+'"':'hidden'}><span id="client-logo-empty" ${v?'hidden':''}>No logo</span></div><div class="client-logo-controls"><input type="hidden" id="client-logo-data" value="${esc(v)}"><input id="client-logo-file" type="file" accept="image/png,image/jpeg,image/webp" onchange="C.uploadLogo(this)" aria-describedby="client-logo-help"><button type="button" id="client-logo-remove" onclick="C.removeLogo()" ${v?'':'hidden'}>Remove logo</button><p id="client-logo-help" class="sm mu">PNG, JPG or WebP, up to 5 MB. Upload only approved logos: they appear on the public homepage.</p><p id="client-logo-status" role="status" class="sm mu"></p></div></div></div>`;
+};
+function showClientLogo(v){
+ const value=$('#client-logo-data'),img=$('#client-logo-preview'),empty=$('#client-logo-empty'),remove=$('#client-logo-remove');
+ if(!value||!img||!empty||!remove)return;
+ value.value=v;
+ if(v)img.src=v;else img.removeAttribute('src');
+ img.hidden=!v;empty.hidden=!!v;remove.hidden=!v;
+}
+async function compressClientLogo(file){
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024)throw new Error('Choose a PNG, JPG or WebP image up to 5 MB.');
+ const bitmap=await createImageBitmap(file);
+ try{
+  const canvas=document.createElement('canvas');
+  const ctx=canvas.getContext('2d');
+  if(!ctx||!bitmap.width||!bitmap.height)throw new Error('Invalid image.');
+  for(const size of [256,192,128,96]){
+   const scale=Math.min(1,size/Math.max(bitmap.width,bitmap.height));
+   canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+   canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+   for(const quality of [0.86,0.7,0.5]){
+    const data=canvas.toDataURL('image/jpeg',quality);
+    if(logoValue(data))return data;
+   }
+  }
+  throw new Error('Image could not be compressed. Choose a smaller logo.');
+ }finally{bitmap.close()}
+}
 const clientV=()=>{const o=D.orgs.find(x=>x.id==S.E)||S.legacy||{};return`<h2>Client</h2>
 <details open id="cfa"><summary>Create / Edit RBT Client</summary><div class="client-layout"><aside class="client-selector"><h3>Existing clients</h3><input data-nd="1" placeholder="Search organizations…" value="${esc(S.q)}" oninput="S.q=this.value;$('#ol').innerHTML=orgList()" aria-label="Search organizations"><button class="client-new" onclick="C.edit(null)"><span aria-hidden="true">+</span> <span>New client</span></button><div class="ol" id="ol">${orgList()}</div>${S.user?.role==="admin"&&legacyOrgs.some(o=>!o.demo&&!String(o.id).startsWith("demo-rbt-"))?`<button onclick="C.legacyPicker()">Review old browser clients</button>`:""}</aside>
-<div class="client-form"><section class="client-section"><h3>Organization details</h3><div class="client-company-grid"><div><label class="sm" for="co">Company name <span class="rq">*</span></label><input id="co" value="${esc(o.co)}" placeholder="Company name"></div><div><label class="sm" for="bz">Nature of Business</label><textarea id="bz" rows="2" placeholder="Describe the nature of business">${esc(o.bz)}</textarea></div></div></section>
+<div class="client-form"><section class="client-section"><h3>Organization details</h3><div class="client-company-grid"><div><label class="sm" for="co">Company name <span class="rq">*</span></label><input id="co" value="${esc(o.co)}" placeholder="Company name"></div><div><label class="sm" for="bz">Nature of Business</label><textarea id="bz" rows="2" placeholder="Describe the nature of business">${esc(o.bz)}</textarea></div></div>${clientLogoField(o)}</section>
 <section class="client-section"><h3>RBT tariff details</h3><div class="client-tariff-grid"><div><label class="sm" for="tf">RBT / tariff ID / plan *</label><input id="tf" value="${esc(o.tf)}"></div><div><label class="sm" for="amount">Amount *</label><div class="client-amount"><input id="amount" type="number" min="0" step="0.01" value="${esc(o.amount)}"><select id="cur" aria-label="Currency">${curOpts(o.cur||'XAF')}</select></div></div><div><label class="sm" for="validity">Validity *</label><select id="validity">${['Daily','Weekly','Monthly'].map(v=>`<option value="${v}" ${o.validity===v?'selected':''}>${v}</option>`).join('')}</select></div><div><label class="sm" for="nature">Nature of tariff</label><select id="nature">${['Auto renewal','Pay per use'].map(v=>`<option value="${v}" ${o.nature===v?'selected':''}>${v}</option>`).join('')}</select></div></div></section>
 <section class="client-section client-contacts"><h3>Corporate contacts</h3>${cb('d','Director Details',o.d)}${cb('pm','Purchase Manager Details',o.pm)}${cb('sp','SPOC Details',o.sp)}</section><div class="client-form-actions"><p class="sm mu"><span class="rq">*</span> <span>Required field</span></p><div class="row">${S.E?`<button onclick="C.view()">View</button>`:''}<button class="pr" onclick="C.save()">${S.E?'Save changes':'Save client'}</button></div></div></div></div></details>
 <details><summary>List of Clients</summary><div>${clientRows()}</div></details>
-<details open id="repsec"><summary>Generate Reports</summary><div>${reportFilters()}<div id="rt" style="margin-top:12px">${repT()}</div></div></details>`};
+<details open id="repsec"><summary>Generate Reports</summary><div><p class="sm mu">Reports use local demo activation data.</p>${reportFilters()}<div id="rt" style="margin-top:12px">${repT()}</div></div></details>`};
 const demoAllowed=permission=>{try{const u=JSON.parse(sessionStorage.getItem("ccm_workspace_session")||"{}");return u.role==="admin"||u.permissions?.includes(permission)}catch{return false}};
 const C={
+async uploadLogo(input){
+ const file=input.files?.[0];if(!file)return;
+ const token=String(Number(input.dataset.logoToken||0)+1);input.dataset.logoToken=token;
+ input.dataset.pending='1';const status=$('#client-logo-status');
+ if(status)status.textContent='Preparing logo…';
+ try{
+  const v=await compressClientLogo(file);
+  if(!input.isConnected||input.dataset.logoToken!==token)return;
+  showClientLogo(v);S.dirty=1;
+  if(status)status.textContent='Logo ready. Save the client to upload it.';
+ }catch(e){if(input.isConnected&&input.dataset.logoToken===token&&status)status.textContent=e.message||'Unable to read this image.'}
+ finally{if(input.isConnected&&input.dataset.logoToken===token){delete input.dataset.pending;input.value=''}}
+},
+removeLogo(){
+ const input=$('#client-logo-file');if(input){input.dataset.logoToken=String(Number(input.dataset.logoToken||0)+1);delete input.dataset.pending;input.value=''}
+ showClientLogo('');S.dirty=1;const status=$('#client-logo-status');if(status)status.textContent='Logo removed. Save changes to confirm.';
+},
 legacyPicker(){if(S.user?.role!=="admin")return;const prior=legacyOrgs.filter(o=>!o.demo&&!String(o.id).startsWith("demo-rbt-"));M("Review old browser clients",`<p>Choose a client, verify its details, and save to Supabase. Its company name will appear on the public homepage.</p>${prior.map((o,i)=>`<button onclick="C.useLegacy(${i})">${esc(o.co)}</button>`).join("")}<button onclick="X()">Close</button>`)},
 useLegacy(i){if(S.user?.role!=="admin")return;const o=legacyOrgs.filter(o=>!o.demo&&!String(o.id).startsWith("demo-rbt-"))[i];if(!o)return;X();S.E=null;S.legacy=o;S.dirty=1;R()},
 openEdit(id){if(!demoAllowed("create-client"))return toast("Access not assigned",1);S.legacy=null;S.E=id;S.editFromList=true;S.dirty=0;window.dispatchEvent(new CustomEvent('ccm:navigate',{detail:'create-client'}));},
 edit(id){if(!demoAllowed("create-client"))return toast("Access not assigned",1);GD(()=>{S.dirty=0;S.legacy=null;S.E=id;R()})},sort(k){if(S.rs==k)S.rd*=-1;else{S.rs=k;S.rd=1}$('#rt').innerHTML=repT()},
 view(){const o=D.orgs.find(x=>x.id==S.E);M(o.co,`<p>Tariff: <b>${esc(o.tf)}</b> (${esc(o.cur||'INR')}) · Amount: ${esc(o.amount??'—')} · Validity: ${esc(o.validity||'—')} · Nature: ${esc(o.nature||'—')}</p><p class="sm mu">Created ${fmt(o.cat)} · Updated ${fmt(o.uat)}</p><p><b>Nature of Business:</b> ${esc(o.bz)}</p>${[['d','Director'],['pm','Purchase Manager'],['sp','SPOC']].map(([k,l])=>`<p><b>${l}</b><br>${esc(o[k].n)} · ${esc(o[k].e)}<br>${o[k].e164?nf(o[k].e164):''}</p>`).join('')}<button onclick="X()">Close</button>`)},
-async save(){if(clientBusy)return;if(!demoAllowed("create-client"))return toast("Access not assigned",1);(document.getElementById('ccm-engine')||document.createElement('div')).querySelectorAll('.fe').forEach(e=>e.remove());(document.getElementById('ccm-engine')||document.createElement('div')).querySelectorAll('.bad').forEach(e=>{e.classList.remove('bad');e.removeAttribute('aria-invalid')});const co=f('co').trim(),tf=f('tf').trim(),E={};
+async save(){if(clientBusy)return;if($('#client-logo-file')?.dataset.pending)return toast('Please wait for the logo preview.',1);if(!demoAllowed("create-client"))return toast("Access not assigned",1);(document.getElementById('ccm-engine')||document.createElement('div')).querySelectorAll('.fe').forEach(e=>e.remove());(document.getElementById('ccm-engine')||document.createElement('div')).querySelectorAll('.bad').forEach(e=>{e.classList.remove('bad');e.removeAttribute('aria-invalid')});const co=f('co').trim(),tf=f('tf').trim(),E={};
  if(!co)E.co='Company name is required';else if(D.orgs.some(x=>x.id!=S.E&&x.co.toLowerCase()==co.toLowerCase()))E.co='A client with this name already exists';
  if(!tf)E.tf='RBT plan is required';if(f('amount').trim()===''||!Number.isFinite(Number(f('amount')))||Number(f('amount'))<0)E.amount='Enter a valid amount';
- const old=D.orgs.find(x=>x.id==S.E)||{},o={id:S.E||null,co,tf,amount:Number(f('amount')),validity:f('validity'),nature:f('nature'),cur:f('cur')||'XAF',bz:f('bz'),cat:old.cat||Date.now(),uat:Date.now()};
+ const old=D.orgs.find(x=>x.id==S.E)||{},o={id:S.E||null,co,tf,amount:Number(f('amount')),validity:f('validity'),nature:f('nature'),cur:f('cur')||'XAF',bz:f('bz'),logo:logoValue(f('client-logo-data'))||null,cat:old.cat||Date.now(),uat:Date.now()};
  for(const k of['d','pm','sp']){const n=f(k+'n').trim(),e=f(k+'e').trim(),r=pn(f(k+'p'),f(k+'c'));if(!n)E[k+'n']='Name is required';
   if(!/^\S+@\S+\.\S+$/.test(e))E[k+'e']='Enter a valid email address';else if(D.orgs.some(x=>x.id!=o.id&&['d','pm','sp'].some(q=>x[q]&&(x[q].e||'').toLowerCase()==e.toLowerCase())))E[k+'e']='Email already used by another client';
   if(!r.ok)E[k+'p']=r.m;o[k]={n,e,c:f(k+'c'),p:f(k+'p'),e164:r.e}}

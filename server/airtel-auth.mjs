@@ -50,7 +50,7 @@ async function employee(c,id){
  if(!p||p.role!=='employee')fail(404,'Employee not found.');
  return p;
 }
-// Client CRUD is server-authorized; the public endpoint selects only the company name.
+// Client CRUD is server-authorized. Public showcase selects only company names and approved logo thumbnails.
 const can=(u,p)=>u.role==='admin'||u.permissions.includes(p);
 const field=(v,label,max,optional=false)=>{
  if(typeof v!=='string'||v.trim().length>max||(!optional&&!v.trim()))fail(400,'Invalid '+label+'.');
@@ -63,12 +63,22 @@ function contact(v){
  if(!/^\S+@\S+\.\S+$/.test(e)||!/^[A-Z]{2}$/.test(c)||!/^\+[1-9]\d{6,14}$/.test(e164))fail(400,'Invalid contact email or phone.');
  return {n,e,c,p,e164};
 }
+// Small, browser-reencoded JPEG thumbnails only; never executable SVG or remote URLs.
+const MAX_LOGO_LENGTH=20000;
+function logoData(value){
+ if(value===null)return null;
+ if(typeof value!=='string'||value.length>MAX_LOGO_LENGTH||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value))fail(400,'Invalid company logo. Upload a supported image.');
+ const b64=value.slice('data:image/jpeg;base64,'.length);
+ const bytes=Buffer.from(b64,'base64');
+ if(bytes.length<10||bytes.toString('base64')!==b64||bytes[0]!==255||bytes[1]!==216||bytes[2]!==255||bytes.at(-2)!==255||bytes.at(-1)!==217)fail(400,'Invalid company logo image.');
+ return value;
+}
 function clientData(v){
  if(!v||typeof v!=='object'||Array.isArray(v))fail(400,'Invalid client data.');
  const co=field(v.co,'company name',180),tf=field(v.tf,'tariff',160),bz=field(v.bz,'nature of business',3000,true);
  if(typeof v.amount!=='number'||!Number.isFinite(v.amount)||v.amount<0||v.amount>999999999999.99)fail(400,'Invalid amount.');
  if(typeof v.cur!=='string'||!/^[A-Z]{3}$/.test(v.cur)||!['Daily','Weekly','Monthly'].includes(v.validity)||!['Auto renewal','Pay per use'].includes(v.nature))fail(400,'Invalid tariff settings.');
- return {co,tf,bz,amount:v.amount,cur:v.cur,validity:v.validity,nature:v.nature,d:contact(v.d),pm:contact(v.pm),sp:contact(v.sp),uat:Date.now()};
+ return {co,tf,bz,amount:v.amount,cur:v.cur,validity:v.validity,nature:v.nature,d:contact(v.d),pm:contact(v.pm),sp:contact(v.sp),uat:Date.now(),...(v.logo===undefined?{}:{logo:logoData(v.logo)})};
 }
 async function allClients(c,columns){
  const rows=[];
@@ -84,7 +94,7 @@ async function clientAction(c,user,body,res){
   const section=body.section;
   if(!['client','create-client','list-clients','reports','activate','deactivate'].includes(section))fail(400,'Invalid section.');
   if(section==='client'?user.role!=='admin':!can(user,section)&&!(section==='list-clients'&&can(user,'delete-client')))fail(403,'Client access not assigned.');
-  const columns=['activate','deactivate'].includes(section)?'id,co':'id,co,tf,amount,cur,validity,nature,bz,d,pm,sp,cat,uat';
+  const columns=['activate','deactivate'].includes(section)?'id,co':'id,co,tf,amount,cur,validity,nature,bz,d,pm,sp,cat,uat'+(section==='reports'?'':',logo');
   const rows=await allClients(c,columns);
   return res.status(200).json({clients:rows});
  }
@@ -123,6 +133,11 @@ export async function handleAuth(req,res){
   if(action==='client-names'){
    const rows=await allClients(c,'co');
    return res.status(200).json({names:rows.map(row=>row.co).filter(n=>typeof n==='string').sort((a,b)=>a.localeCompare(b))});
+  }
+  if(action==='client-showcase'){
+   const rows=await allClients(c,'co,logo');
+   const clients=rows.filter(row=>typeof row.co==='string').map(row=>({name:row.co,logo:row.logo||null})).sort((a,b)=>a.name.localeCompare(b.name));
+   return res.status(200).json({clients});
   }
   if(action==='login'){
    const email=typeof body.email==='string'?body.email.trim().toLowerCase():'';

@@ -254,3 +254,14 @@ fieldset{border:0;border-top:1px solid var(--ln);display:grid;gap:8px;margin:0;p
     min-height: 36px;
   }
 }
+/* Optional corporate logo upload and thumbnail */
+#ccm-engine .client-logo-field { margin-top: 16px; }
+#ccm-engine .client-logo-row { display:flex; flex-wrap:wrap; align-items:flex-start; gap:16px; padding:12px; border:1px solid var(--ln); border-radius:8px; }
+#ccm-engine .client-logo-preview { flex:0 0 96px; width:96px; height:96px; display:grid; place-items:center; padding:8px; border:1px solid var(--ln); border-radius:6px; background:#fff; color:#646c79; font-size:12px; }
+#ccm-engine .client-logo-preview img { width:100%; height:100%; object-fit:contain; }
+#ccm-engine .client-logo-controls { flex:1 1 210px; min-width:0; }
+#ccm-engine .client-logo-controls button { margin-top:8px; }
+#ccm-engine .client-logo-controls p { margin:6px 0 0; }
+#ccm-engine .client-logo-field [hidden] { display:none !important; }
+#ccm-engine .client-name-cell { display:flex; gap:8px; align-items:center; }
+#ccm-engine .client-list-logo { width:40px; height:40px; flex-shrink:0; object-fit:contain; background:#fff; border:1px solid var(--ln); border-radius:4px; padding:3px; }

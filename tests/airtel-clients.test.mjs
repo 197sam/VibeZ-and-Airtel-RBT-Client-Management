@@ -53,3 +53,22 @@ test('invalid client data rejected and activation access returns names/ids only'
  assert.deepEqual(r.body.clients,[{id,co:client.co}]);
  assert.equal((await request('clients-list',{section:'reports'},'employee')).status,403);
 });
+
+test('approved client logo is saved, published without contact details, retained on edit and removable', async()=>{
+ const tinyJpeg='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAAIAAgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigD//2Q==';
+ rows=[];
+ assert.equal((await request('client-create',{client:{...client,logo:tinyJpeg}},'admin')).status,201);
+ assert.equal(rows[0].logo,tinyJpeg);
+ assert.deepEqual((await request('client-showcase')).body,{clients:[{name:client.co,logo:tinyJpeg}]});
+ assert.equal(new URL(calls.at(-1).url).searchParams.get('select'),'co,logo');
+ assert.equal((await request('client-update',{id,client:{...client,co:'Renamed Company'}},'admin')).status,200);
+ assert.equal(rows[0].logo,tinyJpeg);
+ assert.equal((await request('client-update',{id,client:{...client,logo:null}},'admin')).status,200);
+ assert.equal(rows[0].logo,null);
+ assert.deepEqual((await request('client-showcase')).body,{clients:[{name:client.co,logo:null}]});
+});
+test('invalid or oversized logo rejected; unauthorized client changes blocked', async()=>{
+ for (const logo of ['https://example.test/logo.jpg','data:image/svg+xml;base64,PHN2Zz4=','data:image/jpeg;base64,AAAA','data:image/jpeg;base64,'+'A'.repeat(20000)])
+  assert.equal((await request('client-create',{client:{...client,logo}},'admin')).status,400);
+ assert.equal((await request('client-update',{id,client:{...client,logo:null}},'employee')).status,403);
+});
